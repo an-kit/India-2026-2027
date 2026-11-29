@@ -6,7 +6,8 @@ The Lambda files in infra/lambda are the source of truth; never edit the built f
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PARTS = {"__PRESIGNUP_CODE__": "presignup.py", "__VOTES_CODE__": "votes.py"}
+PARTS = {"__PRESIGNUP_CODE__": "presignup.py", "__VOTES_CODE__": "votes.py",
+         "__SUBMISSIONS_CODE__": "submissions.py"}
 LIMIT = 4096  # CloudFormation ZipFile limit in bytes
 
 

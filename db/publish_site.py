@@ -31,7 +31,7 @@ SELECT p.id, p.name, p.type, p.area, ci.name, p.google_place_id,
        (SELECT json_agg(json_build_object('u', po.url, 'c', po.creator) ORDER BY po.posted_at DESC NULLS LAST)
           FROM posts po WHERE po.id IN (SELECT m.post_id FROM mentions m
                                          WHERE m.place_id = p.id AND m.status IN ('matched','verify'))),
-       (SELECT json_build_object('r', s.reason, 's', s.sources) FROM suggestions s
+       (SELECT json_build_object('r', s.reason, 's', s.sources, 'b', s.suggested_by) FROM suggestions s
          WHERE s.place_id = p.id AND s.status = 'suggested')
 FROM places p
 JOIN cities ci ON ci.id = p.city_id

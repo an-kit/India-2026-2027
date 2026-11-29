@@ -1,5 +1,6 @@
 """Load a reviewed suggestions file into places and suggestions.
 
+An optional "suggested_by" (a friend's first name, default "claude") credits who recommended it.
 A suggestions file is JSON:
   {"suggestions": [{"status": "matched", "google_place_id": "ChIJ...",
                     "name": "Karim's", "type": "food", "city": "Delhi", "country": "IN",
@@ -48,6 +49,9 @@ def validate(doc):
             problems.append(f"{where}: status {st!r}; only matched, verify or unmatched may remain")
             continue
         r = {k: clean(s.get(k)) for k in REQUIRED + ("area",)}
+        r["suggested_by"] = clean(s.get("suggested_by")) or "claude"
+        if len(r["suggested_by"]) > 40:
+            problems.append(f"{where}: suggested_by must be at most 40 characters")
         missing = [k for k in REQUIRED if not r[k]]
         sources = [u.strip() for u in s.get("sources") or [] if isinstance(u, str) and u.strip().startswith("http")]
         if missing:
@@ -110,13 +114,13 @@ def main():
                 new_places += len(inserted)
                 pid = conn.run("SELECT id FROM places WHERE google_place_id = :g", g=r["google_place_id"])[0][0]
                 (is_new,) = conn.run(
-                    """INSERT INTO suggestions (place_id, reason, sources, match_status)
-                       VALUES (:p, :r, CAST(:s AS text[]), :m)
+                    """INSERT INTO suggestions (place_id, reason, sources, match_status, suggested_by)
+                       VALUES (:p, :r, CAST(:s AS text[]), :m, :b)
                        ON CONFLICT (place_id) DO UPDATE
-                         SET reason = EXCLUDED.reason, sources = EXCLUDED.sources,
+                         SET reason = EXCLUDED.reason, sources = EXCLUDED.sources, suggested_by = EXCLUDED.suggested_by,
                              match_status = EXCLUDED.match_status
                        RETURNING (xmax = 0)""",
-                    p=pid, r=r["reason"], s=r["sources"], m=r["status"])[0]
+                    p=pid, r=r["reason"], s=r["sources"], m=r["status"], b=r["suggested_by"])[0]
                 new_suggestions += bool(is_new)
             conn.run("COMMIT")
         except Exception:

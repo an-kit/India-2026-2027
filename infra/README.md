@@ -58,6 +58,36 @@ aws ssm put-parameter --name /dhaba/trip/dhaba-trip-auth-staging/invite-list --t
 
 It takes effect immediately; no deploy. Then read the list back to check. People not on the list who try to sign up see "This trip page is invite-only".
 
+### Review places your friends suggested
+
+Signed-in friends can tap **+ Add a place** on the site. Their suggestions wait in a review queue (DynamoDB table `dhaba-trip-auth-staging-submissions`) and never appear on the site until you add them. Each friend sees their own suggestions as waiting, added or not added.
+
+1. See what's waiting:
+
+   ```bash
+   db/.venv/bin/python db/review_submissions.py list
+   ```
+
+2. Accept and reject by id. Accepted ones go into a suggestions draft credited to the friend; rejected ones are marked "not added":
+
+   ```bash
+   db/.venv/bin/python db/review_submissions.py draft --accept 1764400000000-ab12 --reject 1764400000001-cd34
+   ```
+
+3. Match, review and load the draft like any other suggestions file (`db/match_places.py`, then save it as `db/suggestions/friends-<date>.json` with each status decided, then `db/load_suggestions.py`). Google Text Search calls count against the daily quota.
+
+4. Tell each friend's list the outcome, then publish:
+
+   ```bash
+   db/.venv/bin/python db/review_submissions.py mark-added db/suggestions/friends-2026-11-29.json
+   ```
+
+   ```bash
+   db/.venv/bin/python db/publish_site.py
+   ```
+
+Added places show "Recommended by <first name>" with the friend's reason. Each person can have at most 10 suggestions waiting; the queue stores first names, never emails.
+
 ## Deploying infrastructure changes
 
 Always preview with a change set, read what it will change, then execute.

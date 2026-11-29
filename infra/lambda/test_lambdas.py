@@ -13,6 +13,7 @@ os.environ.setdefault("INVITE_PARAM", "/dhaba/trip/test/invite-list")
 os.environ.setdefault("TABLE", "dhaba-test-votes")
 
 import presignup  # noqa: E402
+import submissions  # noqa: E402
 import votes  # noqa: E402
 
 
@@ -100,6 +101,74 @@ def test_get_returns_everyone():
     votes.handler(call("PUT /votes/me", sub="b", body={"places": [1, 2]}, email="priya@example.com"), None, t)
     out = json.loads(votes.handler(call("GET /votes", sub="a"), None, t)["body"])
     assert {o["sub"]: (o["name"], o["places"]) for o in out} == {"a": ("Ankit Patel", [1]), "b": ("priya", [1, 2])}
+
+
+# ---- place submissions (OpenSpec change friend-place-submissions) ----
+
+class FakeSubTable:
+    def __init__(self):
+        self.items = {}
+
+    def put_item(self, Item):
+        self.items[(Item["sub"], Item["id"])] = Item
+
+    def scan(self, **kw):
+        sub = kw.get("ExpressionAttributeValues", {}).get(":s")
+        return {"Items": [i for (s, _), i in self.items.items() if sub is None or s == sub]}
+
+
+GOOD = {"city": "Jaipur", "name": "Laxmi Mishthan Bhandar", "reason": "Best ghewar in town",
+        "link": "https://www.instagram.com/reel/abc/"}
+
+
+def submit(t, sub="h1", body=None, **claims):
+    claims.setdefault("given_name", "Hiral")
+    return submissions.handler(call("POST /submissions", sub=sub, body=GOOD if body is None else body, **claims), None, t)
+
+
+def test_signed_in_friend_submits_a_place():
+    t = FakeSubTable()
+    r = submit(t, email="hiral@example.com")
+    assert r["statusCode"] == 201
+    (item,) = t.items.values()
+    assert item["status"] == "pending" and item["sub"] == "h1" and item["first_name"] == "Hiral"
+    assert item["name"] == "Laxmi Mishthan Bhandar" and item["city"] == "Jaipur" and item["submittedAt"] > 0
+    assert "hiral@example.com" not in json.dumps(item), "email must never be stored"
+
+
+def test_submit_without_sign_in_is_refused():
+    t = FakeSubTable()
+    r = submissions.handler(call("POST /submissions", sub=None, body=GOOD), None, t)
+    assert r["statusCode"] == 401 and not t.items
+
+
+def test_city_outside_the_trip_is_refused():
+    t = FakeSubTable()
+    r = submit(t, body={**GOOD, "city": "Agra"})
+    assert r["statusCode"] == 400 and "Mumbai" in json.loads(r["body"])["error"] and not t.items
+
+
+def test_bad_fields_are_refused():
+    for bad in ({**GOOD, "name": "  "}, {**GOOD, "reason": "x" * 201}, {**GOOD, "link": "http://example.com"},
+                {**GOOD, "link": "https://a b"}, {**GOOD, "kind": "temple"}, {**GOOD, "area": "y" * 81}, ["not", "an", "object"]):
+        t = FakeSubTable()
+        assert submit(t, body=bad)["statusCode"] == 400 and not t.items, bad
+
+
+def test_too_many_pending_is_refused():
+    t = FakeSubTable()
+    for _ in range(10):
+        assert submit(t)["statusCode"] == 201
+    r = submit(t)
+    assert r["statusCode"] == 429 and "waiting for review" in json.loads(r["body"])["error"] and len(t.items) == 10
+
+
+def test_friend_sees_only_their_own_submissions():
+    t = FakeSubTable()
+    submit(t, sub="a1", given_name="Ashish")
+    submit(t, sub="h1", body={**GOOD, "name": "Someone else's place"})
+    out = json.loads(submissions.handler(call("GET /submissions/me", sub="a1"), None, t)["body"])
+    assert [o["name"] for o in out] == ["Laxmi Mishthan Bhandar"] and out[0]["status"] == "pending"
 
 
 if __name__ == "__main__":
