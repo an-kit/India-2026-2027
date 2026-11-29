@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  TLS certificate for the trip site's own domain (OpenSpec change public-trip-site, section 6).
+  Deploy in us-east-1: CloudFront and Cognito custom domains only accept ACM certificates from there.
+  DNS validation records are added by hand in Cloudflare (DNS only), so the stack waits until they resolve.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  SiteDomain:
+    Type: String
+    Default: india26.an-kit.it.com
+    Description: Address of the trip site
+  LoginDomain:
+    Type: String
+    Default: login.india26.an-kit.it.com
+    Description: Address of the sign-in pages (Cognito custom domain)
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: One public certificate for the site and sign-in names, used by the site distribution and the Cognito custom domain.
+        must:
+          - Lives in us-east-1.
+          - DNS validation records stay in Cloudflare so ACM can renew automatically.
+    Properties:
+      DomainName: !Ref SiteDomain
+      SubjectAlternativeNames:
+        - !Ref LoginDomain
+      ValidationMethod: DNS
+      KeyAlgorithm: RSA_2048
+      Tags:
+        - Key: project
+          Value: dhaba
+
+Outputs:
+  CertificateArn:
+    Value: !Ref Certificate

@@ -1,0 +1,55 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SiteFirewallInUsEast1",
+      "Effect": "Allow",
+      "Action": [
+        "wafv2:CreateWebACL",
+        "wafv2:UpdateWebACL",
+        "wafv2:DeleteWebACL",
+        "wafv2:GetWebACL",
+        "wafv2:TagResource",
+        "wafv2:UntagResource",
+        "wafv2:ListTagsForResource",
+        "wafv2:DescribeManagedRuleGroup",
+        "wafv2:GetWebACLForResource",
+        "wafv2:ListResourcesForWebACL"
+      ],
+      "Resource": "arn:aws:wafv2:us-east-1:*:global/*"
+    },
+    {
+      "Sid": "FirewallListings",
+      "Effect": "Allow",
+      "Action": ["wafv2:ListWebACLs", "wafv2:ListAvailableManagedRuleGroups", "wafv2:CheckCapacity"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FlatRatePlans",
+      "Effect": "Allow",
+      "Action": [
+        "pricingplanmanager:CreateSubscription",
+        "pricingplanmanager:GetSubscription",
+        "pricingplanmanager:ListSubscriptions",
+        "pricingplanmanager:UpdateSubscription",
+        "pricingplanmanager:CancelSubscription",
+        "pricingplanmanager:CancelSubscriptionChange",
+        "pricingplanmanager:AssociateResourcesToSubscription",
+        "pricingplanmanager:DisassociateResourcesFromSubscription"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PlanEligibilityAndUsageReads",
+      "Effect": "Allow",
+      "Action": [
+        "freetier:GetAccountPlanState",
+        "shield:ListProtections",
+        "cloudwatch:GetMetricData",
+        "cloudformation:DescribeType",
+        "cloudformation:ListTypes"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

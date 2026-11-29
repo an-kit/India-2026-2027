@@ -16,11 +16,25 @@ Parameters:
   DomainPrefix:
     Type: String
     Default: india-trip-2026
-    Description: Managed login address prefix; Google's redirect URI uses it
+    Description: >-
+      Managed login address prefix; Google's redirect URI uses it. Empty removes the sign-in domain
+      (a user pool holds one prefix domain, so changing it is two updates - empty, then the new prefix).
+  CustomLoginDomain:
+    Type: String
+    Default: ""
+    Description: Own domain for the sign-in pages (for example login.india26.an-kit.it.com); empty keeps only the prefix domain
+  LoginCertificateArn:
+    Type: String
+    Default: ""
+    Description: ACM certificate in us-east-1 covering CustomLoginDomain
   GoogleSecretName:
     Type: String
     Default: dhaba/trip/google-oauth
     Description: Secrets Manager secret with keys client_id and client_secret (created by Ankit)
+
+Conditions:
+  HasLoginDomain: !Not [!Equals [!Ref DomainPrefix, ""]]
+  HasCustomLogin: !Not [!Equals [!Ref CustomLoginDomain, ""]]
 
 Resources:
   InviteList:
@@ -181,9 +195,26 @@ Resources:
 
   LoginDomain:
     Type: AWS::Cognito::UserPoolDomain
+    Condition: HasLoginDomain
     Properties:
       UserPoolId: !Ref UserPool
       Domain: !Ref DomainPrefix
+      ManagedLoginVersion: 2
+
+  CustomLogin:
+    Type: AWS::Cognito::UserPoolDomain
+    Condition: HasCustomLogin
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Sign-in pages on Ankit's own domain, so friends see no AWS or personal names; lives beside the prefix domain.
+        must:
+          - The parent domain (the site address) must resolve before this is created.
+          - Its CNAME in Cloudflare points at the CloudFront target in the stack outputs, DNS only.
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Ref CustomLoginDomain
+      CustomDomainConfig:
+        CertificateArn: !Ref LoginCertificateArn
       ManagedLoginVersion: 2
 
   AppClient:
@@ -213,6 +244,7 @@ Resources:
 
   LoginBranding:
     Type: AWS::Cognito::ManagedLoginBranding
+    Condition: HasLoginDomain
     DependsOn: LoginDomain
     Properties:
       UserPoolId: !Ref UserPool
@@ -457,6 +489,13 @@ Outputs:
   AppClientId:
     Value: !Ref AppClient
   LoginUrl:
-    Value: !Sub "https://${DomainPrefix}.auth.${AWS::Region}.amazoncognito.com"
+    Value: !If
+      - HasCustomLogin
+      - !Sub "https://${CustomLoginDomain}"
+      - !If [HasLoginDomain, !Sub "https://${DomainPrefix}.auth.${AWS::Region}.amazoncognito.com", "none"]
+  LoginCloudFrontTarget:
+    Condition: HasCustomLogin
+    Description: Target for the sign-in CNAME record in Cloudflare
+    Value: !GetAtt CustomLogin.CloudFrontDistribution
   InviteListParameter:
     Value: !Ref InviteList

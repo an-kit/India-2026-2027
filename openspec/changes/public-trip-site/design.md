@@ -41,3 +41,27 @@ Rollback: delete both stacks (the bucket is emptied first); nothing else in the 
 ## Open Questions
 
 - Keep the Google consent screen in testing mode (each invitee also added in Google Cloud) or publish it. Decided in task 2.1; does not change the templates.
+
+## Decision: custom domain on an-kit.it.com
+
+- The site is served at `https://india26.an-kit.it.com` and sign-in at `https://login.india26.an-kit.it.com`, so no AWS or Cognito host name, and no personal name, shows in the address bar or on Google's sign-in screen.
+- DNS stays at Cloudflare (the domain is registered at Namecheap; its nameservers are Cloudflare's). Records are DNS only (grey cloud) so ACM validation and CloudFront TLS work; no Route 53 hosted zone, so no monthly cost.
+- One ACM public certificate in us-east-1 covers both names (CloudFront and Cognito custom domains require us-east-1). It lives in its own stack, `dhaba-trip-cert-staging`, because the other stacks are in us-east-2.
+- A user pool can hold a prefix domain and a custom domain at once, so the custom sign-in domain is added beside `india-trip-2026` with no sign-in downtime; the prefix stays as a fallback.
+- Cognito needs the parent `india26.an-kit.it.com` to resolve to an address, so the site CNAME must exist before the custom sign-in domain is created.
+- Creating a Cognito custom domain needs `cloudfront:UpdateDistribution` on `*` (Cognito configures an AWS-managed distribution with the caller's permissions); this is the one broad grant, kept in its own small policy.
+
+## Decision: browsing stays open
+
+- Anyone with the link can browse the four cities' places; signing in (invite list only) is needed to heart places and to see who picked what. Confirmed by Ankit on 2026-11-28.
+- The invite check runs at account creation only. Removing an email from the list does not lock out an account already created; disable it with `aws cognito-idp admin-disable-user` if needed.
+
+
+## Decision: CloudFront flat-rate Free plan against bot traffic
+
+- On pay-as-you-go, a bot repeatedly downloading the photos could pass the always-free 1 TB and bill per GB; budgets only alert. The flat-rate Free plan ($0) never bills overages, and requests blocked by WAF or DDoS protection don't count toward its 1M requests / 100 GB allowance.
+- The plan requires a dedicated WAF web ACL (CLOUDFRONT scope, us-east-1, at most 5 rules). Rules: a per-IP rate limit (500 requests per 5 minutes, about 15 full page loads), AWS IP reputation list, AWS known bad inputs. No anonymous-IP rule, so friends on VPNs are not blocked.
+- The web ACL lives in its own us-east-1 stack, `dhaba-trip-edge-staging`. Outside a plan it bills about $9 a month, so it is attached and the subscription created in the same session; if the account is ineligible it is removed.
+- The subscription is created with `aws pricing-plan-manager create-subscription` unless a CloudFormation resource type for it is confirmed in the account; it is recorded in `infra/README.md` either way.
+- The votes API is not behind CloudFront and is not covered; its stage throttle (10 requests a second, burst 20) bounds it.
+- Outcome (2026-11-28): the Free plan rejected the distribution twice ("not eligible for this subscription tier", no reason given). It was accepted after switching to the AWS managed SecurityHeadersPolicy (the Free tier allows no custom response header policies) and PriceClass_All. Both stay required while on the plan.

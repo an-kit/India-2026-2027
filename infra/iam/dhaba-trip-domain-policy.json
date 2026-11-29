@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CertStackInUsEast1",
+      "Effect": "Allow",
+      "Action": "cloudformation:*",
+      "Resource": "arn:aws:cloudformation:us-east-1:*:stack/dhaba-*/*"
+    },
+    {
+      "Sid": "RequestCertificatesInUsEast1",
+      "Effect": "Allow",
+      "Action": [
+        "acm:RequestCertificate",
+        "acm:AddTagsToCertificate"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "ManageCertificatesInUsEast1",
+      "Effect": "Allow",
+      "Action": [
+        "acm:DescribeCertificate",
+        "acm:ListTagsForCertificate",
+        "acm:DeleteCertificate",
+        "acm:RemoveTagsFromCertificate"
+      ],
+      "Resource": "arn:aws:acm:us-east-1:*:certificate/*"
+    },
+    {
+      "Sid": "ListCertificates",
+      "Effect": "Allow",
+      "Action": "acm:ListCertificates",
+      "Resource": "*"
+    },
+    {
+      "Sid": "CognitoCustomDomainDistribution",
+      "Effect": "Allow",
+      "Action": "cloudfront:UpdateDistribution",
+      "Resource": "*"
+    }
+  ]
+}
