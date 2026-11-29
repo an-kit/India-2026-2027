@@ -230,6 +230,29 @@ dialog.sheet::backdrop { background: rgba(20, 12, 4, .45); }
 .sheet ul.links { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .going { color: var(--heart); font-weight: 600; margin: 0; }
 .toast { position: fixed; left: 50%; bottom: calc(18px + var(--tabbar)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 14px; z-index: 60; max-width: calc(100% - 32px); font-weight: 600; box-shadow: var(--shadow); }
+/* Add a place */
+.addbox { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--surface); border: 1.5px dashed var(--line); border-radius: 18px; padding: 12px 12px 12px 16px; }
+.addbox b { display: block; }
+.addbox span { color: var(--muted); font-size: 0.88rem; }
+.addbtn { flex: none; border: 0; background: var(--acc); color: var(--acc-ink); border-radius: 999px; padding: 0 16px; height: 44px; font-weight: 700; cursor: pointer; }
+.form { display: grid; gap: 12px; }
+.field { display: grid; gap: 4px; font-weight: 600; font-size: 0.92rem; }
+.field small { color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea { font: inherit; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; }
+.field textarea { min-height: 76px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.formerr { color: var(--heart); font-weight: 600; margin: 0; }
+.formerr:empty { display: none; }
+.sheet-in.pad { padding-top: 22px; }
+.mine ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.mine li { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
+.mine li small { display: block; color: var(--muted); }
+.chip-s { flex: none; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.chip-s.added { background: #def5e6; color: #11663a; }
+:root[data-theme="dark"] .chip-s.added { background: #143524; color: #8fe0b0; }
+.tag.rec { background: #ffe9d6; color: #8a3d00; }
+:root[data-theme="dark"] .tag.rec { background: #3a2410; color: #ffc08a; }
 footer { color: var(--muted); font-size: 0.82rem; padding-bottom: calc(28px + var(--tabbar)); }
 footer p { margin: 0 0 6px; }
 .credits summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: var(--acc-text); }
@@ -269,6 +292,10 @@ footer p { margin: 0 0 6px; }
 <main class="wrap">
   <section class="panel" id="p-explore" role="tabpanel" aria-labelledby="t-explore">
     <p class="status" id="status" aria-live="polite"></p>
+    <div class="addbox" id="addBox">
+      <div><b>Know a great place?</b><span>Add it for the group. Ankit reviews every suggestion.</span></div>
+      <button class="addbtn" id="addBtn" type="button">+ Add a place</button>
+    </div>
     <div class="crave" id="crave">
       <h2 class="section-h">What are you craving?</h2>
       <div class="chips" id="chips"></div>
@@ -283,6 +310,10 @@ footer p { margin: 0 0 6px; }
     </div>
     <ul class="grid" id="grid"></ul>
     <p class="empty" id="empty" hidden></p>
+    <div class="mine" id="mineBox" hidden>
+      <h2 class="section-h">Your suggestions</h2>
+      <ul id="mineList"></ul>
+    </div>
   </section>
 
   <section class="panel" id="p-quick" role="tabpanel" aria-labelledby="t-quick" hidden>

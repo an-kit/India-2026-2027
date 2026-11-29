@@ -152,7 +152,7 @@
     body.append(el("span", "pn", p.n), el("span", "pk", sub));
     const meta = el("span", "meta");
     if (p.a) meta.append(el("span", "tag area", p.a));
-    if (p.sug && !(p.p && p.p.length)) meta.append(el("span", "tag sug", "Suggested"));
+    if (p.sug && !(p.p && p.p.length)) meta.append(sugTag(p));
     else if (p.p && p.p.length > 1) meta.append(el("span", "tag", `${p.p.length} reels`));
     if (meta.childNodes.length) body.append(meta);
     o.append(body);
@@ -212,7 +212,7 @@
     qb.append(el("h3", null, p.n));
     const meta = el("div", "meta");
     if (p.a) meta.append(el("span", "tag area", p.a));
-    meta.append(el("span", "tag", (p.p && p.p.length) ? `${p.p.length} reel${p.p.length > 1 ? "s" : ""}` : "Suggested"));
+    meta.append((p.p && p.p.length) ? el("span", "tag", `${p.p.length} reel${p.p.length > 1 ? "s" : ""}`) : sugTag(p));
     qb.append(meta);
     const k = (p.k || []).filter((x) => !GENERIC.has(String(x).trim().toLowerCase()));
     if (k.length) { const ul = el("ul", "kn"); for (const x of k.slice(0, 4)) ul.append(el("li", null, x)); qb.append(ul); }
@@ -283,7 +283,7 @@
     const h = el("h2", null, p.n); h.id = "sName"; box.append(h);
     const row = el("div", "row"); row.append(el("span", "tag", TYPE_LABEL[p.t] || p.t));
     if (p.a) row.append(el("span", "tag area", p.a));
-    if (p.sug && !(p.p && p.p.length)) row.append(el("span", "tag sug", "Suggested"));
+    if (p.sug && !(p.p && p.p.length)) row.append(sugTag(p));
     box.append(row);
     const kk = (p.k || []).filter((x) => !GENERIC.has(String(x).trim().toLowerCase()));
     if (kk.length) { const ul = el("ul", "kn"); for (const k of kk) ul.append(el("li", null, k)); box.append(ul); }
@@ -300,7 +300,7 @@
     }
     const src = ((p.sug && p.sug.s) || []).filter(safe);
     if (src.length) {
-      box.append(el("p", "section-h", "Suggested by"));
+      box.append(el("p", "section-h", recBy(p) ? `${recBy(p)}'s link` : "Suggested by"));
       const ul = el("ul", "links"); for (const u of src) { const a = el("a", null, new URL(u).hostname.replace(/^www\./, "")); a.href = u; a.target = "_blank"; a.rel = "noopener"; const li = el("li"); li.append(a); ul.append(li); } box.append(ul);
     }
     const d = $("sheet"); d.dataset.pid = p.id;
@@ -360,12 +360,69 @@
     catch (e) { toast("Sign-in didn't finish. Please try again."); }
   }
 
+  /* ---------- friends' suggestions (OpenSpec change friend-place-submissions) ---------- */
+  function recBy(p) { const b = p.sug && p.sug.b; return b && b !== "claude" ? String(b) : null; }
+  function sugTag(p) { const b = recBy(p); return b ? el("span", "tag rec", `Recommended by ${b}`) : el("span", "tag sug", "Suggested"); }
+  const KIND_LABEL = [["", "Not sure"], ["food", "Food"], ["cafe", "Cafe"], ["sight", "Sight"], ["shopping", "Shopping"], ["experience", "Experience"]];
+  function field(label, input, hint) { const l = el("label", "field"); l.append(document.createTextNode(label)); if (hint) l.append(el("small", null, hint)); l.append(input); return l; }
+  function openAddForm() {
+    if (!canVote) { toast("Sign in to add a place"); signIn(); return; }
+    const box = $("sheetIn"); box.textContent = ""; box.classList.add("pad");
+    const x = el("button", "close", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", () => $("sheet").close());
+    const h = el("h2", null, "Add a place"); h.id = "sName";
+    const f = el("form", "form"); f.noValidate = true;
+    const citySel = el("select"); for (const [slug, name] of CITIES) { const o = el("option", null, name); o.value = name; if (slug === city) o.selected = true; citySel.append(o); }
+    const name = el("input"); name.maxLength = 200; name.required = true; name.placeholder = "e.g. Laxmi Mishthan Bhandar";
+    const reason = el("textarea"); reason.maxLength = 200; reason.required = true; reason.placeholder = "e.g. Best ghewar in town, go early";
+    const link = el("input"); link.type = "url"; link.maxLength = 500; link.required = true; link.placeholder = "https://www.instagram.com/reel/...";
+    const kind = el("select"); for (const [v, t] of KIND_LABEL) { const o = el("option", null, t); o.value = v; kind.append(o); }
+    const area = el("input"); area.maxLength = 80; area.placeholder = "e.g. Johari Bazaar";
+    const err = el("p", "formerr"); err.setAttribute("role", "alert");
+    const send = el("button", "big fill", "Send to Ankit for review"); send.type = "submit";
+    const two = el("div", "two"); two.append(field("Kind", kind), field("Area", area, "optional"));
+    f.append(field("City", citySel), field("Place name", name), field("What's good there?", reason), field("Link", link, "Instagram reel, YouTube or Google Maps"), two, err, send);
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); err.textContent = "";
+      const body = { city: citySel.value, name: name.value.trim(), reason: reason.value.trim(), link: link.value.trim(), kind: kind.value, area: area.value.trim() };
+      if (!body.name || !body.reason) { err.textContent = "Add the place name and what's good there."; return; }
+      if (!/^https:\/\/\S+$/.test(body.link)) { err.textContent = "Paste a link that starts with https://"; return; }
+      send.disabled = true; send.textContent = "Sending…";
+      try {
+        await api("POST", "/submissions", body);
+        $("sheet").close(); toast("Thanks! Ankit will review it."); loadMine();
+      } catch (ex) {
+        if (ex.code === 401) { setSignedOut(); toast("Your sign-in expired. Sign in again to add a place."); $("sheet").close(); return; }
+        err.textContent = ex.msg || "Couldn't send that. Check your connection and try again.";
+      } finally { send.disabled = false; send.textContent = "Send to Ankit for review"; }
+    });
+    box.append(x, h, el("p", "lede", "Ankit reviews every suggestion before it shows up for the group."), f);
+    const d = $("sheet"); delete d.dataset.pid;
+    if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute("open", ""); } }
+    setTimeout(() => name.focus(), 50);
+  }
+  const STATUS = { pending: ["Waiting for review", ""], added: ["Added ✓", "added"], not_added: ["Not added", ""] };
+  async function loadMine() {
+    if (!canVote) { $("mineBox").hidden = true; return; }
+    try {
+      const rows = await api("GET", "/submissions/me");
+      const ul = $("mineList"); ul.textContent = "";
+      for (const r of Array.isArray(rows) ? rows : []) {
+        const li = el("li"); const left = el("div"); left.append(el("b", null, r.name), el("small", null, r.city));
+        const [label, cls] = STATUS[r.status] || [r.status, ""];
+        li.append(left, el("span", "chip-s" + (cls ? " " + cls : ""), label)); ul.append(li);
+      }
+      $("mineBox").hidden = !ul.children.length;
+    } catch (e) { $("mineBox").hidden = true; }
+  }
+  $("addBtn").addEventListener("click", openAddForm);
+  $("sheet").addEventListener("close", () => $("sheetIn").classList.remove("pad"));
+
   /* ---------- votes (trip API) ---------- */
   async function api(method, path, body) {
     const tok = await freshToken();
     if (!tok) throw Object.assign(new Error("signed out"), { code: 401 });
     const r = await fetch(cfg.apiUrl + path, { method, headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-    if (!r.ok) throw Object.assign(new Error("api " + r.status), { code: r.status });
+    if (!r.ok) { let msg = ""; try { msg = (await r.json()).error || ""; } catch (e) {} throw Object.assign(new Error("api " + r.status), { code: r.status, msg }); }
     return r.json();
   }
   async function loadVotes() {
@@ -420,6 +477,7 @@
   function setSignedOut() {
     canVote = false; myId = null; myVotes = new Set(); votes = new Map(); clearInterval(poll);
     authButton(false); $("status").textContent = "Browse freely. Sign in with Google or an email code to heart places and see the group's picks.";
+    $("addBtn").textContent = "Sign in to add"; $("mineBox").hidden = true;
     renderAll();
   }
   async function startVotes() {
@@ -431,7 +489,8 @@
     const c = claimsOf(idToken); myId = c.sub || null; canVote = !!myId;
     authButton(true, c.given_name || (c.name || "").split(" ")[0] || (c.email || "").split("@")[0]);
     $("status").textContent = "";
-    await loadVotes();
+    $("addBtn").textContent = "+ Add a place";
+    await loadVotes(); loadMine();
     clearInterval(poll); poll = setInterval(() => { if (!document.hidden) loadVotes(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && canVote) loadVotes(); });
   }

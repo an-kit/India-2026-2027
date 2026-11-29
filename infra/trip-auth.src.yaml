@@ -304,6 +304,90 @@ Resources:
         - Key: project
           Value: dhaba
 
+  SubmissionsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Places suggested by invited friends, waiting for Ankit's review (OpenSpec change friend-place-submissions).
+        must:
+          - Name starts with dhaba- for the deployer's IAM scope and the workload boundary.
+          - Never holds email addresses; first name and account id only.
+    Properties:
+      TableName: !Sub "${AWS::StackName}-submissions"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: sub
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sub
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  SubmissionsLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-submissions"
+      RetentionInDays: 14
+
+  SubmissionsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${AWS::StackName}-submissions"
+      PermissionsBoundary: !Sub "arn:aws:iam::${AWS::AccountId}:policy/DhabaWorkloadBoundary"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: submissions-table-and-log
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:Scan, dynamodb:PutItem]
+                Resource: !GetAtt SubmissionsTable.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${SubmissionsLogs.Arn}"
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  SubmissionsFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-submissions"
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt SubmissionsRole.Arn
+      Timeout: 10
+      MemorySize: 128
+      LoggingConfig:
+        LogGroup: !Ref SubmissionsLogs
+      Environment:
+        Variables:
+          TABLE: !Ref SubmissionsTable
+      Code:
+        ZipFile: |
+          __SUBMISSIONS_CODE__
+      Tags:
+        - Key: project
+          Value: dhaba
+
   ApiLogs:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -317,7 +401,7 @@ Resources:
       ProtocolType: HTTP
       CorsConfiguration:
         AllowOrigins: [!Ref SiteUrl]
-        AllowMethods: [GET, PUT, OPTIONS]
+        AllowMethods: [GET, PUT, POST, OPTIONS]
         AllowHeaders: [authorization, content-type]
         MaxAge: 600
       Tags:
@@ -360,6 +444,32 @@ Resources:
       AuthorizerId: !Ref JwtAuthorizer
       Target: !Sub "integrations/${VotesIntegration}"
 
+  SubmissionsIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt SubmissionsFn.Arn
+      PayloadFormatVersion: "2.0"
+
+  PostSubmissionRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: POST /submissions
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub "integrations/${SubmissionsIntegration}"
+
+  GetMySubmissionsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /submissions/me
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub "integrations/${SubmissionsIntegration}"
+
   DefaultStage:
     Type: AWS::ApiGatewayV2::Stage
     Properties:
@@ -383,7 +493,17 @@ Resources:
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*"
 
+  SubmissionsInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SubmissionsFn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*"
+
 Outputs:
+  SubmissionsTableName:
+    Value: !Ref SubmissionsTable
   ApiUrl:
     Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
   UserPoolId:
