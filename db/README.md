@@ -222,3 +222,5 @@ This is manual for now; nothing schedules it yet.
 - `seed_cities.sql`: cities the saved collections and trips point at, with aliases (Baroda, Bombay).
 - `import_saved_posts.py`, `load_mentions.py`, `mentions/`: saved posts and the places they name, described above.
 - `checks.sql`, `purge_candidates.sql`, `purge_place_coords.sql`, `apply.py`: described above.
+
+The shared trip site (publishing, inviting people, deploying) is documented in [infra/README.md](../infra/README.md).

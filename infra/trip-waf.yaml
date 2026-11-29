@@ -1,0 +1,111 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Web firewall for the trip site's CloudFront distribution (OpenSpec change public-trip-site, section 7).
+  Deploy in us-east-1 as dhaba-trip-edge-staging. Required by the CloudFront flat-rate Free plan, which
+  includes it at no charge and never bills overages; blocked requests do not count toward the plan allowance.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  RateLimitPer5Min:
+    Type: Number
+    Default: 500
+    MinValue: 100
+    Description: Requests one IP address may make in 5 minutes before it is blocked (a full page load is about 30)
+  SiteDistributionId:
+    Type: String
+    Default: ""
+    Description: >-
+      The site's CloudFront distribution id (site stack output DistributionId). Set it only after the
+      distribution uses this web ACL; that creates the flat-rate Free plan subscription.
+
+Conditions:
+  HasSite: !Not [!Equals [!Ref SiteDistributionId, ""]]
+
+Resources:
+  SiteWebAcl:
+    Type: AWS::WAFv2::WebACL
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Stops bots and floods before they reach CloudFront billing; the Free flat-rate plan requires a web ACL.
+        must:
+          - Scope CLOUDFRONT, so it lives in us-east-1.
+          - At most 5 rules (Free plan limit); no custom rule groups, Bot Control or fraud rule sets.
+          - Used by this one distribution only (plans reject shared web ACLs).
+    Properties:
+      Name: !Sub "${AWS::StackName}-site"
+      Scope: CLOUDFRONT
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: !Sub "${AWS::StackName}-site"
+      Rules:
+        - Name: rate-limit-per-ip
+          Priority: 0
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: !Ref RateLimitPer5Min
+              EvaluationWindowSec: 300
+              AggregateKeyType: IP
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: rate-limit-per-ip
+        - Name: aws-ip-reputation
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: aws-ip-reputation
+        - Name: aws-known-bad-inputs
+          Priority: 2
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesKnownBadInputsRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: aws-known-bad-inputs
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  FreePlan:
+    Type: AWS::PricingPlanManager::Subscription
+    Condition: HasSite
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Flat-rate Free plan for the site, so bot traffic can never add CloudFront or WAF charges.
+        must:
+          - Covers exactly the site distribution and its own web ACL.
+          - At most 3 Free plans per account; one is already used by another project's distribution.
+    Properties:
+      PlanFamily: CloudFront
+      PlanTier: FREE
+      ResourceArns:
+        - !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistributionId}"
+        - !GetAtt SiteWebAcl.Arn
+
+Outputs:
+  WebAclArn:
+    Value: !GetAtt SiteWebAcl.Arn
+  FreePlanArn:
+    Condition: HasSite
+    Value: !Ref FreePlan
+  FreePlanStatus:
+    Condition: HasSite
+    Value: !GetAtt FreePlan.Status
