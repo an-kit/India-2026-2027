@@ -18,6 +18,24 @@
    },
    "google_place_id": "ChIJ4Q0CxnMCDTkRXZhd_uHk6e4",
    "match_note": "the Google place ID encodes the same map feature as the submitted Maps link"
+  },
+  {
+   "status": "matched",
+   "name": "Shree Naveen Peda Wala",
+   "type": "food",
+   "city": "Jaipur",
+   "country": "IN",
+   "area": "Vidhyadhar Nagar",
+   "reason": "Winter Special Saag Rota in Jaipur, made in Desi Ghee with ROta",
+   "sources": [
+    "https://www.instagram.com/reel/DgRjAvwhQeo/?gwpx=MnpscmdoY3RlNHBs"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1795976972326-3e2f"
+   },
+   "google_place_id": "ChIJ3QpN7sKzbTkRxTyhPwGoPPE"
   }
  ]
 }
