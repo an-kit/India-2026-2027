@@ -4,7 +4,7 @@ Usage (from the project root):
   db/.venv/bin/python db/publish_site.py            # export + upload + invalidate
   db/.venv/bin/python db/publish_site.py --dry-run  # export and check only; no upload
 
-Only Mumbai, Vadodara, Jaipur and Delhi are published (OpenSpec change public-trip-site).
+Only Mumbai, Vadodara, Jaipur, Delhi and Agra are published (OpenSpec change public-trip-site).
 Votes live in DynamoDB and are not touched by publishing.
 """
 import argparse
@@ -19,7 +19,7 @@ import apply
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-CITIES = ["Mumbai", "Vadodara", "Jaipur", "Delhi"]
+CITIES = ["Mumbai", "Vadodara", "Jaipur", "Delhi", "Agra"]
 STAGE = "staging"
 AWS = ["--profile", "dhaba", "--region", "us-east-2"]
 SHORT = "public, max-age=60"       # page, script and data: updates show within a minute after invalidation
