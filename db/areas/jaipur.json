@@ -1,0 +1,272 @@
+{
+ "city": "Jaipur",
+ "reviewed": "2026-11-29 by Ankit",
+ "areas": [
+  {
+   "place": "Jagannath Pakodiwala",
+   "google_place_id": "ChIJIUAlaEuxbTkRNNhXoBFfF7k",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Kanji Bada stall",
+   "google_place_id": "ChIJpzLAhSaxbTkR32cdS5FnYwY",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Lalaji Chole Bhature",
+   "google_place_id": "ChIJGyvxFFGxbTkRVBzETCF-89k",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Prajeet Chaat Bhandar",
+   "google_place_id": "ChIJr6JTTVKxbTkRZUb0ZhyrEmo",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Sambhariya Feeni Wale",
+   "google_place_id": "ChIJKf5VgBy0bTkR0FDZmDWI5T8",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Samrat and Ishwarji Gajak",
+   "google_place_id": "ChIJD7FSLLO2bTkRuLnRzPPaP1A",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Shree Shyam Daal Pakwan",
+   "google_place_id": "ChIJGYbC77GxbTkRQ9RrQJzVbQk",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Vijay Stores",
+   "google_place_id": "ChIJsx_wqPK0bTkRH8S6xIkyrFA",
+   "area": "Chandpole, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "GC Dairy",
+   "google_place_id": "ChIJQXQm00yxbTkRA3Pkhh9vdOI",
+   "area": "Chaura Rasta, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Memsaab",
+   "google_place_id": "ChIJjTANxbO2bTkRDmgcAy8uPvY",
+   "area": "Bapu Bazaar, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "KAJA",
+   "google_place_id": "ChIJ21s0y7O2bTkR_Locvr7eG2c",
+   "area": "Bapu Bazaar, Old City",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Shree Shyam Club Kachori",
+   "google_place_id": "ChIJa4LYFqK3bTkR55V0o0xfvdw",
+   "area": "Raja Park",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Swaad",
+   "google_place_id": "ChIJASc9z261bTkRSHgwT4qjiYA",
+   "area": "Vaishali Nagar",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Tap the Roots",
+   "google_place_id": "ChIJv5Z5ppK1bTkRpwUjQUa1bj8",
+   "area": "C-Scheme",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "The Boss",
+   "google_place_id": "ChIJzdBKTXa1bTkRrUSFEBItwrc",
+   "area": "Tonk Road",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Maa Ki Dhani",
+   "google_place_id": "ChIJmzsuPgC1bTkRabhnQDdqDKc",
+   "area": "Mansarovar",
+   "source": "caption",
+   "note": "the place's own reel captions name this locality"
+  },
+  {
+   "place": "Amer Fort",
+   "google_place_id": "ChIJ-w3Sy1qwbTkRK34UR2ffIWI",
+   "area": "Amer",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Jagat Shiromani Temple",
+   "google_place_id": "ChIJ07n3x7SxbTkRovdTWqdr7ig",
+   "area": "Amer",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Panna Meena Ka Kund",
+   "google_place_id": "ChIJ94NTG7WxbTkRcBL55cQFS98",
+   "area": "Amer",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Jal Mahal",
+   "google_place_id": "ChIJ62S-iQGxbTkRR6nEIhnuZpM",
+   "area": "Amer Road",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Man Sagar Lake",
+   "google_place_id": "ChIJ41tsXxyxbTkR6fd9gIvisUw",
+   "area": "Amer Road",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Nahargarh Fort",
+   "google_place_id": "ChIJ0fNH81yxbTkRi56uF-amqgo",
+   "area": "Nahargarh Hills",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Gaitore Ki Chhatriyan",
+   "google_place_id": "ChIJUa3-i0GxbTkRwAHCwLFTIeU",
+   "area": "Nahargarh Road",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Hawa Mahal",
+   "google_place_id": "ChIJpQvTG0uxbTkRDLLMHlNdDoY",
+   "area": "Badi Chaupar, Old City",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Isarlat",
+   "google_place_id": "ChIJ2-vgqE2xbTkRS1ab-9TqZaM",
+   "area": "Tripolia Bazaar, Old City",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "City Palace",
+   "google_place_id": "ChIJwbAghgu0bTkRYHt9ATEVgEQ",
+   "area": "Old City",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Jantar Mantar",
+   "google_place_id": "ChIJaXD1f0yxbTkRvquNoSkESuk",
+   "area": "Old City",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Albert Hall Museum",
+   "google_place_id": "ChIJXyn5OrC2bTkRaGk8EzNDuwU",
+   "area": "Ram Niwas Garden",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Galtaji Temple",
+   "google_place_id": "ChIJ4dpHPSm3bTkRL6697rELJa8",
+   "area": "Galta Ji",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Patrika Gate",
+   "google_place_id": "ChIJ4TVkaQC1bTkRJD5Ibk-uZSA",
+   "area": "Jawahar Circle",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Gandhi Vatika",
+   "google_place_id": "ChIJLRLzkbW3bTkR_c5wTjdrBBU",
+   "area": "Central Park",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Sisodia Rani Garden",
+   "google_place_id": "ChIJkzbjKhm3bTkRNiCT5-dA6vU",
+   "area": "Agra Road",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Vidyadhar Garden",
+   "google_place_id": "ChIJq5wk2R-3bTkRLw-MpqvXGMg",
+   "area": "Agra Road",
+   "source": "landmark",
+   "note": "well-known location of the sight"
+  },
+  {
+   "place": "Banana Leaf",
+   "google_place_id": "ChIJ27eC-Me3bTkRf3iTco3ZbOA",
+   "area": "Malviya Nagar",
+   "source": "overture",
+   "note": "Overture address names Malviya Nagar; nearest of 2 branches to the saved place (0.09 km)"
+  },
+  {
+   "place": "Murli Paan Bhandar",
+   "google_place_id": "ChIJ1epUMdC1bTkRCePDo8BFc3s",
+   "area": "Tonk Road",
+   "source": "overture",
+   "note": "Overture address names Tonk Road; nearest of 2 branches to the saved place (0.02 km)"
+  },
+  {
+   "place": "Thali and More",
+   "google_place_id": "ChIJQzuEigK0bTkRnCgFaNHJOiU",
+   "area": "C-Scheme",
+   "source": "overture",
+   "note": "reel names C-Scheme and Bani Park; nearest Overture branch (0.01 km) is on Sarojini Marg, C-Scheme"
+  },
+  {
+   "place": "Sri Moturam Prasadam",
+   "google_place_id": "ChIJmxspTo21bTkR2H3recPj2So",
+   "area": "C-Scheme",
+   "source": "overture",
+   "note": "reel names C-Scheme and Bani Park; Overture listing (0.00 km) is on Yudhister Marg, C-Scheme"
+  },
+  {
+   "place": "Benneluru",
+   "google_place_id": "ChIJkShpqae1bTkRW0OZjIbEEdQ",
+   "area": "Vaishali Nagar",
+   "source": "overture",
+   "note": "Overture listing (0.01 km from the saved place) is on Gautam Marg; Ankit confirmed Vaishali Nagar on 2026-11-29"
+  }
+ ]
+}
