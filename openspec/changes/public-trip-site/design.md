@@ -20,7 +20,7 @@ See proposal.md. The current page is a claude.ai artifact (`https://claude.ai/ar
 - **Google client secret** is created by Ankit in Google Cloud and stored by Ankit as a Secrets Manager secret `dhaba/trip/google-oauth` following the project's secret rules (the agent never reads it). The auth template reads it with a `{{resolve:secretsmanager:...}}` dynamic reference.
 - **Votes API:** `GET /votes` returns `[{sub, name, places}]` for everyone (signed-in only, since the route is behind the authorizer); `PUT /votes/me` with `{places: [ids]}` writes the caller's own item using `sub` and `name` from the validated token, never from the body; place ids are integers, at most 500, deduplicated. CORS allows only the CloudFront origin.
 - **Page:** `site/index.html` is the artifact page with the `window.claude` calls replaced by a small module: sign-in button, PKCE login redirect to managed login, token exchange, tokens kept in `sessionStorage` (low-value data; refresh token rotation on, access token lifetime 60 minutes), `GET /votes` after sign-in, `PUT /votes/me` on each heart. Not signed in: hearts show a "Sign in to vote" prompt; browsing works fully. `site/config.json` holds only public ids and URLs, written from the stack outputs at publish time.
-- **Publish:** `db/publish_site.py` exports trip-city places (same query as the artifact export, filtered to the four cities), writes `places.json`, syncs `site/` and the photos to the bucket with content types and cache headers, and creates a CloudFront invalidation for `/index.html`, `/places.json` and `/config.json`. Photos and credits are copied from the artifact build into `site/img/` and `site/credits.json`.
+- **Publish:** `db/publish_site.py` exports trip-city places (same query as the artifact export, filtered to the trip cities), writes `places.json`, syncs `site/` and the photos to the bucket with content types and cache headers, and creates a CloudFront invalidation for `/index.html`, `/places.json` and `/config.json`. Photos and credits are copied from the artifact build into `site/img/` and `site/credits.json`.
 - **IAM additions** (applied by Ankit as administrator to `DhabaDeployer`, after he exports and checks the current policy): `cloudformation:*` on stacks `dhaba-*`; CloudFront create/update/get/tag/invalidate distributions, origin access controls and response-headers policies, scoped to resources tagged `project=dhaba` where the service supports it, keeping the existing deny; `cognito-idp:*` on user pools tagged `project=dhaba` plus `CreateUserPool`/`TagResource` with a request tag condition; `apigateway:*` on APIs tagged `project=dhaba`; `dynamodb:*` on `table/dhaba-*`; `secretsmanager:DescribeSecret` on `dhaba/*` (no `GetSecretValue`; CloudFormation resolves the reference); `iam:CreateRole`/`PutRolePolicy`/`PassRole` only for `dhaba-*` roles with the `DhabaWorkloadBoundary` boundary (likely already present). The exact JSON is produced in task 1.1 for review.
 
 ## Risks / Trade-offs
@@ -53,7 +53,7 @@ Rollback: delete both stacks (the bucket is emptied first); nothing else in the 
 
 ## Decision: browsing stays open
 
-- Anyone with the link can browse the four cities' places; signing in (invite list only) is needed to heart places and to see who picked what. Confirmed by Ankit on 2026-11-28.
+- Anyone with the link can browse the trip cities' places; signing in (invite list only) is needed to heart places and to see who picked what. Confirmed by Ankit on 2026-11-28.
 - The invite check runs at account creation only. Removing an email from the list does not lock out an account already created; disable it with `aws cognito-idp admin-disable-user` if needed.
 
 
@@ -65,3 +65,9 @@ Rollback: delete both stacks (the bucket is emptied first); nothing else in the 
 - The subscription is created with `aws pricing-plan-manager create-subscription` unless a CloudFormation resource type for it is confirmed in the account; it is recorded in `infra/README.md` either way.
 - The votes API is not behind CloudFront and is not covered; its stage throttle (10 requests a second, burst 20) bounds it.
 - Outcome (2026-11-28): the Free plan rejected the distribution twice ("not eligible for this subscription tier", no reason given). It was accepted after switching to the AWS managed SecurityHeadersPolicy (the Free tier allows no custom response header policies) and PriceClass_All. Both stay required while on the plan.
+
+## Decision: Agra joins the trip cities (2026-11-29)
+
+- Ankit added Agra to the published cities. Its 13 researched suggestions (Taj Mahal, Agra Fort, Mehtab Bagh, Panchhi Petha and others) were already loaded; publishing now includes them.
+- The city banner uses a Wikimedia Commons photo of the Taj Mahal (CC BY-SA 4.0, credited in the page); the city colour is a deep purple, distinct from the other four.
+- The add-a-place form (change friend-place-submissions) still accepts only the first four cities until its API's city list is updated and redeployed.

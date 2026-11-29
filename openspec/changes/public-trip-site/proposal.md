@@ -11,7 +11,7 @@ The trip page "India Trip - 2026-2027" lives as a claude.ai artifact. Ankit's Cl
 - An invite list: only email addresses Ankit adds can create an account; anyone can browse without signing in.
 - A small voting API: API Gateway HTTP API with a Cognito JWT authorizer, one Lambda function and an on-demand DynamoDB table `dhaba-trip-votes`. A person can change only their own picks; everyone signed in sees everyone's picks with names.
 - The page is adapted from the artifact: same design and features, with the claude.ai sharing calls replaced by the site's own sign-in and API.
-- A publish script that exports Mumbai, Vadodara, Jaipur and Delhi places from staging, uploads the site to S3 and refreshes CloudFront.
+- A publish script that exports Mumbai, Vadodara, Jaipur, Delhi and Agra places from staging, uploads the site to S3 and refreshes CloudFront.
 - All infrastructure as CloudFormation templates in `infra/`, tagged `project=dhaba`.
 
 Out of scope: WhatsApp sign-in (needs a Meta WhatsApp Business account, a verified number and paid messages; a later change), SMS codes (India sender registration), Apple sign-in, a custom domain, moving existing artifact hearts.

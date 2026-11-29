@@ -1,5 +1,5 @@
 (function () {
-  const CITIES = [["mumbai", "Mumbai"], ["vadodara", "Vadodara"], ["jaipur", "Jaipur"], ["delhi", "Delhi"]];
+  const CITIES = [["mumbai", "Mumbai"], ["vadodara", "Vadodara"], ["jaipur", "Jaipur"], ["delhi", "Delhi"], ["agra", "Agra"]];
   const CRAVINGS = [
     ["Pav bhaji", ["pav bhaji", "bhaji"]], ["Vada pav", ["vada pav", "wada pav"]], ["Chaat", ["chaat", "pani puri", "bhel", "golgappa", "dahi bhalle", "samosa"]],
     ["Kachori", ["kachori"]], ["Dosa & idli", ["dosa", "idli", "south indian", "medu"]], ["Thali", ["thali"]],
@@ -9,11 +9,11 @@
     ["Chai & coffee", ["chai", "tea", "coffee", "matcha"]], ["Breakfast", ["breakfast", "poha"]], ["Pizza", ["pizza"]],
     ["Punjabi", ["punjabi", "dhaba", "paratha", "makki"]], ["Sights", ["__sight__"]]
   ];
-  const CITY_IMG = { mumbai: "city-mumbai", vadodara: "city-vadodara", jaipur: "city-jaipur", delhi: "city-delhi" };
+  const CITY_IMG = { mumbai: "city-mumbai", vadodara: "city-vadodara", jaipur: "city-jaipur", delhi: "city-delhi", agra: "city-agra" };
   const SIGHT_IMG = { "amer fort": "amer-fort", "city palace": "city-palace", "hawa mahal": "city-jaipur", "jal mahal": "jal-mahal",
     "albert hall museum": "albert-hall-museum", "jantar mantar": "jantar-mantar", "nahargarh fort": "nahargarh-fort", "patrika gate": "patrika-gate",
     "panna meena ka kund": "panna-meena-ka-kund", "galtaji temple": "galtaji-temple", "red fort": "city-delhi", "humayun's tomb": "humayuns-tomb",
-    "qutub minar": "qutub-minar", "lotus temple": "lotus-temple", "gateway of india": "city-mumbai", "marine drive": "marine-drive",
+    "qutub minar": "qutub-minar", "taj mahal": "city-agra", "lotus temple": "lotus-temple", "gateway of india": "city-mumbai", "marine drive": "marine-drive",
     "chhatrapati shivaji maharaj terminus": "csmt" };
   const DISH_IMG = { "Pav bhaji": "dish-pav-bhaji", "Vada pav": "dish-vada-pav", "Dabeli": "dish-dabeli", "Sev usal": "dish-sev-usal",
     "Kachori": "dish-kachori", "Dal baati": "dish-dal-baati", "Chole": "dish-chole", "Dosa & idli": "dish-dosa", "Chaat": "dish-chaat",

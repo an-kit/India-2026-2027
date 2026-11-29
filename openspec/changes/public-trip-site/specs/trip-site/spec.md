@@ -18,7 +18,7 @@ The site SHALL serve the trip page, its photos, credits and place data over HTTP
 - **THEN** the visitor is redirected to HTTPS
 
 ### Requirement: Only the trip cities are published
-The site SHALL publish place data only for Mumbai, Vadodara, Jaipur and Delhi, and no other city's places SHALL be present in any published file.
+The site SHALL publish place data only for Mumbai, Vadodara, Jaipur, Delhi and Agra, and no other city's places SHALL be present in any published file.
 
 #### Scenario: Other cities absent
 - **WHEN** every published file is searched for a place in Toronto or Surat

@@ -3,7 +3,7 @@
 <title>India Trip - 2026-2027</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://k7i0zfas3l.execute-api.us-east-2.amazonaws.com https://login.india26.an-kit.it.com; base-uri 'self'; form-action 'self'; object-src 'none'">
-<meta name="description" content="Our India trip places in Mumbai, Vadodara, Jaipur and Delhi.">
+<meta name="description" content="Our India trip places in Mumbai, Vadodara, Jaipur, Delhi and Agra.">
 <meta name="theme-color" content="#fbf7f0">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,7 @@
 body[data-city="vadodara"] { --acc: #0f7b57; --acc-soft: #e1f3ea; --acc-text: #0b6648; }
 body[data-city="jaipur"]   { --acc: #cc3f75; --acc-soft: #fce6ef; --acc-text: #a92c5c; }
 body[data-city="delhi"]    { --acc: #b4501f; --acc-soft: #fbeadf; --acc-text: #943f16; }
+body[data-city="agra"]     { --acc: #5b48a8; --acc-soft: #ece8f8; --acc-text: #4a3a91; }
 :root[data-theme="dark"] {
   --bg: #15120f; --surface: #201c18; --ink: #f5f0e8; --muted: #b5ab9c; --line: #352f28; --chip: #2b261f;
   --heart: #ff6b93; --focus: #9bb8ff; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.3); color-scheme: dark;
@@ -30,6 +31,7 @@ body[data-city="delhi"]    { --acc: #b4501f; --acc-soft: #fbeadf; --acc-text: #9
 :root[data-theme="dark"] body[data-city="vadodara"] { --acc-soft: #14322a; --acc-text: #80dbb6; }
 :root[data-theme="dark"] body[data-city="jaipur"]   { --acc-soft: #3b1828; --acc-text: #ff9fc4; }
 :root[data-theme="dark"] body[data-city="delhi"]    { --acc-soft: #38220f; --acc-text: #ffb48f; }
+:root[data-theme="dark"] body[data-city="agra"]     { --acc-soft: #251f3d; --acc-text: #c4b5ff; }
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
@@ -62,7 +64,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .pill[aria-current="true"] img { display: none; }
 .pill[aria-current="true"] .tick { display: grid; }
 .pill[aria-current="true"] .ct { color: rgba(255,255,255,.85); }
-.pill[data-c="mumbai"] { --pc: #1d5fbf; } .pill[data-c="vadodara"] { --pc: #0f7b57; } .pill[data-c="jaipur"] { --pc: #cc3f75; } .pill[data-c="delhi"] { --pc: #b4501f; }
+.pill[data-c="mumbai"] { --pc: #1d5fbf; } .pill[data-c="vadodara"] { --pc: #0f7b57; } .pill[data-c="jaipur"] { --pc: #cc3f75; } .pill[data-c="delhi"] { --pc: #b4501f; } .pill[data-c="agra"] { --pc: #5b48a8; }
 .pill[aria-current="true"] { background: var(--pc); border-color: var(--pc); }
 
 /* City banner */
