@@ -1,0 +1,17 @@
+# Secrets - never commit (OAuth client secret lives in Secrets Manager)
+client_secret*.json
+*.pem
+.env
+.env.*
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Stale archive (copies of files already in db/)
+files.zip

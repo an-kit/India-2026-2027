@@ -1,0 +1,553 @@
+{
+ "source": "instagram",
+ "batch": "gujarat",
+ "collections": [
+  "Surat",
+  "Vadodara food list",
+  "Rajkot"
+ ],
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/C-xSniuOGSZ/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Chorafali with onion, chillies and green chutney; Anand / Vidyanagar, no shop named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DD4B24wye9Y/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Foji Daa Dhaba",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Dumad Chowkdi",
+     "known_for": "Dal makhani, palak kofta, paneer"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDTXDyyoreP/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Devraj Bapa Gathiya",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Chhani Circle",
+     "known_for": "Saurashtra gathiya and bhajiya"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DC1foXGob71/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Shree Rameshwaram Idli",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Pandya Bridge",
+     "known_for": "Rs 10 idli, medu vada"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DC1XFbbuG7l/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Shree Mahakali Bhajiya Center",
+     "type": "food",
+     "city": "Nadiad",
+     "country": "IN",
+     "area": "Piplag, NH64",
+     "known_for": "Bhajiya with its famous chutney"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCwIJC8uKCC/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Shree Hari Samosa Sweets & Farsan",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Wadi, Chokhandi",
+     "known_for": "Rs 10 samosa"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCtmo2egBeB/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Trupti Refreshment",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Mandvi, Laheripura Darwaza",
+     "known_for": "Oldest sev usal in Vadodara, farsan"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCjNtcDvM2x/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Ambika Vijay Restaurant",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Mandvi, Narsinhji Pole",
+     "known_for": "Bhavsar nu sev usal"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCeH7PdA8zQ/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jay Jalaram Sevusal",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Karelibaug",
+     "known_for": "Foamy (fin walu) sev usal and poha"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDZaMErTS9u/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Madhav Kathiyawadi Restaurant",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Makarpura",
+     "known_for": "Rs 45 Kathiyawadi sabzi, khichdi kadhi"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWD1OnvDEqw/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Rajkot food tour, several dishes, no shops named in the caption"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSFTjUCjYmr/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jay Jalaram Steam Dhokla",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "Speedwell Chowk",
+     "known_for": "Steam dhokla"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRT49ZwDC9M/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Shiv Dosa and Pav Bhaji",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "Kalawad Road, Jyotinagar",
+     "known_for": "Rs 140 unlimited dosa, pav bhaji, pani puri"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQy60G5DY_h/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Rajni Dosa",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "Sadhu Vasvani Road",
+     "known_for": "Patiala dosa"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DO-hWJIjVeP/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Rajkot Sandwich",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "University Road, near J.K. Chowk",
+     "known_for": "Cheese chilli kothmir sandwich"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNipxt_h9Ng/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Saheb Golawala",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": null,
+     "known_for": "Gola (ice dessert)",
+     "match_note": "Inferred from the creator's account and hashtags"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNfr8x3Mp19/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jay Bajrang Fancy Dosa & Chinese",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "Nana Mava Road",
+     "known_for": "Fancy dosa"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNSXYSjM3zA/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Tirupati Madras Cafe",
+     "type": "food",
+     "city": "Rajkot",
+     "country": "IN",
+     "area": "Raiya Road",
+     "known_for": "Amul butter masala fry dosa"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DHXq0IlMDOe/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Desi unlimited thali for Rs 150 in Sasan Gir, no place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDFIJ8AtFwf/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sanvi Papdi No Lot",
+     "type": "food",
+     "city": "Bardoli",
+     "country": "IN",
+     "area": "Dhulia Chokdi",
+     "known_for": "Papad no mandvo"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCYbZw6Rt14/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Recipe for Dumas-style tameta puri, not a shop"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCVusH1IlOR/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sunny Paji Da Dhaba",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Pal Gam, Gaurav Path Road",
+     "known_for": "Punjabi food, paratha"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCReNi1of-2/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Handvo, no place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCJKDG_hj9-/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Kaju lasan Mysore (dish), no place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DB_eHHWPN_O/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sigdi Dosa",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": null,
+     "known_for": "90+ kinds of western dosa",
+     "match_note": "Name guessed from hashtags #sigdidosa #dosasigdi"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DByMd5Ct-zb/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sai Siddhi Pav Bhaji",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Udhna Darwaja, Khatodra",
+     "known_for": "Surat special pav bhaji"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DBtmKTGt1So/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Dil Khush Dabeli",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Althan Canal Road",
+     "known_for": "Cheese gotala pav"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DBqso0qoVgG/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Tipsy Topsy",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Nanpura",
+     "known_for": "Oldest restaurant in Surat; food served on a toy train"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DBIu1DYJJt-/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": null
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DBDjfavoJJC/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Bheru Bhavani Pav Bhaji",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Bharthana, City Light",
+     "known_for": "Amul butter pav bhaji"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DA-bvLlI3L9/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Fruit basket chaat (pani puri twist) near Dhiraj Sons, Althan Road, Surat; stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DAvuHAcNXuW/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Gusto's Pizzeria",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Vesu, Someshwar Circle",
+     "known_for": "Neapolitan-style pizza"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DAh9FfMoRiu/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Pakoda stall selling 500+ a day near Kiran Chowk, Varachha, Surat; not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DAKoSDuBUvp/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jalaram Khaman",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": null,
+     "known_for": "Khaman dhokla",
+     "match_note": "Inferred from the creator's account name"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C_hb3lWxt7J/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Gopal Vadapav",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Near Pramukh Swami bridge, GIDC",
+     "known_for": "Vada pav"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C_XMuEmBFVz/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jalaram Nasta Center",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": "Sagrampura, Navsari Bazar",
+     "known_for": "Ratalu puri, stuffed tomato bhajiya"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C_LKt11SeJV/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jay Shankar Lassi",
+     "type": "food",
+     "city": "Surat",
+     "country": "IN",
+     "area": null,
+     "known_for": "Thick lassi that does not spill"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDWq7eCtYL0/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Kandoi Kaka Khandvi",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Khandvi, 20 years old",
+     "match_note": "City assumed from the collection; caption names no city"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDM9WnMhBm6/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "K's Charcoal",
+     "type": "food",
+     "city": "Ahmedabad",
+     "country": "IN",
+     "area": "Sindhu Bhavan Marg",
+     "known_for": null
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C92Vuh0MGDx/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sanvi Papdi No Lot",
+     "type": "food",
+     "city": "Bardoli",
+     "country": "IN",
+     "area": "Dhulia Chokdi",
+     "known_for": "Papad no mandvo"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DC_yXbEIg_9/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Bufala Pizzeria",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Neapolitan pizza, burrata panuozzo"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRfYcUejUHM/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Street interview on Kalawad Road, Rajkot; not a food place"
+    }
+   ]
+  }
+ ]
+}

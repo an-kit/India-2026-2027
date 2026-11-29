@@ -1,0 +1,933 @@
+{
+ "source": "instagram",
+ "batch": "baroda",
+ "collections": [
+  "BDq list",
+  "BDq list New"
+ ],
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/DgAYN9oMlrY/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Nagpal's",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Chole bhature",
+     "match_note": "Name from the tagged handle",
+     "google_place_id": "ChIJH1zKmOfHXzkRhBAzF5cG3fM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Dfy7mpWO5rv/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Irani chai near Inox, Vadodara; stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfZBToyhdlH/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Bhai Bhai Dabeli",
+     "known_for": "Classic Baroda dabeli, Rs 30",
+     "match_note": "Chain; no Subhanpura branch found; wrong branch, unmatched by Ankit"
+    },
+    {
+     "status": "matched",
+     "name": "A One Kachhi Dabeli",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Market Char Rasta",
+     "known_for": "Spicy Kutchi dabeli, Rs 25",
+     "google_place_id": "ChIJKeGrVnDFXzkR8Hino9FS7VU"
+    },
+    {
+     "status": "matched",
+     "name": "Shiv Shakti Dabeli",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Rajmahal Road",
+     "known_for": "Cheesy loaded dabeli, Rs 40",
+     "google_place_id": "ChIJk5EvIfXFXzkRMhCdphloVLk",
+     "match_note": "Pin near Nyay Mandir; caption says Rajmahal Road; verified by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfEyuZGx4U5/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Wood apple, seasonal fruit; no place"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/De4rL8VTfpY/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Frankie at the Vadodara central bus stand; stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DehofcLNfy5/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DeUFmXsh3sN/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Sainath Pavbhaji and Pulav",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Harni, Gada Circle",
+     "known_for": "35+ kinds of pav bhaji",
+     "google_place_id": "ChIJbZN2hczPXzkRm4RnpfA3ab8"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Db8enKQpCIh/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Chilli & Chutney",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Waghodia Road, Vaikunth Char Rasta",
+     "known_for": null,
+     "google_place_id": "ChIJwxrch-LFXzkR0nQV12IAvbI"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Da5JLUvo0G8/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Ricco Cafe",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Sevasi Canal Road",
+     "known_for": null,
+     "google_place_id": "ChIJVQrVRH3JXzkR3rj8sWWR3kc"
+    },
+    {
+     "status": "matched",
+     "name": "Shozo Cafe & Bakery",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Bhayli",
+     "known_for": null,
+     "google_place_id": "ChIJhynnrQ_HXzkRVnH62NJfnzY"
+    },
+    {
+     "status": "matched",
+     "name": "VOKA Restrocafe",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Akota",
+     "known_for": null,
+     "google_place_id": "ChIJ6YrcIEXHXzkRzthDZOneG-M"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DY7DOHlSdOB/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Hari Om Dal Bati",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri",
+     "known_for": "Dal bati",
+     "google_place_id": "ChIJZafE99vOXzkRPa2zCZtnqzw",
+     "match_note": "Has several outlets; post is about the new Gotri one; accepted by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DXg9GkHkbfk/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Pizziiolo",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Wood-fired Neapolitan pizza from Rs 249",
+     "google_place_id": "ChIJR4-NXK_FXzkRiefjB1FHnHg",
+     "match_note": "Two branches; accepted by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWYSRp-kdul/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Kishan Kulche",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Chole kulche, butter masala kulche",
+     "google_place_id": "ChIJdcbx7vzPXzkRfcinnowGoUY",
+     "match_note": "Karelibagh stall; verified by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVtLzbgiVlO/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Indori Poha",
+     "known_for": "Indori poha",
+     "match_note": "No Dabhoi Road result"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DSXTuTsjZuD/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Winter food options in Vadodara; places only in the images"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSP8UW5Ar7m/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Gurukrupa",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gorwa",
+     "known_for": "Breakfast",
+     "google_place_id": "ChIJO0YcBdbJXzkRQv2k7NkEsqQ",
+     "match_note": "Gorwa, opposite JK School"
+    },
+    {
+     "status": "unmatched",
+     "name": "Gayatri",
+     "known_for": "Breakfast",
+     "match_note": "Generic name; no Gorwa result"
+    },
+    {
+     "status": "unmatched",
+     "name": "Bapa Sitaram",
+     "known_for": "Breakfast",
+     "match_note": "Generic name; no Gorwa result"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSM7gRFkoW0/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Top 3 vada pav in Vadodara; names only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSH4uS-kYzv/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Natural Ponk Center",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Karelibaug, Muktanand Circle",
+     "known_for": "Ponk (winter tender jowar)",
+     "google_place_id": "ChIJ0f4b4UbPXzkRrHfgcDSR-28",
+     "match_note": "Listed as temporarily closed"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DR4bDBgksjp/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Chatako Pani Puri",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Ellora Park",
+     "known_for": "Pani puri and chaat",
+     "google_place_id": "ChIJdYBIsb_IXzkRMvuCD3mEufs"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DR3-RjKDLcS/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Padharo Cafe",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Ellora Park",
+     "known_for": null,
+     "google_place_id": "ChIJ_XgR383JXzkRwM_2pW0CFpk",
+     "match_note": "Caption says opposite Geeta Lodge; verified by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRymeDnkg_6/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Atithi Pure Veg",
+     "known_for": null,
+     "match_note": "Only a Waghodia Road result"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRxCqXjD1JP/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Pind Chaliye",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri-Vasna Road",
+     "known_for": "Dhaba-style Punjabi food",
+     "google_place_id": "ChIJxy5swZ3JXzkROgHTri5n-58"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRtgSiqj-2_/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Yanki Sizzlerr",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri-Sevasi",
+     "known_for": "Sizzlers",
+     "google_place_id": "ChIJNeo42VvJXzkRHG-JwU8ljTc"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DRtbLnEiEI_/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Yanki Sizzlerr",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri-Sevasi",
+     "known_for": "Sizzlers",
+     "google_place_id": "ChIJNeo42VvJXzkRHG-JwU8ljTc"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DRoaqN2jK6G/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "The House of Makeba",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Palak patta chaat",
+     "google_place_id": "ChIJTUpOZIjJXzkR0oWrkMyN9mE"
+    },
+    {
+     "status": "matched",
+     "name": "Niro by Ninis",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Mushroom cheese croissant sandwich",
+     "google_place_id": "ChIJC-cTHW3HXzkRj5ZDidzzP9w"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRkKf0LAr3a/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Shree Shakti",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Ellora Park",
+     "known_for": "Breakfast",
+     "google_place_id": "ChIJTers7mvJXzkR3kzeZ56j0V4",
+     "match_note": "Ellora Park, Inox Road"
+    },
+    {
+     "status": "unmatched",
+     "name": "Jalaram L&K",
+     "known_for": "Breakfast",
+     "match_note": "Search returned unrelated businesses"
+    },
+    {
+     "status": "unmatched",
+     "name": "Mahalaxmi",
+     "known_for": "Breakfast",
+     "match_note": "Search returned unrelated businesses"
+    },
+    {
+     "status": "unmatched",
+     "name": "MBA South Corner",
+     "known_for": "South Indian breakfast",
+     "match_note": "Listed as closed permanently"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRenRhhk7ji/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRellkfDJjS/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Om Pind Da Dhaba",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri Road",
+     "known_for": "Sarson ka saag, makki di roti, baingan bharta",
+     "google_place_id": "ChIJB_02QjXJXzkRKo9yUbv7q3s"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRce5X2jBWI/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRXKOKqDJOD/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Bajrang Gathiya Bhajiya",
+     "known_for": "Gathiya, bhajiya",
+     "match_note": "Inferred from the creator's account name; Several shops; caption names none"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRUm244DPIq/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Mahavir Pav Bhaji",
+     "known_for": "Pav bhaji",
+     "match_note": "Caption says near DMart, opposite Shri Nath Vidhyalaya; Several shops; unclear which"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRMniOlEpt-/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "RC Centric Cafe",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vasna-Bhayli Road",
+     "known_for": null,
+     "google_place_id": "ChIJrU8O0BTJXzkRn0u8YYDu_-Y"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRAICwOgvyY/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Gulab Pattice Center",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Warasiya, RTO",
+     "known_for": "Pattice",
+     "google_place_id": "ChIJw5RGmxbPXzkRsSf-U78GKT4",
+     "match_note": "Listed as temporarily closed"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ_9-2biEfe/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Mexicano street stall",
+     "known_for": "Nachos, burritos, tacos",
+     "match_note": "Street stall; no match"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ_DBq4CJFk/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "The Cafe Benne Dosa",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vasna-Bhayli Road",
+     "known_for": "Benne dosa",
+     "google_place_id": "ChIJ1SaZTADJXzkRHzL-R4LaFEY"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ9KorAEWWT/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Mannshanti Handvo Center",
+     "known_for": "Handvo, dhokla with 3 chutneys, papdi no lot",
+     "match_note": "Only the old, closed location found"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ6zMDcCOhf/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Kutchi Bites",
+     "known_for": "Rs 25 Kutchi dabeli",
+     "match_note": "Chain; no Alkapuri branch found"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ6m1hrkSl8/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Kancha",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Nizampura",
+     "known_for": "Korean frankie",
+     "google_place_id": "ChIJ-f9PagDJXzkReeRoFslFUHM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQmD9ADjM79/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Charmy Farsan",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Fatehganj",
+     "known_for": "Veg cheese roll",
+     "google_place_id": "ChIJAQAAwDbPXzkRmJwooI8pGNs"
+    },
+    {
+     "status": "matched",
+     "name": "Gunjan Sev Usal",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Fatehganj",
+     "known_for": "Sev usal",
+     "google_place_id": "ChIJUd0tEmrPXzkRuGPhmUZQPPg"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQlNV8hiK-z/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Umiya Annapurna Kathiyawadi Dhaba",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vadsar",
+     "known_for": "Kathiyawadi and Punjabi food",
+     "google_place_id": "ChIJj8A2KADHXzkRLI32KWtg2r4"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQeUQ7ej5IV/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Seven Herbs",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Mexican: 15-dip platter, nachos",
+     "google_place_id": "ChIJDdWbyp_HXzkRLs0vZlsVQpg"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQMTaVJDen-/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Dragons Spice",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gotri-Vasna Road",
+     "known_for": "Indo-Chinese",
+     "google_place_id": "ChIJewFDFgDJXzkRId4A27qdBg0"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQHRF73k10B/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "1331 Thirteen Thirty One",
+     "known_for": "Coffee and matcha",
+     "match_note": "Several 1331 venues; unclear which"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQHCNXuE-PK/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Southak",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian sadhya",
+     "google_place_id": "ChIJzWe4ssnJXzkRikKQY-LogJg",
+     "match_note": "Two branches; accepted by Ankit"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DQGLpQrgXwl/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Conde Nast Traveller guide to Vadodara food; names cut off in the caption"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQCWllkk_IE/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Cutting roll kulfi in Vadodara; stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DP5kdc6iAsK/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Taste Carnival",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vasna-Bhayli Road",
+     "known_for": "Punjabi, Mexican, Italian, Chinese",
+     "google_place_id": "ChIJ51-DfwDJXzkRbwZMc45X_u0"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DP3wRJjiBps/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "DVG Bene Dosa",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Bene dosa, thatte idli, pineapple sheera",
+     "google_place_id": "ChIJIT8lVO3HXzkRSaHNToDh3Oc"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DPjHl1aCIeO/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "K's Verandah",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": null,
+     "google_place_id": "ChIJ3fmxTwDJXzkRFSQnv3x19Xc"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DPjFkcpkhoT/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Gopikishan Pav Bhaji",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Makarpura, Priyadarshini Shopping Centre",
+     "known_for": "Pav bhaji",
+     "google_place_id": "ChIJhTzeEvzFXzkRv3T91ANtS2I"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DOgIa3oCP7i/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Pizzawalas",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Pizza",
+     "match_note": "City assumed; chain",
+     "google_place_id": "ChIJvyoQUm_PXzkRo2Hj4LWhyn8"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DN2yr2yWrMD/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "HanuRam",
+     "known_for": "Chole bhature, pav bhaji, satvik thali catering"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNp9Q6FSxjT/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Sneham",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian in pure ghee",
+     "google_place_id": "ChIJbRk_UKXJXzkR9hyfyXdt0IY"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNlCc90SP6C/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Mauj by Mishri",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Alembic City",
+     "known_for": "Premium dine-in",
+     "google_place_id": "ChIJR9854EHJXzkRrpMuSp6-4UM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNR7l67xYNR/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Enjoy Food Bread Pakoda Wala",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "RV Desai Road",
+     "known_for": "Cheese burst bread pakoda, stuffed bun paratha",
+     "google_place_id": "ChIJEXrcMgrFXzkRZFpBS7ZAxdY"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DLZP2VSS2Pp/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "TG Gathiya",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Bhayli",
+     "known_for": "Fafda gathiya, bhajiya, khaman",
+     "google_place_id": "ChIJ_e7nagDHXzkRQA0oGCxhP3E",
+     "match_note": "Bhayli, Rajpath Complex"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DKvysCeyH2q/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Indo Global Express",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Manjalpur",
+     "known_for": null,
+     "match_note": "Name from the tagged handle; Caption says near Laxminarayan Temple; verified by Ankit",
+     "google_place_id": "ChIJ11KiKRvGXzkRIfdD_RoXpZo"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DJ4bd9rzzpr/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "The Hungers Place",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vadsar",
+     "known_for": "Fast food, 5 PM to 2 AM",
+     "google_place_id": "ChIJmeLrRPTHXzkRTotbtNBekzo"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DJ1TgJsSGIX/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Unique vada pav near Parivar Char Rasta, Vadodara; not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DIqM85mPKez/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Shree Arbuda Chorafali",
+     "type": "food",
+     "city": "Ahmedabad",
+     "country": "IN",
+     "area": "Vastrapur",
+     "known_for": "Chorafali, 25+ years",
+     "google_place_id": "ChIJ0Rb_SGeFXjkR-2rshScW0Fc"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DIjJVDsSroW/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Achyutam Fruitam",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Vasna-Bhayli Road",
+     "known_for": "Real-fruit stuffed ice cream and kulfi",
+     "google_place_id": "ChIJtYwZX3TJXzkRvnnXv25xgmQ"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DHf9h3MM1c_/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Patil Bandhu",
+     "known_for": "Mumbai-style vada pav",
+     "match_note": "No clear Alkapuri result"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DHU8VuDiBIK/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Indian Bhel Center",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Bhel, 75 years at the same spot",
+     "google_place_id": "ChIJd3eslV_PXzkRDbeV9csRNrQ"
+    }
+   ]
+  }
+ ]
+}

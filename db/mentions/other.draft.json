@@ -1,0 +1,282 @@
+{
+ "source": "instagram",
+ "batch": "other",
+ "collections": [
+  "Mumbai food",
+  "Food in ny",
+  "Food NJ",
+  "Toronto",
+  "Food Canada",
+  "Food — outside India",
+  "Michelin stars",
+  "Safari and travel in Africa",
+  "Order India food"
+ ],
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/DMiWXEGsadb/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Viral West Village pizza spot in NYC; not named in the caption"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DJt3g9cRB77/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Buddha Bodai",
+     "type": "food",
+     "city": "New York",
+     "country": "US",
+     "area": "Chinatown",
+     "known_for": "Chinese vegetarian, one of NYC's oldest"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C66k45tOmjW/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Singas Famous Pizza",
+     "type": "food",
+     "city": "East Windsor",
+     "country": "US",
+     "area": null,
+     "known_for": "Jain-friendly pizza"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DKhmJhsOkzW/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Lucia Alimentari",
+     "type": "food",
+     "city": "New York",
+     "country": "US",
+     "area": null,
+     "known_for": "Vegetarian-friendly pizza"
+    },
+    {
+     "status": "draft",
+     "name": "Scarr's Pizza",
+     "type": "food",
+     "city": "New York",
+     "country": "US",
+     "area": null,
+     "known_for": "Pizza"
+    },
+    {
+     "status": "draft",
+     "name": "Ichiran",
+     "type": "food",
+     "city": "New York",
+     "country": "US",
+     "area": null,
+     "known_for": "Ramen"
+    },
+    {
+     "status": "draft",
+     "name": "All'Antico Vinaio",
+     "type": "food",
+     "city": "New York",
+     "country": "US",
+     "area": null,
+     "known_for": "Sandwiches"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DIpZay5xNuS/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Mario Carbone's favourite NYC restaurants; names only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfSwWZ2iHO4/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DBaQVIOpBWX/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Trader Joe's favourites, a product post"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DEQAPejxSjX/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Costco yogurt, a product post"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C-31108Oyio/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Curryish Tavern",
+     "type": "food",
+     "city": "Toronto",
+     "country": "CA",
+     "area": null,
+     "known_for": null
+    },
+    {
+     "status": "draft",
+     "name": "Pizzeria Libretto",
+     "type": "food",
+     "city": "Toronto",
+     "country": "CA",
+     "area": null,
+     "known_for": null
+    },
+    {
+     "status": "draft",
+     "name": "Lee Restaurant",
+     "type": "food",
+     "city": "Toronto",
+     "country": "CA",
+     "area": null,
+     "known_for": null
+    },
+    {
+     "status": "draft",
+     "name": "Bymark",
+     "type": "food",
+     "city": "Toronto",
+     "country": "CA",
+     "area": null,
+     "known_for": null
+    },
+    {
+     "status": "draft",
+     "name": "Bombay Frankie",
+     "type": "food",
+     "city": "Toronto",
+     "country": "CA",
+     "area": "Queensway",
+     "known_for": null
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWgcdWcjCbl/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Kuuraku",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Bandra West",
+     "known_for": "Japanese ramen; ask for the spicy chutney"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DUI19fWiNlQ/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Bene Pizza and Pastry",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Bombay onion masala pizza"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSP2E6niAuU/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Old Mumbai chaat shop, bhel for Rs 70; not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVq1u2fE1Nt/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Maji Sagar",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Pav bhaji, better than Sardar"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSmqYzbkgs4/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "5 best vada pav spots in Mumbai; names cut off in the caption"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVidgK0DCWA/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "A favourite Mumbai ramen spot; not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DU2o-qOiKqx/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Mizu Izakaya",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Ramen"
+    },
+    {
+     "status": "draft",
+     "name": "Izumi",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Ramen"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C_uCUcTxqVQ/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    }
+   ]
+  }
+ ]
+}

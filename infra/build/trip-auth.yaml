@@ -1,0 +1,462 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Sign-in and voting for the trip site (OpenSpec change public-trip-site). Cognito user pool
+  (Essentials) with Google and email one-time codes, invite-only sign-up, managed login, a public
+  PKCE app client, and an HTTP API with a JWT authorizer in front of a votes Lambda and DynamoDB.
+  Source file: build infra/build/trip-auth.yaml with infra/build.py before deploying.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  SiteUrl:
+    Type: String
+    Description: The trip site address from the site stack, without a trailing slash
+    AllowedPattern: "^https://[a-z0-9.-]+$"
+  DomainPrefix:
+    Type: String
+    Default: india-trip-2026
+    Description: Managed login address prefix; Google's redirect URI uses it
+  GoogleSecretName:
+    Type: String
+    Default: dhaba/trip/google-oauth
+    Description: Secrets Manager secret with keys client_id and client_secret (created by Ankit)
+
+Resources:
+  InviteList:
+    Type: AWS::SSM::Parameter
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Emails allowed to create an account; read on every sign-up so changes need no redeploy.
+        must:
+          - Real emails are set with put-parameter after deploy, never written in this template.
+    Properties:
+      Name: !Sub "/dhaba/trip/${AWS::StackName}/invite-list"
+      Type: StringList
+      Value: nobody@example.invalid
+      Description: Comma-separated invite list for the trip site
+      Tags:
+        project: dhaba
+
+  PreSignUpLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-presignup"
+      RetentionInDays: 14
+
+  PreSignUpRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${AWS::StackName}-presignup"
+      PermissionsBoundary: !Sub "arn:aws:iam::${AWS::AccountId}:policy/DhabaWorkloadBoundary"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: read-invite-list-and-log
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/dhaba/trip/${AWS::StackName}/invite-list"
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${PreSignUpLogs.Arn}"
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  PreSignUpFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-presignup"
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt PreSignUpRole.Arn
+      Timeout: 5
+      MemorySize: 128
+      LoggingConfig:
+        LogGroup: !Ref PreSignUpLogs
+      Environment:
+        Variables:
+          INVITE_PARAM: !Ref InviteList
+      Code:
+        ZipFile: |
+          """Cognito pre sign-up trigger: only emails on the invite list may create an account.
+
+          Runs for Google sign-in (PreSignUp_ExternalProvider) and email sign-up
+          (PreSignUp_SignUp). The list is the SSM StringList named by INVITE_PARAM and is
+          read on every sign-up, so adding a person needs no redeploy.
+          """
+          import os
+
+          import boto3
+
+          _ssm = None
+
+
+          def invited(client=None):
+              global _ssm
+              client = client or _ssm or boto3.client("ssm")
+              _ssm = _ssm or client
+              value = client.get_parameter(Name=os.environ["INVITE_PARAM"])["Parameter"]["Value"]
+              return {e.strip().lower() for e in value.split(",") if e.strip()}
+
+
+          def handler(event, context, client=None):
+              email = (event.get("request", {}).get("userAttributes", {}).get("email") or "").strip().lower()
+              if not email or email not in invited(client):
+                  # Cognito shows this message on its sign-in page.
+                  raise Exception("This trip page is invite-only. Ask Ankit to add your email.")
+              return event
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Accounts for invited family and friends. Essentials tier is needed for email one-time codes and managed login.
+        must:
+          - Tagged project=dhaba; the deployer may only manage tagged user pools.
+    Properties:
+      UserPoolName: !Ref AWS::StackName
+      UserPoolTier: ESSENTIALS
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      Policies:
+        SignInPolicy:
+          AllowedFirstAuthFactors: [PASSWORD, EMAIL_OTP]
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireUppercase: false
+          RequireSymbols: false
+      LambdaConfig:
+        PreSignUp: !GetAtt PreSignUpFn.Arn
+      EmailConfiguration:
+        EmailSendingAccount: COGNITO_DEFAULT
+      UserPoolTags:
+        project: dhaba
+
+  PreSignUpPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref PreSignUpFn
+      Action: lambda:InvokeFunction
+      Principal: cognito-idp.amazonaws.com
+      SourceArn: !GetAtt UserPool.Arn
+      SourceAccount: !Ref AWS::AccountId
+
+  GoogleProvider:
+    Type: AWS::Cognito::UserPoolIdentityProvider
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: 'Adds "Continue with Google". The client secret is resolved from Secrets Manager at deploy time and never stored in this template.'
+    Properties:
+      UserPoolId: !Ref UserPool
+      ProviderName: Google
+      ProviderType: Google
+      ProviderDetails:
+        client_id: !Sub "{{resolve:secretsmanager:${GoogleSecretName}:SecretString:client_id}}"
+        client_secret: !Sub "{{resolve:secretsmanager:${GoogleSecretName}:SecretString:client_secret}}"
+        authorize_scopes: openid email profile
+      AttributeMapping:
+        email: email
+        email_verified: email_verified
+        name: name
+        given_name: given_name
+
+  LoginDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Ref DomainPrefix
+      ManagedLoginVersion: 2
+
+  AppClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: GoogleProvider
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: !Sub "${AWS::StackName}-web"
+      GenerateSecret: false
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      CallbackURLs: [!Sub "${SiteUrl}/"]
+      LogoutURLs: [!Sub "${SiteUrl}/"]
+      SupportedIdentityProviders: [COGNITO, Google]
+      ExplicitAuthFlows: [ALLOW_USER_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      EnableTokenRevocation: true
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 7
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+      ReadAttributes: [email, email_verified, name, given_name]
+
+  LoginBranding:
+    Type: AWS::Cognito::ManagedLoginBranding
+    DependsOn: LoginDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientId: !Ref AppClient
+      UseCognitoProvidedValues: true
+
+  VotesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: One item per signed-in person (partition key sub) with their picked place ids.
+        must:
+          - Name starts with dhaba- for the deployer's IAM scope.
+    Properties:
+      TableName: !Sub "${AWS::StackName}-votes"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: sub
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sub
+          KeyType: HASH
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  VotesLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-votes"
+      RetentionInDays: 14
+
+  VotesRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${AWS::StackName}-votes"
+      PermissionsBoundary: !Sub "arn:aws:iam::${AWS::AccountId}:policy/DhabaWorkloadBoundary"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: votes-table-and-log
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:Scan, dynamodb:PutItem]
+                Resource: !GetAtt VotesTable.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${VotesLogs.Arn}"
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  VotesFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-votes"
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt VotesRole.Arn
+      Timeout: 10
+      MemorySize: 128
+      LoggingConfig:
+        LogGroup: !Ref VotesLogs
+      Environment:
+        Variables:
+          TABLE: !Ref VotesTable
+      Code:
+        ZipFile: |
+          """Votes API for the trip site (HTTP API payload 2.0, behind a Cognito JWT authorizer).
+
+          GET /votes     -> everyone's picks: [{"sub", "name", "places": [ids]}]
+          PUT /votes/me  -> replace the caller's own picks with {"places": [ids]}
+
+          Identity (sub, name) always comes from the validated token claims, never from
+          the request body, so nobody can change someone else's picks.
+          """
+          import base64
+          import json
+          import os
+          import time
+
+          import boto3
+
+          MAX_PLACES = 500
+          _table = None
+
+
+          def table():
+              global _table
+              _table = _table or boto3.resource("dynamodb").Table(os.environ["TABLE"])
+              return _table
+
+
+          def reply(code, body):
+              return {"statusCode": code, "headers": {"content-type": "application/json"}, "body": json.dumps(body)}
+
+
+          def display_name(claims):
+              name = claims.get("given_name") or claims.get("name") or (claims.get("email") or "").split("@")[0]
+              return (name or "Someone")[:60]
+
+
+          def valid_places(places):
+              return (isinstance(places, list) and len(places) <= MAX_PLACES
+                      and all(isinstance(p, int) and not isinstance(p, bool) and 0 < p < 10**9 for p in places))
+
+
+          def handler(event, context, tbl=None):
+              t = tbl or table()
+              claims = event.get("requestContext", {}).get("authorizer", {}).get("jwt", {}).get("claims", {})
+              if not claims.get("sub"):
+                  return reply(401, {"error": "Sign in to vote."})
+              route = event.get("routeKey")
+
+              if route == "GET /votes":
+                  items, kwargs = [], {}
+                  while True:
+                      page = t.scan(**kwargs)
+                      items += page.get("Items", [])
+                      if "LastEvaluatedKey" not in page:
+                          break
+                      kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+                  return reply(200, [{"sub": i["sub"], "name": i.get("name", ""), "places": [int(p) for p in i.get("places", [])]}
+                                     for i in items])
+
+              if route == "PUT /votes/me":
+                  raw = event.get("body") or "{}"
+                  if event.get("isBase64Encoded"):
+                      raw = base64.b64decode(raw).decode("utf-8")
+                  try:
+                      places = json.loads(raw).get("places")
+                  except (ValueError, AttributeError):
+                      return reply(400, {"error": "Send JSON like {\"places\": [1, 2]}."})
+                  if not valid_places(places):
+                      return reply(400, {"error": f"places must be a list of up to {MAX_PLACES} place ids."})
+                  item = {"sub": claims["sub"], "name": display_name(claims), "places": sorted(set(places)),
+                          "updatedAt": int(time.time())}
+                  t.put_item(Item=item)
+                  return reply(200, {"places": item["places"]})
+
+              return reply(404, {"error": "Not found."})
+      Tags:
+        - Key: project
+          Value: dhaba
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/vendedlogs/${AWS::StackName}-api"
+      RetentionInDays: 14
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub "${AWS::StackName}-api"
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref SiteUrl]
+        AllowMethods: [GET, PUT, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+        MaxAge: 600
+      Tags:
+        project: dhaba
+
+  JwtAuthorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref HttpApi
+      Name: cognito
+      AuthorizerType: JWT
+      IdentitySource: ["$request.header.Authorization"]
+      JwtConfiguration:
+        Issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+        Audience: [!Ref AppClient]
+
+  VotesIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt VotesFn.Arn
+      PayloadFormatVersion: "2.0"
+
+  GetVotesRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /votes
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub "integrations/${VotesIntegration}"
+
+  PutMyVotesRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: PUT /votes/me
+      AuthorizationType: JWT
+      AuthorizerId: !Ref JwtAuthorizer
+      Target: !Sub "integrations/${VotesIntegration}"
+
+  DefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiLogs.Arn
+        Format: '{"requestId":"$context.requestId","route":"$context.routeKey","status":"$context.status","authError":"$context.authorizer.error","time":"$context.requestTime"}'
+      Tags:
+        project: dhaba
+
+  ApiInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref VotesFn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*"
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  UserPoolId:
+    Value: !Ref UserPool
+  AppClientId:
+    Value: !Ref AppClient
+  LoginUrl:
+    Value: !Sub "https://${DomainPrefix}.auth.${AWS::Region}.amazoncognito.com"
+  InviteListParameter:
+    Value: !Ref InviteList

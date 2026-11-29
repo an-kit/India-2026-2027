@@ -1,0 +1,561 @@
+{
+ "name": "mumbai-delhi-agra",
+ "note": "Researched 2026-11-28; food leans vegetarian-friendly",
+ "suggestions": [
+  {
+   "status": "draft",
+   "name": "Paranthe Wali Gali",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk",
+   "reason": "Lane of paratha shops; strictly vegetarian, many without onion or garlic",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi",
+    "https://www.eazydiner.com/food-trends/a-trip-to-old-delhi-from-a-vegetarians-point-of-view"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Natraj Dahi Bhalle Corner",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk",
+   "reason": "Pre-independence stall for dahi bhalle and aloo tikki",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi",
+    "https://chalbanjare.com/delhi/things-to-do/best-places-to-eat-in-old-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Bishan Swaroop Chaat Bhandar",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk",
+   "reason": "Aloo chaat and fruit chaat, in business since 1923",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi",
+    "https://scmp.com/lifestyle/food-drink/article/3051169/vegetarian-meals-old-delhi-breakfast-lunch-dinner-and-late"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Shree Balaji Chaat Bhandar",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk",
+   "reason": "Popular chaat stall near Bishan Swaroop",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Old Famous Jalebi Wala",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk, Dariba Corner",
+   "reason": "Jalebi fried in desi ghee; kachori too",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi",
+    "https://chalbanjare.com/delhi/things-to-do/best-places-to-eat-in-old-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Chaina Ram Sindhi Confectioners",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Fatehpuri, Chandni Chowk",
+   "reason": "Sindhi sweets",
+   "sources": [
+    "https://www.theculturetrip.com/asia/india/articles/the-best-places-for-street-food-in-old-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Jain Coffee House",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chawri Bazar",
+   "reason": "Fruit sandwiches and shakes",
+   "sources": [
+    "https://www.eazydiner.com/food-trends/a-trip-to-old-delhi-from-a-vegetarians-point-of-view",
+    "https://scmp.com/lifestyle/food-drink/article/3051169/vegetarian-meals-old-delhi-breakfast-lunch-dinner-and-late"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Kuremal Mohan Lal Kulfi Wale",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chawri Bazar",
+   "reason": "Stuffed fruit kulfi",
+   "sources": [
+    "https://www.eazydiner.com/food-trends/a-trip-to-old-delhi-from-a-vegetarians-point-of-view"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Ashok Chaat Corner",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chawri Bazar",
+   "reason": "Kulle chaat and papdi chaat",
+   "sources": [
+    "https://www.eazydiner.com/food-trends/a-trip-to-old-delhi-from-a-vegetarians-point-of-view"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Gole Hatti",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Fatehpuri",
+   "reason": "Vegetarian dishes served in kulhads, Old Delhi",
+   "sources": [
+    "https://sg.news.yahoo.com/gole-hatti-serves-veg-delicacies-142107318.html"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Red Fort",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Chandni Chowk",
+   "reason": "Mughal fort; evening light and sound show",
+   "sources": [
+    "https://www.lonelyplanet.com/india/delhi/top-things-to-do",
+    "https://www.easemytrip.com/blog/places-to-visit-in-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Humayun's Tomb",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Nizamuddin",
+   "reason": "Garden tomb said to have inspired the Taj Mahal; UNESCO site",
+   "sources": [
+    "https://www.lonelyplanet.com/india/delhi/top-things-to-do",
+    "https://www.planetware.com/tourist-attractions-/delhi-ind-delhi-delhi.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Qutub Minar",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Mehrauli",
+   "reason": "12th-century minaret, UNESCO site",
+   "sources": [
+    "https://www.planetware.com/tourist-attractions-/delhi-ind-delhi-delhi.htm",
+    "https://www.easemytrip.com/blog/places-to-visit-in-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Lotus Temple",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Kalkaji",
+   "reason": "Baha'i house of worship shaped like a lotus; quiet inside",
+   "sources": [
+    "https://www.lonelyplanet.com/india/delhi/top-things-to-do",
+    "https://www.easemytrip.com/blog/places-to-visit-in-delhi"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Swaminarayan Akshardham",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Pandav Nagar",
+   "reason": "Large Hindu temple complex with exhibitions and shows",
+   "sources": [
+    "https://www.easemytrip.com/blog/places-to-visit-in-delhi",
+    "https://www.planetware.com/tourist-attractions-/delhi-ind-delhi-delhi.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Panchhi Petha",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Sadar Bazaar",
+   "reason": "Original petha shop since 1926; beware of copies",
+   "sources": [
+    "https://thebetterindia.com/357477/agra-list-of-iconic-eateries-to-try-chole-bhature-petha-bedhai-jaleebi-dosa-chaat-house",
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Deviram Sweets & Restaurant",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Bedai and jalebi breakfast",
+   "sources": [
+    "https://thebetterindia.com/357477/agra-list-of-iconic-eateries-to-try-chole-bhature-petha-bedhai-jaleebi-dosa-chaat-house",
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Raj Rasoi",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Bedai with pumpkin sabzi and jalebi",
+   "sources": [
+    "https://wanderlog.com/place/details/1324081/raj-rasoi-sweets--restaurant",
+    "https://thebetterindia.com/357477/agra-list-of-iconic-eateries-to-try-chole-bhature-petha-bedhai-jaleebi-dosa-chaat-house"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Agra Chat House",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Sadar Bazaar",
+   "reason": "Chaat in Sadar Bazaar",
+   "sources": [
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Dasaprakash",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Pure-vegetarian South Indian restaurant",
+   "sources": [
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Shankara Vegis",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Taj Ganj",
+   "reason": "Pure-vegetarian restaurant near the Taj",
+   "sources": [
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Shree Thakur Ji Misthan Bhandar",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Local bedai spot",
+   "sources": [
+    "https://theculturetrip.com/asia/india/articles/local-specialities-in-agra-and-where-to-find-them"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Pandit Ji Chaat Bhandar",
+   "type": "food",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Sadar Bazaar",
+   "reason": "Chaat in Sadar Bazaar",
+   "sources": [
+    "https://www.outlooktraveller.com/experiences/food-and-drink/foodies-delight-a-guide-to-eating-through-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Taj Mahal",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "The Taj; your ticket gives same-day discounts at other sights",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm",
+    "https://www.lonelyplanet.com/india/uttar-pradesh/agra/sights"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Agra Fort",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Mughal fort with views of the Taj from Musamman Burj",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm",
+    "https://www.lonelyplanet.com/india/uttar-pradesh/agra/sights"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Mehtab Bagh",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "Garden across the Yamuna, best for sunset views of the Taj",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm",
+    "https://theculturetrip.com/asia/india/agra/articles/8-famous-places-to-visit-in-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Itimad-ud-Daulah's Tomb",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": null,
+   "reason": "The Baby Taj: fine marble inlay, few crowds",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm",
+    "https://theculturetrip.com/asia/india/agra/articles/8-famous-places-to-visit-in-agra"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Fatehpur Sikri",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Fatehpur Sikri",
+   "reason": "Akbar's walled city, about an hour away; UNESCO site",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm",
+    "https://www.lonelyplanet.com/india/uttar-pradesh/agra/sights"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Akbar's Tomb",
+   "type": "sight",
+   "city": "Agra",
+   "country": "IN",
+   "area": "Sikandra",
+   "reason": "Akbar's tomb at Sikandra; pairs with Fatehpur Sikri",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-attractions-places-to-visit-in-agra-ind-1-23.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Shree Thaker Bhojanalay",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Kalbadevi",
+   "reason": "Classic Gujarati thali since 1945",
+   "sources": [
+    "https://oteats.outlooktraveller.com/features/guides/where-to-find-the-best-gujarati-food-in-mumbai",
+    "https://homegrown.co.in/homegrown-explore/17-of-mumbais-best-thalis-for-every-kind-of-palate"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Soam",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Girgaum",
+   "reason": "Home-style Gujarati, Rajasthani and Maharashtrian vegetarian food",
+   "sources": [
+    "https://oteats.outlooktraveller.com/features/guides/where-to-find-the-best-gujarati-food-in-mumbai",
+    "https://theculturetrip.com/asia/india/articles/the-best-vegetarian-restaurants-in-mumbai"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Cafe Madras",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Matunga",
+   "reason": "South Indian for 75+ years; try the rava masala dosa",
+   "sources": [
+    "https://theculturetrip.com/asia/india/articles/the-best-vegetarian-restaurants-in-mumbai",
+    "https://lbb.in/mumbai/vegetarian-restaurants-in-mumbai"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Bhagat Tarachand",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": null,
+   "reason": "Vegetarian thali",
+   "sources": [
+    "https://homegrown.co.in/homegrown-explore/17-of-mumbais-best-thalis-for-every-kind-of-palate"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Maharaja Bhog",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": null,
+   "reason": "Rajasthani-Gujarati thali, often called the city's best",
+   "sources": [
+    "https://homegrown.co.in/homegrown-explore/17-of-mumbais-best-thalis-for-every-kind-of-palate",
+    "https://oteats.outlooktraveller.com/features/guides/where-to-find-the-best-gujarati-food-in-mumbai"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Golden Star Thali",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Charni Road",
+   "reason": "Unlimited Gujarati and Rajasthani thali",
+   "sources": [
+    "https://homegrown.co.in/homegrown-explore/17-of-mumbais-best-thalis-for-every-kind-of-palate"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Chetana",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Kala Ghoda",
+   "reason": "Vegetarian restaurant since 1946 known for its thali",
+   "sources": [
+    "https://wanderlog.com/place/details/54630/chetana-veg-restaurant--bar-1946",
+    "https://homegrown.co.in/homegrown-explore/17-of-mumbais-best-thalis-for-every-kind-of-palate"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Gateway of India",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Colaba",
+   "reason": "Mumbai's landmark; boats leave here for the harbour and Elephanta",
+   "sources": [
+    "https://www.lonelyplanet.com/articles/top-things-to-do-in-mumbai",
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Marine Drive",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": null,
+   "reason": "Seafront promenade; go at sunset",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm",
+    "https://theculturetrip.com/asia/india/articles/12-must-see-attractions-in-mumbai-india"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Elephanta Caves",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Elephanta Island",
+   "reason": "Rock-cut cave temples on an island, ferry from the Gateway; UNESCO site",
+   "sources": [
+    "https://www.lonelyplanet.com/articles/top-things-to-do-in-mumbai",
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Chhatrapati Shivaji Maharaj Terminus",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Fort",
+   "reason": "Victorian Gothic railway station; UNESCO site",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm",
+    "https://theculturetrip.com/asia/india/articles/12-must-see-attractions-in-mumbai-india"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Banganga Tank",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Malabar Hill",
+   "reason": "Ancient temple tank in Walkeshwar",
+   "sources": [
+    "https://www.frommers.com/destinations/mumbai/attractions"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Mani Bhavan Gandhi Museum",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Gamdevi",
+   "reason": "Gandhi's Mumbai home, now a museum",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Kanheri Caves",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Borivali",
+   "reason": "Buddhist caves inside Sanjay Gandhi National Park",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm"
+   ]
+  },
+  {
+   "status": "draft",
+   "name": "Chowpatty Beach",
+   "type": "sight",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Girgaum",
+   "reason": "City beach with evening street food",
+   "sources": [
+    "https://www.planetware.com/india/top-rated-tourist-attractions-in-mumbai-ind-1-22.htm"
+   ]
+  }
+ ]
+}

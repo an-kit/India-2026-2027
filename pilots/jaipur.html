@@ -1,0 +1,562 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"></head><body><title>Jaipur Saved Places</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column; view switcher (Places / Map / Plan / Ask); cards carry votes + day picker. */
+:root {
+  --bg: #fbf6f4; --card: #ffffff; --fg: #2a1d22; --muted: #6e5a60; --line: #ecdcd7;
+  --pink: #c4566a; --pink-bg: #f8e3e6;      /* Pink City sandstone */
+  --indigo: #2f3c78; --indigo-bg: #e5e8f5;  /* block-print indigo */
+  --saffron: #c97a12; --saffron-bg: #fbecd6;
+  --green: #2f7a4f; --green-bg: #dff0e5;
+  --warn: #9a6b00; --warn-bg: #fbf0d4; --bad: #a03a2c; --bad-bg: #f7e0db;
+  --map-bg: #f3ebe8; --focus: #2f6fe0;
+  --pin-food: #c4566a; --pin-sight: #2f3c78; --pin-shop: #c97a12;
+  --font-display: "Rozha One", Georgia, "Times New Roman", serif;
+  --font-body: "Hind", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17111a; --card: #211823; --fg: #f1e6ea; --muted: #b29ea6; --line: #3a2c37;
+    --pink: #ee8a9c; --pink-bg: #3d2029; --indigo: #9fb0f2; --indigo-bg: #232a4d;
+    --saffron: #f0b25a; --saffron-bg: #3b2a12; --green: #7fd1a0; --green-bg: #183327;
+    --warn: #f0c35c; --warn-bg: #3a2e10; --bad: #f2a090; --bad-bg: #3d211b;
+    --map-bg: #1e1620; --focus: #8ab0ff; --pin-food: #ee8a9c; --pin-sight: #9fb0f2; --pin-shop: #f0b25a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17111a; --card: #211823; --fg: #f1e6ea; --muted: #b29ea6; --line: #3a2c37;
+  --pink: #ee8a9c; --pink-bg: #3d2029; --indigo: #9fb0f2; --indigo-bg: #232a4d;
+  --saffron: #f0b25a; --saffron-bg: #3b2a12; --green: #7fd1a0; --green-bg: #183327;
+  --warn: #f0c35c; --warn-bg: #3a2e10; --bad: #f2a090; --bad-bg: #3d211b;
+  --map-bg: #1e1620; --focus: #8ab0ff; --pin-food: #ee8a9c; --pin-sight: #9fb0f2; --pin-shop: #f0b25a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 22px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: 2.3rem; line-height: 1.1; margin: 4px 0 6px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--fg); font-weight: 600; }
+.border { height: 10px; margin: 16px 0 0; background:
+  radial-gradient(circle at 5px 5px, var(--pink) 2.2px, transparent 2.6px) 0 0 / 14px 10px,
+  linear-gradient(var(--indigo), var(--indigo)) 0 4px / 100% 2px no-repeat; opacity: 0.6; }
+
+.views { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bg);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-block: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.views button { font: 600 0.92rem var(--font-body); border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  border-radius: 10px; padding: 8px 4px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.views button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--bg); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 12px; }
+.pillbtn { font: 600 0.85rem var(--font-body); border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.pillbtn[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: var(--bg); }
+.filters label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--muted); }
+.filters input { accent-color: var(--pink); }
+.filters select { font: 0.88rem var(--font-body); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
+.spacer { flex: 1; }
+.status { font-size: 0.88rem; color: var(--muted); margin: 0 0 10px; }
+.status.warn { color: var(--warn); }
+.tip { background: var(--indigo-bg); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; font-size: 0.93rem; }
+.tip strong { color: var(--indigo); }
+
+.list { display: grid; gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 7px; min-width: 0; }
+.card.picked { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-bg); }
+.head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.head h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin: 0; overflow-wrap: anywhere; }
+.chip { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.chip.old { background: var(--pink-bg); color: var(--pink); }
+.chip.verify { background: var(--warn-bg); color: var(--warn); }
+.chip.unmatched { background: var(--bad-bg); color: var(--bad); }
+.chip.day { background: var(--indigo-bg); color: var(--indigo); }
+.known { margin: 0; font-weight: 500; }
+.details { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.note { margin: 0; color: var(--warn); font-size: 0.88rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.9rem; align-items: center; }
+.links a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links .src { color: var(--muted); font-weight: 400; }
+.btn { border: 1px solid var(--indigo); border-radius: 8px; padding: 5px 10px; background: transparent; color: var(--indigo);
+  font: 600 0.88rem var(--font-body); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.btn.solid { background: var(--indigo); color: var(--bg); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--line); padding-top: 8px; }
+.vote { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.vote button { font: 600 0.82rem var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 5px 10px; cursor: pointer; }
+.vote button + button { border-left: 1px solid var(--line); }
+.vote button[aria-pressed="true"][data-v="must"] { background: var(--green-bg); color: var(--green); }
+.vote button[aria-pressed="true"][data-v="maybe"] { background: var(--saffron-bg); color: var(--saffron); }
+.vote button[aria-pressed="true"][data-v="skip"] { background: var(--bad-bg); color: var(--bad); }
+.tally { font-size: 0.82rem; color: var(--muted); }
+.daysel { font: 600 0.82rem var(--font-body); color: var(--indigo); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Map */
+.mapbox { position: relative; background: var(--map-bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; touch-action: none; }
+.mapbox svg { display: block; width: 100%; height: min(62vh, 520px); cursor: grab; user-select: none; }
+.mapbox svg.dragging { cursor: grabbing; }
+.mapctl { position: absolute; top: 10px; right: 10px; display: grid; gap: 6px; }
+.mapctl button { font: 700 0.9rem var(--font-body); width: 40px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+.mapctl button.wide { width: auto; padding: 0 10px; font-size: 0.8rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; color: var(--muted); margin: 8px 0 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.pin { cursor: pointer; }
+.pin circle { stroke: var(--card); }
+.pin text { fill: var(--fg); paint-order: stroke; stroke: var(--map-bg); stroke-linejoin: round; font-family: var(--font-body); font-weight: 600; }
+.maplabel { fill: var(--muted); font-family: var(--font-body); font-style: italic; }
+
+/* Plan */
+.day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.day h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.day h3 small { font: 500 0.82rem var(--font-body); color: var(--muted); }
+.day ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: stop; }
+.day li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; counter-increment: stop; }
+.day li::before { content: counter(stop); width: 24px; height: 24px; border-radius: 50%; background: var(--indigo-bg); color: var(--indigo); font: 700 0.8rem var(--font-body); display: grid; place-items: center; }
+.day li span { overflow-wrap: anywhere; }
+.day li small { color: var(--muted); display: block; font-size: 0.82rem; }
+.iconbtns { display: inline-flex; gap: 4px; }
+.iconbtns button { width: 32px; height: 30px; border-radius: 7px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; font-size: 0.9rem; }
+.empty { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.plangrid { display: grid; gap: 10px; }
+
+/* Ask */
+.ask { display: grid; gap: 10px; }
+.ask textarea { font: 1rem var(--font-body); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 80px; resize: vertical; width: 100%; }
+.suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+.answer { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer.thinking { color: var(--muted); font-style: italic; }
+
+details.noplace { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; }
+details.noplace summary { cursor: pointer; font-weight: 600; }
+details.noplace ul { padding-left: 18px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+details.noplace a { color: var(--indigo); }
+footer { margin-top: 24px; color: var(--muted); font-size: 0.82rem; }
+@media (max-width: 420px) { .views button { font-size: 0.85rem; } h1 { font-size: 2rem; } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">From your Instagram saves · “Jaipir” collection</div>
+  <h1>Jaipur, saved</h1>
+  <p class="lede">Every place named in the reels you saved for Jaipur. Vote with family, build day plans, see it on a map, or ask Claude.</p>
+  <div class="stats" id="stats"></div>
+  <div class="border" aria-hidden="true"></div>
+
+  <nav class="views" aria-label="Views">
+    <button type="button" data-v="places" aria-pressed="true">Places</button>
+    <button type="button" data-v="map" aria-pressed="false">Map</button>
+    <button type="button" data-v="plan" aria-pressed="false">Plan</button>
+    <button type="button" data-v="ask" aria-pressed="false">Ask</button>
+  </nav>
+  <p class="status" id="status">Connecting your plan and votes…</p>
+
+  <section id="v-places"></section>
+  <section id="v-map" hidden></section>
+  <section id="v-plan" hidden></section>
+  <section id="v-ask" hidden></section>
+
+  <details class="noplace" id="noplace"></details>
+  <footer>Built from your saved-posts export on Nov 28, 2026. Place names come from the creators' captions; map positions come from Google Maps and should be refreshed within 30 days. Check hours before you go.</footer>
+</div>
+
+<script type="application/json" id="data">{"items": [{"name": "Khuteta Namkeen Bhandar", "type": "food", "known": "Aloo-stuffed kachori", "details": "", "note": "", "place_id": "ChIJKXwKvq22bTkR7WOKP9aBXTw", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/Df87YFURtR3/", "creator": "travelwithsonalshah"}], "key": "khuteta-namkeen-bhandar", "lat": 26.92127, "lng": 75.81745}, {"name": "Puran Ji Kachori Wala", "type": "food", "known": "Dal kachori", "details": "", "note": "", "place_id": "ChIJz9TzzLK2bTkR9-UH__nKM5s", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/Df87YFURtR3/", "creator": "travelwithsonalshah"}, {"url": "https://www.instagram.com/reel/De_-h0dtUsQ/", "creator": "jaipur_diariees"}], "key": "puran-ji-kachori-wala", "lat": 26.92092, "lng": 75.8203}, {"name": "Samrat", "type": "food", "known": "Aloo pyaz kachori", "details": "", "note": "", "place_id": "ChIJda0wLLO2bTkRc3FVR8w45JE", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/Df87YFURtR3/", "creator": "travelwithsonalshah"}], "key": "samrat", "lat": 26.92123, "lng": 75.82218}, {"name": "Murli Paan Bhandar", "type": "food", "known": "Gulkand paan", "details": "", "note": "", "place_id": "ChIJ1epUMdC1bTkRCePDo8BFc3s", "status": "verify", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Df87YFURtR3/", "creator": "travelwithsonalshah"}], "key": "murli-paan-bhandar", "lat": 26.87359, "lng": 75.79782}, {"name": "Thali and More", "type": "food", "known": "Dal baati churma, Rajasthani veg thali", "details": "", "note": "", "place_id": "ChIJQzuEigK0bTkRnCgFaNHJOiU", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df7arzdo3JP/", "creator": "jaipurhunger_stories"}], "key": "thali-and-more", "lat": 26.91093, "lng": 75.80547}, {"name": "Govindam Retreat", "type": "food", "known": "Dal baati churma, pure veg", "details": "", "note": "", "place_id": "ChIJhd3BQEmxbTkRklY1_w4_Qfk", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df7arzdo3JP/", "creator": "jaipurhunger_stories"}], "key": "govindam-retreat", "lat": 26.92888, "lng": 75.82553}, {"name": "Sri Moturam Prasadam", "type": "food", "known": "Dal baati churma, pure veg", "details": "", "note": "", "place_id": "ChIJmxspTo21bTkR2H3recPj2So", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df7arzdo3JP/", "creator": "jaipurhunger_stories"}], "key": "sri-moturam-prasadam", "lat": 26.9068, "lng": 75.79875}, {"name": "Rajasthani Bhog", "type": "food", "known": "Dal baati churma, Rajasthani thali", "details": "", "note": "", "place_id": "ChIJOxy-nQyzbTkRTebNDRXj1co", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df7arzdo3JP/", "creator": "jaipurhunger_stories"}], "key": "rajasthani-bhog", "lat": 26.93073, "lng": 75.79321}, {"name": "Tap the Roots", "type": "food", "known": "Paratha bowls: Red Flag, OG Kachori, Mava Mirchi; Indo-European chole bhature", "details": "₹200–400 for two · 12 PM–11 PM", "note": "", "place_id": "ChIJv5Z5ppK1bTkRpwUjQUa1bj8", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Df4amVtTCHJ/", "creator": "jaipuristhan"}], "key": "tap-the-roots", "lat": 26.90978, "lng": 75.79748}, {"name": "Lalaji Chole Bhature", "type": "food", "known": "Chole bhature (old-city food walk)", "details": "", "note": "", "place_id": "ChIJGyvxFFGxbTkRVBzETCF-89k", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "lalaji-chole-bhature", "lat": 26.9282, "lng": 75.81445}, {"name": "Narsingh Kachori (Hanuman Kachori)", "type": "food", "known": "Kachori (old-city food walk)", "details": "", "note": "", "place_id": null, "status": "unmatched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "narsingh-kachori-hanuman-kachori"}, {"name": "Goga Halwai", "type": "food", "known": "Mithai (old-city food walk)", "details": "", "note": "", "place_id": null, "status": "unmatched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "goga-halwai"}, {"name": "Shree Shyam Daal Pakwan", "type": "food", "known": "Dal pakwan (old-city food walk)", "details": "", "note": "", "place_id": "ChIJGYbC77GxbTkRQ9RrQJzVbQk", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "shree-shyam-daal-pakwan", "lat": 26.9244, "lng": 75.8158}, {"name": "Vijay Stores", "type": "food", "known": "Roasted namkeen (old-city food walk)", "details": "", "note": "", "place_id": "ChIJsx_wqPK0bTkRH8S6xIkyrFA", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "vijay-stores", "lat": 26.92458, "lng": 75.81785}, {"name": "Kanji Bada stall", "type": "food", "known": "Kanji vada", "details": "", "note": "", "place_id": "ChIJpzLAhSaxbTkR32cdS5FnYwY", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}, {"url": "https://www.instagram.com/reel/DfHBriETdFI/", "creator": "podcastwaalas"}], "key": "kanji-bada-stall", "lat": 26.92448, "lng": 75.81902}, {"name": "Samrat and Ishwarji Gajak", "type": "food", "known": "Gajak (old-city food walk)", "details": "", "note": "", "place_id": "ChIJD7FSLLO2bTkRuLnRzPPaP1A", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "samrat-and-ishwarji-gajak", "lat": 26.92123, "lng": 75.82218}, {"name": "Jagannath Pakodiwala", "type": "food", "known": "Pakodi (old-city food walk)", "details": "", "note": "", "place_id": "ChIJIUAlaEuxbTkRNNhXoBFfF7k", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Df11t6UEyPY/", "creator": "allaboutjaipur"}], "key": "jagannath-pakodiwala", "lat": 26.92346, "lng": 75.82531}, {"name": "Zaika-e-Bikaner", "type": "food", "known": "Paneer-stuffed chole bhature (200 g paneer)", "details": "", "note": "", "place_id": "ChIJQ-DjBi21bTkR6B6-sUUWUow", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Dfx5CCEqjcx/", "creator": "zaika_e_bikaner"}], "key": "zaika-e-bikaner", "lat": 26.88167, "lng": 75.75208}, {"name": "Doughchemy", "type": "cafe", "known": "Bakes", "details": "", "note": "", "place_id": "ChIJR7CbwAq3bTkRv-ek7RktnEw", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/Dfw2s0ejpuJ/", "creator": "ageingonroad"}], "key": "doughchemy", "lat": 26.91993, "lng": 75.82006}, {"name": "Benneluru", "type": "food", "known": "Benne dosa (South Indian)", "details": "", "note": "", "place_id": "ChIJkShpqae1bTkRW0OZjIbEEdQ", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "benneluru", "lat": 26.9085, "lng": 75.79872}, {"name": "Sambhar", "type": "food", "known": "South Indian", "details": "", "note": "", "place_id": "ChIJWcQchIG1bTkRJR2xtUFiEYM", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "sambhar", "lat": 26.9101, "lng": 75.75277}, {"name": "Annapoornam Restaurant", "type": "food", "known": "South Indian", "details": "", "note": "", "place_id": "ChIJ6YmcEQq1bTkR34kfLFAlgIk", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "annapoornam-restaurant", "lat": 26.91489, "lng": 75.8048}, {"name": "Banana Leaf", "type": "food", "known": "South Indian", "details": "", "note": "", "place_id": "ChIJ27eC-Me3bTkRf3iTco3ZbOA", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "banana-leaf", "lat": 26.85743, "lng": 75.80843}, {"name": "Panch Kailash", "type": "food", "known": "South Indian", "details": "", "note": "", "place_id": "ChIJkzH85EG1bTkRqETCVwRje7Q", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "panch-kailash", "lat": 26.90553, "lng": 75.75052}, {"name": "Kaaram", "type": "food", "known": "South Indian", "details": "", "note": "", "place_id": "ChIJL394VqK1bTkR4MT7Tkwspjc", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Dfm7bXWEysk/", "creator": "jaipur_party_updates"}], "key": "kaaram", "lat": 26.90745, "lng": 75.79731}, {"name": "Ramchandra Chaat Bhandar", "type": "food", "known": "Chaat", "details": "", "note": "", "place_id": "ChIJ28lcz7O2bTkRBMMBv3pxJHE", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/p/DfL7m-MGFHR/", "creator": "jaipur.ke_kisse"}], "key": "ramchandra-chaat-bhandar", "lat": 26.92318, "lng": 75.82506}, {"name": "Mumbai Juhu Chaupati", "type": "food", "known": "Pav bhaji with pav made live, eggless", "details": "", "note": "Inferred from the creator's account name", "place_id": "ChIJj_xSTWa1bTkR3xCgZL69Akc", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DfIGGDPyXzr/", "creator": "mumbaijuhuchaupati"}], "key": "mumbai-juhu-chaupati", "lat": 26.88167, "lng": 75.75208}, {"name": "Khandelwal Dhaba", "type": "food", "known": "Dhaba (underrated local favourite)", "details": "", "note": "", "place_id": "ChIJdUnXzp61bTkR7fN-DCzpuZY", "status": "verify", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DfHBriETdFI/", "creator": "podcastwaalas"}], "key": "khandelwal-dhaba", "lat": 26.89477, "lng": 75.79407}, {"name": "Shree Shyam Club Kachori", "type": "food", "known": "Club kachori breakfast", "details": "", "note": "", "place_id": "ChIJa4LYFqK3bTkR55V0o0xfvdw", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DfD_eYGvVA9/", "creator": "jaipurwalo_"}], "key": "shree-shyam-club-kachori", "lat": 26.89562, "lng": 75.82653}, {"name": "Sharma Chaat Bhandar", "type": "food", "known": "Chaat", "details": "", "note": "", "place_id": "ChIJsxP-XrS2bTkRgLtjPFupdtI", "status": "verify", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/De_-h0dtUsQ/", "creator": "jaipur_diariees"}], "key": "sharma-chaat-bhandar", "lat": 26.91884, "lng": 75.82607}, {"name": "Sodhya Halwai", "type": "food", "known": "Mithai", "details": "", "note": "", "place_id": "ChIJDRkeJU2xbTkRbBsANGp9AGg", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/De_-h0dtUsQ/", "creator": "jaipur_diariees"}], "key": "sodhya-halwai", "lat": 26.92225, "lng": 75.82082}, {"name": "Prajeet Chaat Bhandar", "type": "food", "known": "Chaat, batashi (pani puri)", "details": "", "note": "", "place_id": "ChIJr6JTTVKxbTkRZUb0ZhyrEmo", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/De_-h0dtUsQ/", "creator": "jaipur_diariees"}, {"url": "https://www.instagram.com/reel/DWguKP_AYHS/", "creator": "foodkars"}, {"url": "https://www.instagram.com/reel/DLfdnrpNJl1/", "creator": "veggiepaaji"}], "key": "prajeet-chaat-bhandar", "lat": 26.92452, "lng": 75.81566}, {"name": "Pandit Ji Kulfi", "type": "food", "known": "Kulfi", "details": "", "note": "", "place_id": "ChIJz9AxN0qxbTkRlGOnguUvGeg", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/De_-h0dtUsQ/", "creator": "jaipur_diariees"}], "key": "pandit-ji-kulfi", "lat": 26.9267, "lng": 75.82768}, {"name": "Maa Ki Dhani", "type": "food", "known": "Khoba roti, malai pyaaz sabzi, ker sangri, bajra laddoo", "details": "₹900–1,000 for two · 11 AM–11:30 PM · one creator rated it 3/5, 'very average'", "note": "", "place_id": "ChIJmzsuPgC1bTkRabhnQDdqDKc", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Dd6jZ_BlCVt/", "creator": "maakidhani_jaipur"}, {"url": "https://www.instagram.com/reel/DZSkISvRZA3/", "creator": "fork_and_me"}, {"url": "https://www.instagram.com/reel/DYPQQDQBCsm/", "creator": "bhojan_mantri"}], "key": "maa-ki-dhani", "lat": 26.84358, "lng": 75.74498}, {"name": "The Boss", "type": "cafe", "known": "Brunch, rooftop views", "details": "", "note": "", "place_id": "ChIJzdBKTXa1bTkRrUSFEBItwrc", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Dd0xy73vOLC/", "creator": "talesbyalbi"}], "key": "the-boss", "lat": 26.8807, "lng": 75.80015}, {"name": "Swaad", "type": "food", "known": "Rajasthani desi thali", "details": "₹600 per person · thali 11 AM–7 PM", "note": "", "place_id": "ChIJASc9z261bTkRSHgwT4qjiYA", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DdKPQWtCzn6/", "creator": "jaipuristhan"}], "key": "swaad", "lat": 26.91034, "lng": 75.73868}, {"name": "GC Dairy", "type": "food", "known": "70-year-old kesar pista makkhan", "details": "8 AM–9 PM", "note": "Post 46 shows a makkhan shop on the same road without naming it; probably this one", "place_id": "ChIJQXQm00yxbTkRA3Pkhh9vdOI", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DTu7d7bjeih/", "creator": "simmikasansaar"}, {"url": "https://www.instagram.com/reel/DVOR2VYk-do/", "creator": "jaipur.ke_kisse"}], "key": "gc-dairy", "lat": 26.92106, "lng": 75.82211}, {"name": "Sambhariya Feeni Wale", "type": "food", "known": "Feeni", "details": "₹100 per piece · 8:30 AM–9:30 PM", "note": "", "place_id": "ChIJKf5VgBy0bTkR0FDZmDWI5T8", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DTabwfQAcId/", "creator": "jaipurfoodieandtravel"}], "key": "sambhariya-feeni-wale", "lat": 26.92489, "lng": 75.81682}, {"name": "Nand Lalji Chole Wale", "type": "food", "known": "Chole", "details": "₹120 · 5 PM–11:30 PM", "note": "", "place_id": "ChIJJRVWg8m3bTkREr7gJAjv4rk", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DRM-oBKjOv8/", "creator": "jaipurfoodieandtravel"}], "key": "nand-lalji-chole-wale", "lat": 26.92111, "lng": 75.82623}, {"name": "Amer Fort", "type": "sight", "known": "Fort and palace; on the composite ticket", "details": "", "note": "", "place_id": "ChIJ-w3Sy1qwbTkRK34UR2ffIWI", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DgF9U5hzObQ/", "creator": "apnatravelguru"}, {"url": "https://www.instagram.com/p/DfzheQwk_qM/", "creator": "buzzforfood"}, {"url": "https://www.instagram.com/reel/DfMxi-9NTXd/", "creator": "jaipurlocalguide"}, {"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}, {"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "amer-fort", "lat": 26.98549, "lng": 75.85135}, {"name": "City Palace", "type": "sight", "known": "Palace museum, famous doors", "details": "₹400 Indian adult · 9:30 AM–6:30 PM · not on the composite ticket", "note": "", "place_id": "ChIJwbAghgu0bTkRYHt9ATEVgEQ", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DgF9U5hzObQ/", "creator": "apnatravelguru"}, {"url": "https://www.instagram.com/reel/Df4r96AucKs/", "creator": "wanderlustnwardrobe"}, {"url": "https://www.instagram.com/p/DfzheQwk_qM/", "creator": "buzzforfood"}, {"url": "https://www.instagram.com/reel/DfMxi-9NTXd/", "creator": "jaipurlocalguide"}, {"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}], "key": "city-palace", "lat": 26.92579, "lng": 75.82367}, {"name": "Hawa Mahal", "type": "sight", "known": "Palace of Winds; on the composite ticket", "details": "", "note": "", "place_id": "ChIJpQvTG0uxbTkRDLLMHlNdDoY", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DgF9U5hzObQ/", "creator": "apnatravelguru"}, {"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}, {"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "hawa-mahal", "lat": 26.92405, "lng": 75.82671}, {"name": "Jal Mahal", "type": "sight", "known": "Water palace; misty winter mornings", "details": "", "note": "", "place_id": "ChIJ62S-iQGxbTkRR6nEIhnuZpM", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DgF9U5hzObQ/", "creator": "apnatravelguru"}, {"url": "https://www.instagram.com/p/Df2CqNloHfK/", "creator": "jaipur.unfolded"}, {"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}], "key": "jal-mahal", "lat": 26.9656, "lng": 75.85921}, {"name": "Patrika Gate", "type": "sight", "known": "Photo spot; free; best 7–9 AM", "details": "", "note": "", "place_id": "ChIJ4TVkaQC1bTkRJD5Ibk-uZSA", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Df4r96AucKs/", "creator": "wanderlustnwardrobe"}, {"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}], "key": "patrika-gate", "lat": 26.84157, "lng": 75.80138}, {"name": "Toran Dwar", "type": "sight", "known": "Photo spot; free; early morning or sunset", "details": "", "note": "", "place_id": "ChIJY-79l-e1bTkRDGjkX2wk5EQ", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/Df4r96AucKs/", "creator": "wanderlustnwardrobe"}], "key": "toran-dwar", "lat": 26.83821, "lng": 75.80229}, {"name": "Albert Hall Museum", "type": "sight", "known": "Museum; on the composite ticket", "details": "", "note": "", "place_id": "ChIJXyn5OrC2bTkRaGk8EzNDuwU", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}, {"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "albert-hall-museum", "lat": 26.91158, "lng": 75.81941}, {"name": "Nahargarh Fort", "type": "sight", "known": "Sunset views; on the composite ticket", "details": "", "note": "", "place_id": "ChIJ0fNH81yxbTkRi56uF-amqgo", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}, {"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "nahargarh-fort", "lat": 26.94017, "lng": 75.81704}, {"name": "Jantar Mantar", "type": "sight", "known": "Observatory; on the composite ticket", "details": "", "note": "", "place_id": "ChIJaXD1f0yxbTkRvquNoSkESuk", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}, {"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "jantar-mantar", "lat": 26.92476, "lng": 75.82456}, {"name": "Galtaji Temple", "type": "sight", "known": "Monkey temple", "details": "", "note": "", "place_id": "ChIJ4dpHPSm3bTkRL6697rELJa8", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}], "key": "galtaji-temple", "lat": 26.91717, "lng": 75.85844}, {"name": "Jagat Shiromani Temple", "type": "sight", "known": "Meera temple in Amer", "details": "", "note": "", "place_id": "ChIJ07n3x7SxbTkRovdTWqdr7ig", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DeJ-UhDtQI-/", "creator": "indialextourss"}], "key": "jagat-shiromani-temple", "lat": 26.98903, "lng": 75.85126}, {"name": "Gaitore Ki Chhatriyan", "type": "sight", "known": "Hidden gem: royal cenotaphs", "details": "", "note": "", "place_id": "ChIJUa3-i0GxbTkRwAHCwLFTIeU", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/DfzheQwk_qM/", "creator": "buzzforfood"}], "key": "gaitore-ki-chhatriyan", "lat": 26.94316, "lng": 75.82452}, {"name": "Panna Meena Ka Kund", "type": "sight", "known": "Hidden gem: stepwell", "details": "", "note": "", "place_id": "ChIJ94NTG7WxbTkRcBL55cQFS98", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/DfzheQwk_qM/", "creator": "buzzforfood"}], "key": "panna-meena-ka-kund", "lat": 26.99121, "lng": 75.85124}, {"name": "Man Sagar Lake", "type": "sight", "known": "Lake around Jal Mahal; winter mornings", "details": "", "note": "", "place_id": "ChIJ41tsXxyxbTkR6fd9gIvisUw", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/p/Df2CqNloHfK/", "creator": "jaipur.unfolded"}], "key": "man-sagar-lake", "lat": 26.95681, "lng": 75.84955}, {"name": "Isarlat", "type": "sight", "known": "Tower; on the composite ticket", "details": "", "note": "", "place_id": "ChIJ2-vgqE2xbTkRS1ab-9TqZaM", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "isarlat", "lat": 26.92444, "lng": 75.82084}, {"name": "Sisodia Rani Garden", "type": "sight", "known": "Garden; on the composite ticket", "details": "", "note": "", "place_id": "ChIJkzbjKhm3bTkRNiCT5-dA6vU", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "sisodia-rani-garden", "lat": 26.89942, "lng": 75.85873}, {"name": "Vidyadhar Garden", "type": "sight", "known": "Garden; on the composite ticket", "details": "", "note": "", "place_id": "ChIJq5wk2R-3bTkRLw-MpqvXGMg", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "vidyadhar-garden", "lat": 26.89979, "lng": 75.85362}, {"name": "Gandhi Vatika", "type": "sight", "known": "Museum garden; on the composite ticket", "details": "", "note": "", "place_id": "ChIJLRLzkbW3bTkR_c5wTjdrBBU", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DcfVb0CINwN/", "creator": "suniljasta"}], "key": "gandhi-vatika", "lat": 26.90212, "lng": 75.81328}, {"name": "Memsaab", "type": "shopping", "known": "Cotton kurtis, hand block-printed dresses", "details": "", "note": "", "place_id": "ChIJjTANxbO2bTkRDmgcAy8uPvY", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DfpIPIUJLgJ/", "creator": "houseofmemsaab"}, {"url": "https://www.instagram.com/reel/DeHS1EhJs7k/", "creator": "houseofmemsaab"}, {"url": "https://www.instagram.com/reel/Dd6dcsJJ94c/", "creator": "houseofmemsaab"}], "key": "memsaab", "lat": 26.91651, "lng": 75.82214}, {"name": "KAJA", "type": "shopping", "known": "Block print, bandhej, leheriya, wedding gifting; celebrity favourite", "details": "", "note": "", "place_id": "ChIJ21s0y7O2bTkR_Locvr7eG2c", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DdgX7rmNgka/", "creator": "_harshita_bajaj_"}, {"url": "https://www.instagram.com/reel/DcBUM4qpkjx/", "creator": "sanskritiandyashhitaa"}], "key": "kaja", "lat": 26.91629, "lng": 75.82224}, {"name": "Dhruv Jewellers", "type": "shopping", "known": "Tanzanite and pearl jewellery", "details": "", "note": "", "place_id": "ChIJG0xTNPaxbTkR-4I5ugPzrNU", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DZC27wmTtjK/", "creator": "shalinii_mandal"}], "key": "dhruv-jewellers", "lat": 26.92445, "lng": 75.82765}, {"name": "Majestic International", "type": "shopping", "known": "Kurtis", "details": "", "note": "", "place_id": "ChIJqaB15tyxbTkRPojctJXLGt8", "status": "matched", "oldcity": true, "posts": [{"url": "https://www.instagram.com/reel/DZC27wmTtjK/", "creator": "shalinii_mandal"}], "key": "majestic-international", "lat": 26.92438, "lng": 75.82746}, {"name": "Meena Bazar", "type": "shopping", "known": "Bangles, sarees, meenakari earrings", "details": "", "note": "", "place_id": null, "status": "unmatched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DZC27wmTtjK/", "creator": "shalinii_mandal"}], "key": "meena-bazar"}, {"name": "Kalra double-decker city tour", "type": "experience", "known": "Open-top double-decker sightseeing bus, Hawa Mahal to Amer Fort", "details": "₹250 per person · 9:30 AM–6:30 PM", "note": "", "place_id": "ChIJg5LdQ2y0bTkRk66WBNF2hUo", "status": "matched", "oldcity": false, "posts": [{"url": "https://www.instagram.com/reel/DfR1ExTBIlA/", "creator": "chiyuuuuuuk"}], "key": "kalra-double-decker-city-tour", "lat": 26.90159, "lng": 75.77971}], "noplace": [{"url": "https://www.instagram.com/reel/DgKCdmtJadx/", "creator": "byaakriti", "hint": "Jaipur has some lite coffee game☕️✨  The world thinks that too! Save this for the next tim"}, {"url": "https://www.instagram.com/reel/Df3sl9ZRdmt/", "creator": "label.tagai", "hint": "📍 Want our exact location? DM us “STORE” or comment “STORE” below, and we’ll share the det"}, {"url": "https://www.instagram.com/p/Dfy0mcsGS2p/", "creator": "dineout.jaipur", "hint": "Fair warning: you’ll need a 2-hour nap after this  (Dal Baati Churma, best Dal Baati in Ja"}, {"url": "https://www.instagram.com/reel/DfuURJ3TC25/", "creator": "jagrukjaipur", "hint": "Best Breakfast Spot in Jaipur🍱🍜  -   #…"}, {"url": "https://www.instagram.com/reel/Dfs-bVfvmZ7/", "creator": "wingsnwheelsholiday", "hint": "Jaipur in 2 days itinerary ❤️ Save this Guide  #jaipurdiaries #rajasthan"}, {"url": "https://www.instagram.com/p/DfYxygwzbbp/", "creator": "jaipur_auto_tour_6983", "hint": ""}, {"url": "https://www.instagram.com/p/DfW6b3gGupe/", "creator": "jaipur.unfolded", "hint": "Some dinners are more than just a meal; they’re an experience. ✨🪔  This Diwali, take your "}, {"url": "https://www.instagram.com/reel/DfWcpfnhtUc/", "creator": "belikeeaabirr", "hint": "Famous Tapri in Jaipur 😉"}, {"url": "https://www.instagram.com/p/DfUJzKkEp4Q/", "creator": "daxii10", "hint": "Jaipur is the Pink City, and while it’s absolutely gorgeous, the tourist traps are real. I"}, {"url": "https://www.instagram.com/reel/DfFJJWeMOHx/", "creator": "touristoo_official", "hint": "Your next Jaipur photo dump starts here. 📸🩷  From royal palaces and colorful doorways to b"}, {"url": "https://www.instagram.com/reel/DeQ5y4yizJ3/", "creator": "reddysameera", "hint": "Jaipur must-eat favs! 🍨  What did I miss ? Add your recommendations in the comments 🧡   #…"}, {"url": "https://www.instagram.com/reel/Ddtd6brMWxZ/", "creator": "traveller__budget74", "hint": "📍 Best Way To Explore Jaipur    #…"}, {"url": "https://www.instagram.com/reel/Dbp9ZJAg2AV/", "creator": "nvacations.club", "hint": "Jaipur isn’t just a city it’s a journey through royal history, grand forts, vibrant bazaar"}, {"url": "https://www.instagram.com/reel/DVFs-Gnkyf-/", "creator": "pramodbathija", "hint": "Here’s all the local food we tried in Jaipur🤤❤️ Make sure to save this for your next Jaipu"}]}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const items = DATA.items;
+  const byKey = Object.fromEntries(items.map((i) => [i.key, i]));
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (v === true) n.setAttribute(k, "");
+      else n.setAttribute(k, v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== "") n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    return n;
+  };
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs = {}, ...kids) => {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
+    for (const k of kids) if (k != null) n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    return n;
+  };
+  const safe = (u) => (typeof u === "string" && u.startsWith("https://")) ? u : null;
+  const mapsUrl = (it) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name + " Jaipur") +
+    (it.place_id ? "&query_place_id=" + encodeURIComponent(it.place_id) : "");
+  const KIND = { food: ["food", "cafe"], sight: ["sight"], shopping: ["shopping", "experience"], all: ["food", "cafe", "sight", "shopping", "experience"] };
+  const PIN = (t) => t === "sight" ? "var(--pin-sight)" : (t === "shopping" || t === "experience") ? "var(--pin-shop)" : "var(--pin-food)";
+  const VOTES = [["must", "Must go"], ["maybe", "Maybe"], ["skip", "Skip"]];
+
+  const pref = (k, d) => { try { return localStorage.getItem("jp-" + k) || d; } catch (e) { return d; } };
+  const setPref = (k, v) => { try { localStorage.setItem("jp-" + k, v); } catch (e) {} };
+
+  let view = pref("view", "places"), kind = pref("kind", "food"), sortBy = pref("sort", "saved"), oldOnly = false;
+  let db = null, user = null, me = null, canWrite = false, sample = null;
+  let plan = { order: ["d1", "d2", "d3"], days: { d1: [], d2: [], d3: [] } };
+  let votes = {};               // uid -> { key: "must"|"maybe"|"skip" }
+  let names = {};               // uid -> display name (resolved at render)
+  let pickedKey = null;
+  const status = $("#status");
+
+  // ---------- shared helpers ----------
+  const tallyFor = (key) => {
+    const t = { must: [], maybe: [], skip: [] };
+    for (const [uid, v] of Object.entries(votes)) { const x = v && v[key]; if (t[x]) t[x].push(uid); }
+    return t;
+  };
+  const score = (key) => { const t = tallyFor(key); return t.must.length * 2 + t.maybe.length - t.skip.length * 2; };
+  const dayOf = (key) => plan.order.find((d) => (plan.days[d] || []).includes(key)) || "";
+  const dayLabel = (d) => "Day " + (plan.order.indexOf(d) + 1);
+  const who = (uids) => uids.map((u) => (u === me ? "you" : (names[u] || "someone"))).join(", ");
+
+  let queue = Promise.resolve();
+  const enqueue = (fn) => { queue = queue.then(fn).catch((e) => {
+    status.hidden = false; status.classList.add("warn");
+    status.textContent = e && e.code === "invalid_argument" ? "You can view this trip, but only people with edit access can change it." : "Couldn't save just now. Check your connection and try again.";
+  }); return queue; };
+
+  function savePlan() {
+    if (!db || !canWrite) return;
+    const body = { order: plan.order.slice(), days: Object.fromEntries(plan.order.map((d) => [d, (plan.days[d] || []).slice()])) };
+    enqueue(() => db.doc("plan/main").set(body));
+  }
+  function setDay(key, d) {
+    for (const k of plan.order) plan.days[k] = (plan.days[k] || []).filter((x) => x !== key);
+    if (d) plan.days[d] = [...(plan.days[d] || []), key];
+    savePlan(); renderAll();
+  }
+  function setVote(key, v) {
+    if (!db || !me) return;
+    const mine = { ...(votes[me] || {}) };
+    if (mine[key] === v) delete mine[key]; else mine[key] = v;
+    votes = { ...votes, [me]: mine };
+    enqueue(() => db.doc("votes/" + me).set({ votes: mine }));
+    renderAll();
+  }
+
+  // ---------- card ----------
+  function card(it) {
+    const chips = [];
+    if (it.oldcity) chips.push(el("span", { class: "chip old" }, "Old city"));
+    const d = dayOf(it.key);
+    if (d) chips.push(el("span", { class: "chip day" }, dayLabel(d)));
+    if (it.status === "verify") chips.push(el("span", { class: "chip verify" }, "Check the map pin"));
+    if (it.status === "unmatched") chips.push(el("span", { class: "chip unmatched" }, "Not found on Maps"));
+    const t = tallyFor(it.key);
+    const tallyBits = [t.must.length && t.must.length + " must go", t.maybe.length && t.maybe.length + " maybe", t.skip.length && t.skip.length + " skip"].filter(Boolean);
+    const myVote = me && votes[me] ? votes[me][it.key] : null;
+    const actions = (db && canWrite) ? el("div", { class: "actions" },
+      me ? el("div", { class: "vote", role: "group", "aria-label": "Your vote for " + it.name },
+        VOTES.map(([v, label]) => el("button", { type: "button", "data-v": v, "aria-pressed": String(myVote === v), onclick: () => setVote(it.key, v) }, label))) : null,
+      el("select", { class: "daysel", id: "day-" + it.key, "aria-label": "Add " + it.name + " to a day",
+          onchange: (e) => setDay(it.key, e.target.value) },
+        el("option", { value: "" }, d ? "Remove from plan" : "Add to day…"),
+        plan.order.map((x) => { const o = el("option", { value: x }, dayLabel(x)); if (x === d) o.selected = true; return o; })),
+      tallyBits.length ? el("span", { class: "tally", title: [t.must.length && "Must go: " + who(t.must), t.maybe.length && "Maybe: " + who(t.maybe), t.skip.length && "Skip: " + who(t.skip)].filter(Boolean).join(" · ") }, tallyBits.join(" · ")) : null
+    ) : (tallyBits.length ? el("div", { class: "tally" }, tallyBits.join(" · ")) : null);
+    return el("article", { class: "card" + (pickedKey === it.key ? " picked" : ""), id: "c-" + it.key },
+      el("div", { class: "head" }, el("h2", {}, it.name), chips),
+      el("p", { class: "known" }, it.known),
+      it.details ? el("p", { class: "details" }, it.details) : null,
+      it.note ? el("p", { class: "note" }, it.note) : null,
+      el("div", { class: "links" },
+        el("a", { class: "btn", href: mapsUrl(it), target: "_blank", rel: "noopener noreferrer" }, it.place_id ? "Open in Maps" : "Search Maps"),
+        it.lat ? el("button", { type: "button", class: "btn", onclick: () => { pickedKey = it.key; setView("map"); } }, "Show on map") : null,
+        it.posts.map((p) => el("a", { class: "src", href: safe(p.url), target: "_blank", rel: "noopener noreferrer" }, "@" + p.creator + " ↗"))),
+      actions);
+  }
+
+  // ---------- Places view ----------
+  function renderPlaces() {
+    const root = $("#v-places");
+    const count = (k) => items.filter((i) => KIND[k].includes(i.type)).length;
+    const shown = items.filter((i) => KIND[kind].includes(i.type) && (!oldOnly || i.oldcity))
+      .sort((a, b) => sortBy === "family" ? (score(b.key) - score(a.key)) || (b.posts.length - a.posts.length)
+        : (b.posts.length - a.posts.length) || a.name.localeCompare(b.name));
+    const tip = kind === "sight"
+      ? el("div", { class: "tip" }, el("strong", {}, "Composite ticket, ₹552: "), "covers Amer Fort, Nahargarh, Hawa Mahal, Jantar Mantar, Albert Hall, Isarlat, Sisodia Rani Garden, Vidyadhar Garden and Gandhi Vatika. City Palace and Jaigarh are separate.")
+      : kind === "food" ? el("div", { class: "tip" }, el("strong", {}, "Old city food walk: "), "19 of the 39 food spots sit in the walled city around Chandpole, Chaura Rasta and Johri Bazar. Tick “Old city only” to plan a morning on foot.") : null;
+    root.replaceChildren(
+      el("div", { class: "filters" },
+        [["food", "Food"], ["sight", "Sights"], ["shopping", "Shopping & more"], ["all", "All"]].map(([k, l]) =>
+          el("button", { type: "button", class: "pillbtn", "aria-pressed": String(kind === k), onclick: () => { kind = k; setPref("kind", k); renderPlaces(); } }, l + " " + count(k))),
+        el("span", { class: "spacer" }),
+        el("label", {}, el("input", { type: "checkbox", id: "oldOnly", checked: oldOnly, onchange: (e) => { oldOnly = e.target.checked; renderPlaces(); } }), "Old city only"),
+        el("label", {}, "Sort",
+          el("select", { id: "sortBy", onchange: (e) => { sortBy = e.target.value; setPref("sort", sortBy); renderPlaces(); } },
+            el("option", { value: "saved", selected: sortBy === "saved" }, "Most saved"),
+            el("option", { value: "family", selected: sortBy === "family" }, "Family favourites")))),
+      tip,
+      el("div", { class: "list" }, shown.length ? shown.map(card) : el("p", { class: "empty" }, "Nothing here with that filter.")));
+  }
+
+  // ---------- Map view ----------
+  const pts = items.filter((i) => i.lat);
+  const lat0 = pts.reduce((s, i) => s + i.lat, 0) / pts.length;
+  const KX = Math.cos(lat0 * Math.PI / 180), S = 1000;
+  const proj = (i) => [i.lng * KX * S, -i.lat * S];
+  const xs = pts.map((i) => proj(i)[0]), ys = pts.map((i) => proj(i)[1]);
+  const pad = 6;
+  const base = { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + pad * 2, h: Math.max(...ys) - Math.min(...ys) + pad * 2 };
+  const oldPts = pts.filter((i) => i.oldcity).map(proj);
+  const oldBox = { x: Math.min(...oldPts.map((p) => p[0])) - 2, y: Math.min(...oldPts.map((p) => p[1])) - 2,
+    w: Math.max(...oldPts.map((p) => p[0])) - Math.min(...oldPts.map((p) => p[0])) + 4, h: Math.max(...oldPts.map((p) => p[1])) - Math.min(...oldPts.map((p) => p[1])) + 4 };
+  let vb = { ...base };
+  let mapKind = "all";
+  const fit = (box) => {
+    const svgEl = $("#map svg"); const r = svgEl ? svgEl.getBoundingClientRect() : { width: 700, height: 500 };
+    const aspect = r.width / Math.max(r.height, 1);
+    let { x, y, w, h } = box;
+    if (w / h < aspect) { const nw = h * aspect; x -= (nw - w) / 2; w = nw; } else { const nh = w / aspect; y -= (nh - h) / 2; h = nh; }
+    vb = { x, y, w, h };
+  };
+  function drawMap() {
+    const s = $("#map svg"); if (!s) return;
+    s.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].join(" "));
+    const g = s.querySelector("g.pins"); g.replaceChildren();
+    const r = vb.w / 110, fs = vb.w / 55, showLabels = vb.w < base.w / 2.2;
+    const visible = pts.filter((i) => mapKind === "all" || KIND[mapKind].includes(i.type));
+    for (const i of visible) {
+      const [x, y] = proj(i), d = dayOf(i.key), picked = pickedKey === i.key;
+      const pin = svg("g", { class: "pin", tabindex: "0", role: "button", "aria-label": i.name });
+      pin.append(svg("circle", { cx: x, cy: y, r: picked ? r * 1.7 : r, fill: PIN(i.type), "stroke-width": r * 0.35 }));
+      if (d) pin.append(svg("text", { x, y: y + r * 0.45, "text-anchor": "middle", "font-size": r * 1.2, style: "fill: var(--card); stroke: none" }, String(plan.order.indexOf(d) + 1)));
+      if (showLabels || picked) pin.append(svg("text", { x: x + r * 1.5, y: y + fs * 0.35, "font-size": fs, "stroke-width": fs * 0.25 }, i.name));
+      const choose = () => { pickedKey = i.key; drawMap(); renderPicked(); };
+      pin.addEventListener("click", choose);
+      pin.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+      g.append(pin);
+    }
+    const lbl = s.querySelector("g.labels"); lbl.replaceChildren();
+    const lf = vb.w / 40;
+    [["Amer", 26.9855, 75.8513], ["Walled city", 26.9235, 75.8236], ["Jal Mahal", 26.9535, 75.8463], ["Mansarovar", 26.858, 75.765], ["Vaishali Nagar", 26.912, 75.735]]
+      .forEach(([t, la, ln]) => { const [x, y] = proj({ lat: la, lng: ln }); lbl.append(svg("text", { x, y: y - lf * 0.9, "font-size": lf, class: "maplabel", "text-anchor": "middle" }, t)); });
+  }
+  function renderPicked() {
+    const box = $("#picked"); if (!box) return;
+    const it = byKey[pickedKey];
+    box.replaceChildren(it ? card(it) : el("p", { class: "empty" }, "Tap a pin to see the place. Drag to move; zoom with + and −, a pinch, or ⌘/Ctrl + scroll."));
+  }
+  function renderMap() {
+    const root = $("#v-map");
+    const s = svg("svg", { role: "img", "aria-label": "Map of saved places in Jaipur" }, svg("g", { class: "labels" }), svg("g", { class: "pins" }));
+    root.replaceChildren(
+      el("div", { class: "filters" },
+        [["all", "All"], ["food", "Food"], ["sight", "Sights"], ["shopping", "Shopping"]].map(([k, l]) =>
+          el("button", { type: "button", class: "pillbtn", "aria-pressed": String(mapKind === k), onclick: () => { mapKind = k; renderMap(); } }, l))),
+      el("div", { class: "mapbox", id: "map" }, s,
+        el("div", { class: "mapctl" },
+          el("button", { type: "button", "aria-label": "Zoom in", onclick: () => zoom(0.6) }, "+"),
+          el("button", { type: "button", "aria-label": "Zoom out", onclick: () => zoom(1 / 0.6) }, "−"),
+          el("button", { type: "button", class: "wide", onclick: () => { fit(oldBox); drawMap(); } }, "Old city"),
+          el("button", { type: "button", class: "wide", onclick: () => { fit(base); drawMap(); } }, "All"))),
+      el("div", { class: "legend" },
+        el("span", {}, el("i", { style: "background: var(--pin-food)" }), "Food"),
+        el("span", {}, el("i", { style: "background: var(--pin-sight)" }), "Sights"),
+        el("span", {}, el("i", { style: "background: var(--pin-shop)" }), "Shopping & tours"),
+        el("span", {}, "Numbers show the plan day")),
+      el("div", { id: "picked" }));
+    requestAnimationFrame(() => {
+      if (pickedKey && byKey[pickedKey] && byKey[pickedKey].lat) { const [x, y] = proj(byKey[pickedKey]); fit({ x: x - 4, y: y - 3, w: 8, h: 6 }); }
+      else if (vb.w === base.w && vb.h === base.h) fit(base);
+      drawMap(); renderPicked(); wirePanZoom(s);
+    });
+  }
+  function zoom(f, cx, cy) {
+    const nx = cx ?? vb.x + vb.w / 2, ny = cy ?? vb.y + vb.h / 2;
+    const w = Math.min(Math.max(vb.w * f, 1.2), base.w * 2.5), k = w / vb.w;
+    vb = { x: nx - (nx - vb.x) * k, y: ny - (ny - vb.y) * k, w, h: vb.h * k };
+    drawMap();
+  }
+  function wirePanZoom(s) {
+    const ptrs = new Map(); let last = null, lastDist = 0;
+    const toSvg = (cx, cy) => { const r = s.getBoundingClientRect(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; };
+    s.addEventListener("pointerdown", (e) => { if (e.target.closest(".pin")) return; s.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; s.classList.add("dragging"); });
+    s.addEventListener("pointermove", (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      const r = s.getBoundingClientRect();
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()]; const dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (lastDist) { const [cx, cy] = toSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); zoom(lastDist / dist, cx, cy); }
+        lastDist = dist; return;
+      }
+      vb.x -= (e.clientX - last[0]) / r.width * vb.w; vb.y -= (e.clientY - last[1]) / r.height * vb.h; last = [e.clientX, e.clientY]; drawMap();
+    });
+    const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) lastDist = 0; if (!ptrs.size) s.classList.remove("dragging"); else last = [...ptrs.values()][0]; };
+    s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
+    s.addEventListener("wheel", (e) => { /* trackpad pinch sends ctrlKey; plain scroll keeps scrolling the page */ if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, cx, cy); }, { passive: false });
+  }
+
+  // ---------- Plan view ----------
+  function routeUrl(keys) {
+    const ps = keys.map((k) => byKey[k]).filter((i) => i && i.place_id);
+    if (!ps.length) return null;
+    const q = (i) => encodeURIComponent(i.name + " Jaipur");
+    let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+    if (ps.length === 1) return u + "&destination=" + q(ps[0]) + "&destination_place_id=" + ps[0].place_id;
+    const o = ps[0], d = ps[ps.length - 1], mid = ps.slice(1, -1).slice(0, 8);
+    u += "&origin=" + q(o) + "&origin_place_id=" + o.place_id + "&destination=" + q(d) + "&destination_place_id=" + d.place_id;
+    if (mid.length) u += "&waypoints=" + mid.map(q).join("%7C") + "&waypoint_place_ids=" + mid.map((i) => i.place_id).join("%7C");
+    return u;
+  }
+  function move(d, idx, delta) {
+    const arr = [...plan.days[d]]; const j = idx + delta; if (j < 0 || j >= arr.length) return;
+    [arr[idx], arr[j]] = [arr[j], arr[idx]]; plan.days[d] = arr; savePlan(); renderAll();
+  }
+  function renderPlan() {
+    const root = $("#v-plan");
+    const planned = new Set(plan.order.flatMap((d) => plan.days[d] || []));
+    const musts = items.filter((i) => tallyFor(i.key).must.length && !planned.has(i.key));
+    root.replaceChildren(
+      !db ? el("p", { class: "status warn" }, "Day plans need claude.ai: open this page there to plan.") : null,
+      el("div", { class: "plangrid" }, plan.order.map((d, di) => {
+        const keys = plan.days[d] || []; const url = routeUrl(keys);
+        return el("section", { class: "day" },
+          el("h3", {}, dayLabel(d), el("small", {}, keys.length ? keys.length + " stop" + (keys.length > 1 ? "s" : "") : "")),
+          keys.length ? el("ol", {}, keys.map((k, idx) => { const it = byKey[k]; if (!it) return null;
+            return el("li", {}, el("span", {}, it.name, el("small", {}, it.known)),
+              canWrite ? el("div", { class: "iconbtns" },
+                el("button", { type: "button", "aria-label": "Move " + it.name + " up", disabled: idx === 0, onclick: () => move(d, idx, -1) }, "↑"),
+                el("button", { type: "button", "aria-label": "Move " + it.name + " down", disabled: idx === keys.length - 1, onclick: () => move(d, idx, 1) }, "↓"),
+                el("button", { type: "button", "aria-label": "Remove " + it.name, onclick: () => setDay(k, "") }, "✕")) : el("span", {})); }))
+            : el("p", { class: "empty" }, "No stops yet. Use “Add to day…” on any place."),
+          el("div", { class: "links" },
+            url ? el("a", { class: "btn", href: url, target: "_blank", rel: "noopener noreferrer" }, "Route in Google Maps") : null,
+            canWrite && di === plan.order.length - 1 && plan.order.length > 1 && !keys.length
+              ? el("button", { type: "button", class: "btn", onclick: () => { const x = plan.order.pop(); delete plan.days[x]; savePlan(); renderAll(); } }, "Remove this day") : null));
+      })),
+      canWrite && plan.order.length < 7 ? el("p", {}, el("button", { type: "button", class: "btn", onclick: () => {
+        let n = 1; while (plan.days["d" + n]) n++; const id = "d" + n; plan.order.push(id); plan.days[id] = []; savePlan(); renderAll(); } }, "+ Add a day")) : null,
+      musts.length ? el("div", { class: "tip" }, el("strong", {}, "Voted must-go but not planned yet: "), musts.map((i) => i.name).join(", ")) : null);
+  }
+
+  // ---------- Ask view ----------
+  let askCtl = null;
+  function context() {
+    return items.map((i) => {
+      const t = tallyFor(i.key), d = dayOf(i.key);
+      return [i.name, i.type, i.known, i.details || "", i.oldcity ? "old city" : "", i.status === "unmatched" ? "not on Google Maps" : "",
+        t.must.length ? "must-go votes " + t.must.length : "", t.skip.length ? "skip votes " + t.skip.length : "", d ? dayLabel(d) : ""].filter(Boolean).join(" | ");
+    }).join("\n");
+  }
+  async function ask(q) {
+    const out = $("#answer"); const go = $("#askBtn");
+    if (!sample || !q.trim()) return;
+    if (askCtl) askCtl.abort();
+    askCtl = new AbortController();
+    out.hidden = false; out.className = "answer thinking"; out.textContent = "Thinking…"; go.disabled = true;
+    const prompt = "You help a family plan a trip to Jaipur, India, using ONLY the places they saved from Instagram, listed below " +
+      "(name | type | known for | details | flags). Answer the question briefly and practically. Name places exactly as listed, " +
+      "say what to order or see at each, and group nearby places (the old city places are walkable together). " +
+      "If the saved list lacks something, say so instead of inventing places. Plain text with short bullet points, no markdown headings.\n\n" +
+      "SAVED PLACES:\n" + context() + "\n\nQUESTION: " + q.trim();
+    try {
+      const res = await sample(prompt, { signal: askCtl.signal, cache: false, onText: ({ text }) => { out.className = "answer"; out.textContent = text; } });
+      out.className = "answer"; out.textContent = res.text;
+    } catch (e) {
+      if (e && e.code === "cancelled") return;
+      out.className = "answer";
+      out.textContent = e && e.text ? e.text + "\n\n(Answer cut short.)" :
+        e && e.code === "not_granted" ? "Ask Claude is turned off for this page. You can allow it from the page's Permissions menu." :
+        e && e.code === "rate_limited" ? "Too many questions in a short time. Wait a minute and ask again." :
+        "Claude couldn't answer just now. Try again in a moment.";
+    } finally { go.disabled = false; }
+  }
+  function renderAsk() {
+    const root = $("#v-ask");
+    if (root.childElementCount) return;      // keep the typed question and answer between view switches
+    const ta = el("textarea", { id: "askText", placeholder: "e.g. Plan a veg breakfast walk in the old city, ending near Hawa Mahal" });
+    root.append(el("div", { class: "ask" },
+      !sample ? el("p", { class: "status warn" }, "Ask Claude works when this page is open on claude.ai.") : null,
+      ta,
+      el("div", { class: "suggest" },
+        ["Plan an old-city food walk for one morning", "What are the must-try sweets?", "Split our must-go places into 2 days", "Where can we get a good Rajasthani thali?"]
+          .map((s) => el("button", { type: "button", class: "pillbtn", onclick: () => { ta.value = s; ask(s); } }, s))),
+      el("div", {}, el("button", { type: "button", class: "btn solid", id: "askBtn", disabled: !sample, onclick: () => ask(ta.value) }, "Ask Claude")),
+      el("div", { class: "answer", id: "answer", hidden: true })));
+  }
+
+  // ---------- shell ----------
+  function setView(v) {
+    view = v; setPref("view", v);
+    document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    for (const k of ["places", "map", "plan", "ask"]) $("#v-" + k).hidden = k !== v;
+    renderView();
+  }
+  function renderView() {
+    if (view === "places") renderPlaces();
+    else if (view === "map") renderMap();
+    else if (view === "plan") renderPlan();
+    else renderAsk();
+  }
+  async function resolveNames() {
+    if (!user) return;
+    const ids = Object.keys(votes).filter((u) => u !== me);
+    if (!ids.length) return;
+    try { const ps = await user.profiles(ids); for (const id of ids) names[id] = (ps[id] && ps[id].name) || ""; } catch (e) {}
+  }
+  function renderAll() {
+    const planned = plan.order.reduce((s, d) => s + (plan.days[d] || []).length, 0);
+    const voters = Object.keys(votes).filter((u) => Object.keys(votes[u] || {}).length).length;
+    $("#stats").replaceChildren(
+      el("span", {}, el("b", {}, items.length), " places"),
+      el("span", {}, el("b", {}, items.filter((i) => KIND.food.includes(i.type)).length), " food & cafés"),
+      el("span", {}, el("b", {}, items.filter((i) => i.type === "sight").length), " sights"),
+      el("span", {}, el("b", {}, planned), " in the plan"),
+      el("span", {}, el("b", {}, voters), voters === 1 ? " person voted" : " people voted"));
+    if (view === "map") { drawMap(); renderPicked(); } else renderView();
+  }
+  document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.v)));
+
+  $("#noplace").append(
+    el("summary", {}, DATA.noplace.length + " saved posts didn't name a place in the caption"),
+    el("p", { class: "details" }, "The place is only in the video, or the post is general advice. Open one to see if it's worth adding by hand."),
+    el("ul", {}, DATA.noplace.map((p) => el("li", {}, el("a", { href: safe(p.url), target: "_blank", rel: "noopener noreferrer" }, "@" + p.creator), " · ", p.hint || "(no caption)"))));
+
+  setView(view);
+  renderAll();
+
+  async function start() {
+    const claude = window.claude;
+    if (!claude || !claude.use) { status.textContent = "Open this page on claude.ai to vote, plan and ask Claude. The list and map work here."; return; }
+    [db, user, sample] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("sample")]);
+    if (user) {
+      try { me = await user.id(); } catch (e) {}
+      try { const w = await user.can("data.write"); canWrite = w !== false; } catch (e) { canWrite = true; }
+    }
+    if (view === "ask") { $("#v-ask").replaceChildren(); renderAsk(); }
+    if (!db) { status.textContent = "Sign in to claude.ai to vote and plan. The list, map and Ask work without it."; status.classList.add("warn"); renderAll(); return; }
+    const timer = setTimeout(() => { status.hidden = false; status.classList.add("warn"); status.textContent = "Your plan and votes can't be reached yet. They'll appear when the connection returns."; }, 10000);
+    let got = 0;
+    const settle = (snap) => {
+      if (snap.metadata.fromCache || ++got < 2) return;
+      clearTimeout(timer); status.classList.remove("warn");
+      if (canWrite) status.hidden = true; else { status.hidden = false; status.textContent = "You can view this trip. Ask the owner for edit access to vote and plan."; }
+    };
+    db.doc("plan/main").onSnapshot((snap) => {
+      const d = snap.exists ? snap.data() : null;
+      if (d && Array.isArray(d.order) && d.days) plan = { order: d.order.filter((x) => typeof x === "string"), days: Object.fromEntries(Object.entries(d.days).map(([k, v]) => [k, Array.isArray(v) ? v.filter((x) => byKey[x]) : []])) };
+      for (const k of plan.order) if (!plan.days[k]) plan.days[k] = [];
+      settle(snap); renderAll();
+    }, () => { clearTimeout(timer); status.hidden = false; status.classList.add("warn"); status.textContent = "The plan stopped updating. Reload the page to reconnect."; });
+    db.collection("votes").onSnapshot(async (snap) => {
+      votes = Object.fromEntries(snap.docs.map((d) => [d.id, (d.data() && d.data().votes) || {}]));
+      await resolveNames(); settle(snap); renderAll();
+    }, () => {});
+  }
+  start();
+})();
+</script>
+</body></html>
