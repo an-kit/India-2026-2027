@@ -1,0 +1,23 @@
+{
+ "suggestions": [
+  {
+   "status": "matched",
+   "name": "Shree Aksharpurushottam Swaminarayan Mandir",
+   "type": "experience",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Ashok Vihaar",
+   "reason": "YDS Mandir",
+   "sources": [
+    "https://www.google.com/maps/place/Shree+Aksharpurushottam+Swaminarayan+Mandir/@28.6845768,77.1866508,17z/data=!3m1!4b1!4m6!3m5!1s0x390d0273c6020de1:0xeee9e4e1fe5d985d!8m2!3d28.6845768!4d77.1866508!16s%2Fg%2F1vnrjdf1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1795972589128-7bac"
+   },
+   "google_place_id": "ChIJ4Q0CxnMCDTkRXZhd_uHk6e4",
+   "match_note": "the Google place ID encodes the same map feature as the submitted Maps link"
+  }
+ ]
+}

@@ -16,4 +16,4 @@
 
 ## 4. End to end
 
-- [ ] 4.1 Publish, then submit a test place from a signed-in account on a phone, review it, match it, load it, publish, and verify it shows "Recommended by" with the reason and the submitter sees it as added
+- [x] 4.1 Publish, then submit a test place from a signed-in account on a phone, review it, match it, load it, publish, and verify it shows "Recommended by" with the reason and the submitter sees it as added
