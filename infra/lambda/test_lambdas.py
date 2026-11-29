@@ -144,7 +144,7 @@ def test_submit_without_sign_in_is_refused():
 
 def test_city_outside_the_trip_is_refused():
     t = FakeSubTable()
-    r = submit(t, body={**GOOD, "city": "Agra"})
+    r = submit(t, body={**GOOD, "city": "Surat"})
     assert r["statusCode"] == 400 and "Mumbai" in json.loads(r["body"])["error"] and not t.items
 
 
