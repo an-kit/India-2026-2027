@@ -20,7 +20,7 @@ The system SHALL refuse a submission, storing nothing, when the city is not a pu
 
 #### Scenario: A city outside the trip is refused
 
-- **WHEN** a friend submits a place in Agra
+- **WHEN** a friend submits a place in Surat
 - **THEN** the submission is refused with a message naming the trip cities
 
 #### Scenario: Too many pending submissions

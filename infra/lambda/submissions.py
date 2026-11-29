@@ -8,7 +8,7 @@ import time
 
 import boto3
 
-CITIES = ("Mumbai", "Vadodara", "Jaipur", "Delhi")
+CITIES = ("Mumbai", "Vadodara", "Jaipur", "Delhi", "Agra")
 KINDS = ("food", "cafe", "sight", "shopping", "experience")
 MAX_PENDING = 10
 _table = None

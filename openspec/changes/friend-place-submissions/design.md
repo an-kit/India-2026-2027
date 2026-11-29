@@ -22,7 +22,7 @@ New table `${StackName}-submissions` (on demand, point-in-time recovery, `Deleti
 
 `infra/lambda/submissions.py`, inlined by `infra/build.py` like the others (under the 4 KB limit), behind the existing JWT authorizer:
 
-- `POST /submissions`: validates (trip cities: Mumbai, Vadodara, Jaipur, Delhi; name and reason 1 to 200 characters; https link up to 500; kind from the five types; area up to 80), counts the caller's pending items, and writes one item with `PutItem`. Identity and first name come from the token claims, never from the request body.
+- `POST /submissions`: validates (trip cities: Mumbai, Vadodara, Jaipur, Delhi, Agra; name and reason 1 to 200 characters; https link up to 500; kind from the five types; area up to 80), counts the caller's pending items, and writes one item with `PutItem`. Identity and first name come from the token claims, never from the request body.
 - `GET /submissions/me`: returns the caller's items, newest first.
 
 Both use only `PutItem` and `Scan` (filtered by `sub`), so the existing boundary is enough and the deployer needs no new IAM policy. The table stays tiny (tens of items), so a filtered scan is cheap. The stage throttle (10 requests a second, burst 20) applies.
