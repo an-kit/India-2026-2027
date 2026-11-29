@@ -18,8 +18,8 @@
 ## 4. Mumbai, Delhi and Agra
 
 - [x] 4.1 Research and draft `db/suggestions/mumbai-delhi-agra.draft.json` (food leaning vegetarian-friendly, and sights; up to 25 places per city, only places a source names, each with a reason in Claude's own words and 1 to 3 source URLs), and verify every entry has a source and a known type
-- [ ] 4.2 Dry-run the matcher, get Ankit's approval for the calls, match, review, and write `db/suggestions/mumbai-delhi-agra.json` with only place IDs; verify no Google names or addresses are in the file
-- [ ] 4.3 Load the file, and verify `suggested_places_in` returns suggestions for Mumbai, Delhi and Agra, that Mumbai flags places Ankit already saved, and that `saved_places_in('Delhi')` is still empty; delete the review sheet
+- [x] 4.2 Dry-run the matcher, get Ankit's approval for the calls, match, review, and write `db/suggestions/mumbai-delhi-agra.json` with only place IDs; verify no Google names or addresses are in the file
+- [x] 4.3 Load the file, and verify `suggested_places_in` returns suggestions for Mumbai, Delhi and Agra, that Mumbai flags places Ankit already saved, and that `saved_places_in('Delhi')` is still empty; delete the review sheet
 
 ## Workflow follow-up
 

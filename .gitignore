@@ -15,3 +15,6 @@ __pycache__/
 
 # Stale archive (copies of files already in db/)
 files.zip
+
+# Private exports (captions, personal collection names) - never commit
+exports/
