@@ -11,8 +11,10 @@ A mentions file is JSON:
                            {"status": "noplace", "hint": "Famous tapri in Jaipur"}]}]}
 status is matched, verify, unmatched or noplace. matched and verify need
 google_place_id, name, type, city and country; unmatched needs name; noplace
-may carry a hint. Other keys (details, match_note) are kept in the file for
-review and ignored here.
+may carry a hint. Any mention may also carry reel details (OpenSpec change
+reel-details): try_this and tips (at most 200 characters), price (60) and hours
+(80); empty values are stored as absent. Other keys (details, match_note,
+confidence) are kept in the file for review and ignored here.
 
 Rules, all checked before anything is written (any problem stops the load):
   - each post URL resolves to a stored post by its shortcode (/p/, /reel/, /tv/)
@@ -37,6 +39,7 @@ import apply
 STATUSES = {"matched", "verify", "unmatched", "noplace"}
 TYPES = {"food", "cafe", "sight", "shopping", "experience"}
 PLACE_KEYS = ("name", "type", "city", "country", "area")
+DETAIL_LIMITS = {"try_this": 200, "tips": 200, "price": 60, "hours": 80}
 
 
 def shortcode(url):
@@ -67,7 +70,11 @@ def validate(doc):
             if st not in STATUSES:
                 problems.append(f"{where}: status {st!r} not one of {sorted(STATUSES)}")
                 continue
-            m = {k: clean(m.get(k)) for k in ("status", "google_place_id", "known_for", "hint") + PLACE_KEYS}
+            m = {k: clean(m.get(k)) for k in ("status", "google_place_id", "known_for", "hint")
+                 + PLACE_KEYS + tuple(DETAIL_LIMITS)}
+            for k, limit in DETAIL_LIMITS.items():
+                if m[k] is not None and (not isinstance(m[k], str) or len(m[k]) > limit):
+                    problems.append(f"{where}: {k} must be text of at most {limit} characters")
             if st in ("matched", "verify"):
                 missing = [k for k in ("google_place_id", "name", "type", "city", "country") if not m[k]]
                 if missing:
@@ -165,16 +172,21 @@ def main():
             removed = conn.run("DELETE FROM mentions WHERE post_id = ANY(CAST(:ids AS int[])) RETURNING id",
                                ids=list(post_ids.values()))
             rows = [(post_ids[code], place_ids.get(m["google_place_id"]) if m["status"] in ("matched", "verify") else None,
-                     m["status"], m["name"], m["known_for"], m["hint"])
+                     m["status"], m["name"], m["known_for"], m["hint"],
+                     m["try_this"], m["tips"], m["price"], m["hours"])
                     for _, code, mentions in posts for m in mentions]
             if rows:
                 cols = list(zip(*rows))
                 conn.run(
-                    """INSERT INTO mentions (post_id, place_id, status, name_as_written, known_for, hint)
+                    """INSERT INTO mentions (post_id, place_id, status, name_as_written, known_for, hint,
+                                            try_this, tips, price, hours)
                        SELECT * FROM unnest(CAST(:p AS int[]), CAST(:pl AS int[]), CAST(:s AS text[]),
-                                            CAST(:n AS text[]), CAST(:k AS text[]), CAST(:h AS text[]))""",
+                                            CAST(:n AS text[]), CAST(:k AS text[]), CAST(:h AS text[]),
+                                            CAST(:tt AS text[]), CAST(:tp AS text[]), CAST(:pr AS text[]),
+                                            CAST(:hr AS text[]))""",
                     p=list(cols[0]), pl=list(cols[1]), s=list(cols[2]), n=list(cols[3]),
-                    k=list(cols[4]), h=list(cols[5]))
+                    k=list(cols[4]), h=list(cols[5]), tt=list(cols[6]), tp=list(cols[7]),
+                    pr=list(cols[8]), hr=list(cols[9]))
             conn.run("COMMIT")
         except Exception:
             conn.run("ROLLBACK")

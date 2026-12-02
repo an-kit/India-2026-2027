@@ -1,0 +1,2759 @@
+{
+ "source": "instagram",
+ "from": "reel-details",
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/DgKCdmtJadx/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur has some lite coffee game☕️✨  The world thinks that too! Save this for the next tim"
+    },
+    {
+     "status": "draft",
+     "name": "Curious Life Coffee Roasters",
+     "type": "cafe",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Leechi coffee, espresso, leechi and soda",
+     "tips": "Roasting own beans; has a stepwell inside (per ASR)"
+    },
+    {
+     "status": "draft",
+     "name": "Gallery Cafe (City Palace)",
+     "type": "cafe",
+     "area": "City Palace",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Coffee",
+     "tips": "Rooftop cafe inside City Palace"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/Df11t6UEyPY/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJGyvxFFGxbTkRVBzETCF-89k",
+     "name": "Lalaji Chole Bhature",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Chole bhature (old-city food walk)",
+     "tips": "Part of a guided heritage food walk"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJGYbC77GxbTkRQ9RrQJzVbQk",
+     "name": "Shree Shyam Daal Pakwan",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Dal pakwan (old-city food walk)",
+     "tips": "Also known as Gopal Lal Jhanwar"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJsx_wqPK0bTkRH8S6xIkyrFA",
+     "name": "Vijay Stores",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Roasted namkeen (old-city food walk)",
+     "try_this": "Snacks"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJpzLAhSaxbTkR32cdS5FnYwY",
+     "name": "Kanji Bada stall",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Kanji vada"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJD7FSLLO2bTkRuLnRzPPaP1A",
+     "name": "Samrat and Ishwarji Gajak",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Gajak (old-city food walk)"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJIUAlaEuxbTkRNNhXoBFfF7k",
+     "name": "Jagannath Pakodiwala",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Pakodi (old-city food walk)"
+    },
+    {
+     "status": "draft",
+     "name": "Narsingh Kachori",
+     "type": "food",
+     "area": "Khajane Walon Ka Rasta",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "tips": "Also known locally as Hanuman Kachori"
+    },
+    {
+     "status": "draft",
+     "name": "Goga Halwai",
+     "type": "food",
+     "area": "Khajane Walon Ka Rasta",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Sweets/halwai items"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/Dfm7bXWEysk/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJkShpqae1bTkRW0OZjIbEEdQ",
+     "name": "Benneluru",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Vaishali Nagar",
+     "known_for": "Benne dosa (South Indian)",
+     "try_this": "Benne dosa",
+     "tips": "South Indian"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJWcQchIG1bTkRJR2xtUFiEYM",
+     "name": "Sambhar",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ6YmcEQq1bTkR34kfLFAlgIk",
+     "name": "Annapoornam Restaurant",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian",
+     "try_this": "Thatte idli, dosa"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ27eC-Me3bTkRf3iTco3ZbOA",
+     "name": "Banana Leaf",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Malviya Nagar",
+     "known_for": "South Indian",
+     "try_this": "South Indian thali/dosa"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJkzH85EG1bTkRqETCVwRje7Q",
+     "name": "Panch Kailash",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian",
+     "try_this": "South Indian food"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJL394VqK1bTkR4MT7Tkwspjc",
+     "name": "Kaaram",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": null,
+     "known_for": "South Indian",
+     "try_this": "Filter coffee, South Indian food"
+    },
+    {
+     "status": "draft",
+     "name": "Sambhar's India (@sambharsaindia)",
+     "type": "food",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Sambhar, South Indian items"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfWcpfnhtUc/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Famous Tapri in Jaipur 😉"
+    },
+    {
+     "status": "draft",
+     "name": "Tapri Central",
+     "type": "cafe",
+     "area": "Statue Circle, near Birla Auditorium",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Cold coffee, ginger tea (adrak chai), Parle-G biscuits dipped in chai, mini idli platter, tadka Maggi, dal pakwan",
+     "tips": "Vintage interior, outdoor seating too; famous cold coffee; college-era nostalgia spot for creator; gets complimentary fenugreek/fennel(saunf) water while waiting",
+     "price": "₹1200 (vlogger's full bill)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfR1ExTBIlA/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJg5LdQ2y0bTkRk66WBNF2hUo",
+     "name": "Kalra double-decker city tour",
+     "type": "experience",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": null,
+     "known_for": "Open-top double-decker sightseeing bus, Hawa Mahal to Amer Fort"
+    },
+    {
+     "status": "draft",
+     "name": "Kalra Bus Service - Jaipur Double Decker Sightseeing Tour",
+     "type": "experience",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Open-top double decker bus city tour covering Hawa Mahal, City Palace, Jantar Mantar, Birla Mandir, Albert Hall, Amer Fort, Patrika Gate",
+     "price": "₹250 per person",
+     "hours": "9:30 AM-6:30 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/De4rL8VTfpY/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Frankie at the Vadodara central bus stand; stall not named"
+    },
+    {
+     "status": "draft",
+     "name": "Harsh Frankie",
+     "type": "food",
+     "area": "Central Bus Stand",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Cheese Maya Frankie (wraps)",
+     "tips": "Transcript says creator always eats here when traveling via Vadodara central bus stand; caption confirms 'Vadodara central bus stand'"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DeQ5y4yizJ3/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur must-eat favs! 🍨  What did I miss ? Add your recommendations in the comments 🧡   #…"
+    },
+    {
+     "status": "draft",
+     "name": "Lassiwala",
+     "type": "food",
+     "area": "MI Road",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Malai lassi (kulhad)",
+     "tips": "English whisper transcript: go early, sells out by 1pm",
+     "hours": "Sells out by 1pm"
+    },
+    {
+     "status": "draft",
+     "name": "LMB Hotel (Laxmi Misthan Bhandar)",
+     "type": "food",
+     "area": "MI Road",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Masala Bhati, Gulab Kachori, Besan Kachori, Ghevar"
+    },
+    {
+     "status": "draft",
+     "name": "Rawat Mishthan Bhandar",
+     "type": "food",
+     "area": "opposite Polo Victory Hotel",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Kachori (Jaipur-style)",
+     "tips": "Transcript says 'Robert hotel in front of Polo victory hotel' -- almost certainly an ASR mishearing of 'Rawat', a very famous Jaipur kachori shop near Polo Victory Hotel…"
+    },
+    {
+     "status": "draft",
+     "name": "Bapu Bazar",
+     "type": "shopping",
+     "area": "Link Road",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Kulfi Faluda (hidden gem stall), general shopping"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Dd0xy73vOLC/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJzdBKTXa1bTkRrUSFEBItwrc",
+     "name": "The Boss",
+     "type": "cafe",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Tonk Road",
+     "known_for": "Brunch, rooftop views"
+    },
+    {
+     "status": "draft",
+     "name": "The Boss Café",
+     "type": "cafe",
+     "area": "10th Floor, Laxmi Mandir, The Grand Walk, Tiraha, Tonk Road, Gautam Nagar",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Coconut vanilla matcha, mango coconut bowl, biscoff latte, mild mushroom burger",
+     "tips": "Caption calls it 'North India's biggest/largest cafe'; good for brunch, live music, parties"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Ddtd6brMWxZ/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "📍 Best Way To Explore Jaipur    #…"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJpQvTG0uxbTkRDLLMHlNdDoY",
+     "name": "Hawa Mahal",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Badi Chaupar, Old City"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJwbAghgu0bTkRYHt9ATEVgEQ",
+     "name": "City Palace",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City",
+     "tips": "Paired with Jantar Mantar, same area"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJaXD1f0yxbTkRvquNoSkESuk",
+     "name": "Jantar Mantar",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ-w3Sy1qwbTkRK34UR2ffIWI",
+     "name": "Amer Fort",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Amer"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ62S-iQGxbTkRR6nEIhnuZpM",
+     "name": "Jal Mahal",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Amer Road",
+     "tips": "Quick photo stop between forts",
+     "hours": "Quick stop"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ0fNH81yxbTkRi56uF-amqgo",
+     "name": "Nahargarh Fort",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Nahargarh Hills",
+     "tips": "Must-see for sunset per creator",
+     "hours": "Sunset"
+    },
+    {
+     "status": "draft",
+     "name": "Johri Bazar",
+     "type": "shopping",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "tips": "Old city shopping vibe",
+     "hours": "Evening"
+    },
+    {
+     "status": "draft",
+     "name": "Bapu Bazar",
+     "type": "shopping",
+     "area": "Link Road",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "tips": "high",
+     "price": "Evening",
+     "hours": "Old city shopping vibe"
+    },
+    {
+     "status": "draft",
+     "name": "Jaigarh Fort",
+     "type": "sight",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DdgX7rmNgka/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ21s0y7O2bTkR_Locvr7eG2c",
+     "name": "KAJA",
+     "type": "shopping",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Bapu Bazaar, Old City",
+     "known_for": "Block print, bandhej, leheriya, wedding gifting; celebrity favourite"
+    },
+    {
+     "status": "draft",
+     "name": "Shop Kaja",
+     "type": "shopping",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Block prints, bandhej, leheriya, co-ords, sarees, suit sets",
+     "tips": "Caption says celebrities (Priyanka Chopra, Kangana Ranaut, Aditi Rao Hydari, Shamita Shetty) shop here; brand handle @shop_kaja; creator warns to clear your schedule, can take half a day"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DdWM0IdMeHQ/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "5 food spots around Chowpatty, Mumbai; names only in the video"
+    },
+    {
+     "status": "draft",
+     "name": "Sukh Sagar",
+     "type": "food",
+     "area": "Chowpatty",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Pizza, pav bhaji, idlis"
+    },
+    {
+     "status": "draft",
+     "name": "Amar Juice Centre",
+     "type": "food",
+     "area": "Chowpatty",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Chaat, dosas"
+    },
+    {
+     "status": "draft",
+     "name": "Noosh",
+     "type": "food",
+     "area": "Chowpatty",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Desserts"
+    },
+    {
+     "status": "draft",
+     "name": "Aamchi",
+     "type": "food",
+     "area": "Chowpatty",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "High tea"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DcBUM4qpkjx/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ21s0y7O2bTkR_Locvr7eG2c",
+     "name": "KAJA",
+     "type": "shopping",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Bapu Bazaar, Old City",
+     "known_for": "Block print, bandhej, leheriya, wedding gifting; celebrity favourite"
+    },
+    {
+     "status": "draft",
+     "name": "Shop Kaja",
+     "type": "shopping",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Hand block-printed dresses, Indo-western fits, Bandhani, Leheriya, trousseau suits, wedding gifting, home textiles (cotton bedsheets)",
+     "tips": "Caption says Aditi Rao Hydari shops here; creator calls it affordable, one-stop shop in Bapu Bazaar"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DZSkISvRZA3/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJmzsuPgC1bTkRabhnQDdqDKc",
+     "name": "Maa Ki Dhani",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Mansarovar",
+     "known_for": "Khoba roti, malai pyaaz sabzi, ker sangri, bajra laddoo"
+    },
+    {
+     "status": "draft",
+     "name": "Marwad Kitchen / Khoba Roti restaurant",
+     "type": "food",
+     "area": "Mansarovar, 100 Golyawas, Vinayak Sarovar, A-99, Vande Mataram Marg",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Khoba roti, dal tadka, lehsun chutney, sev tamatar",
+     "tips": "Creator's honest review: khoba roti was 'very average' (3/5 stars); hospitality was good; caption calls it a 'hyped restaurant'",
+     "price": "₹900-1000 for two",
+     "hours": "11:00 AM - 11:30 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DZC27wmTtjK/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJG0xTNPaxbTkR-4I5ugPzrNU",
+     "name": "Dhruv Jewellers",
+     "type": "shopping",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City",
+     "known_for": "Tanzanite and pearl jewellery",
+     "try_this": "Tanzanite ring, pearl earrings",
+     "tips": "Tanzanite described as one of rarest stones in the world, hence pricier",
+     "price": "₹6000-6500 (approx, per transcript: ring cost 'six…"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJqaB15tyxbTkRPojctJXLGt8",
+     "name": "Majestic International",
+     "type": "shopping",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City",
+     "known_for": "Kurtis",
+     "try_this": "Kurtis",
+     "tips": "Several prints available; ₹300-450 per piece mentioned in transcript"
+    },
+    {
+     "status": "draft",
+     "name": "Meena Bazar",
+     "type": "shopping",
+     "area": "H.N. 358, Jagat Shiromani Temple Road",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Bangles, sarees, Meenakari earrings, bandhani sarees",
+     "tips": "Government-authorized Meena Bazaar near Amer Fort per transcript",
+     "price": "Bandhani saree ₹1900-4500 depending on work"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DY1yOlUPEPH/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJjZH8APvP5zsR_P4kmE-jed8",
+     "name": "Zaveri Bazaar Khau Galli",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Zaveri Bazaar",
+     "known_for": "Khaman, kachori, pani puri, fafda-jalebi"
+    },
+    {
+     "status": "draft",
+     "name": "Zaveri Bazaar Khao Gully",
+     "type": "food",
+     "area": "Zaveri Bazaar",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Street food cluster: khamni, kachori, khichiya papad, pani puri, pudla, 56 masala bhel, fafda-jalebi",
+     "tips": "A cluster of stalls, not a single shop"
+    },
+    {
+     "status": "draft",
+     "name": "Agarwal Fast Food",
+     "type": "food",
+     "area": "Zaveri Bazaar Khao Gully",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Chana dal khamani, aloo pyaaz kachori, pani puri"
+    },
+    {
+     "status": "draft",
+     "name": "Mohan Bhai's Pudla stall",
+     "type": "food",
+     "area": "Zaveri Bazaar Khao Gully",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Moong dal pudla"
+    },
+    {
+     "status": "draft",
+     "name": "Ajay's Khichiya Papad stall",
+     "type": "food",
+     "area": "Zaveri Bazaar Khao Gully",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "All India Bhel",
+     "type": "food",
+     "area": "Zaveri Bazaar Khao Gully",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "56-masala bhel, sev puri"
+    },
+    {
+     "status": "draft",
+     "name": "Atul Bhai's Fafda-Jalebi stall",
+     "type": "food",
+     "area": "Zaveri Bazaar Khao Gully",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DYZ7pOYhvj5/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ5ebcV8bO5zsRdGIdm6KiUSo",
+     "name": "Ashok Vada Pav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Prabhadevi",
+     "known_for": "Vada pav with fried chura"
+    },
+    {
+     "status": "draft",
+     "name": "Kirti College Vada Pav",
+     "type": "food",
+     "area": "near Kirti College, Dadar",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Vada pav served with fried 'chura' (crumbs)",
+     "tips": "Caption/transcript say it's famous even referenced by a restaurant in Dubai; there's also another unnamed vada pav stall next to it per transcript"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DXgXw-DjZiN/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJqQuxDymx5zsRZEGAommRze0",
+     "name": "Mangesh Vadapav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Borivali West",
+     "known_for": "Vada pav",
+     "tips": "Started as roadside stall, now has corner shop with queues; vadas prepped hot"
+    },
+    {
+     "status": "draft",
+     "name": "Sagar Dining Hall",
+     "type": "food",
+     "area": "Borivali West, opposite Borivali railway station",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Gujarati thali, unlimited meals, Modi Dal (sweet dal)",
+     "tips": "Service very quick; thali changes regularly; Modi Dal called out as standout"
+    },
+    {
+     "status": "draft",
+     "name": "Ando Ki Tazgi",
+     "type": "food",
+     "area": "Gali No 14, New Link Rd, Ganpat Patil Nagar, Borivali West",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Dalin masala dishes, Tikka, chutney (Munna's specialty)",
+     "tips": "Munna is known for his secret 'dalin' masala; eaten with khotara and piyar on top"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DXeUFDxiMkh/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ_b0f6JXJ5zsRl5B-i_PS41w",
+     "name": "Shree Siddhivinayak Fast Food",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Juhu",
+     "known_for": "Pav bhaji",
+     "try_this": "Pav Bhaji (tangy/chatpati)",
+     "tips": "Creator's all-time favorite, visited ~4 years"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJJ5WyY1_J5zsRIM1UfEBMQ-Y",
+     "name": "Jai Bhavani Pav Bhaji",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Vile Parle West",
+     "known_for": "Black pav bhaji",
+     "try_this": "Black Pav Bhaji",
+     "tips": "Spicy, gives a 'kick'"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJAQAAwHPO5zsRwv9s_QKQpmo",
+     "name": "Maji Sagar",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "try_this": "Pav Bhaji, Masala Pav",
+     "tips": "Called best Pav Bhaji by creator, though personally ranked 4th of the four"
+    },
+    {
+     "status": "draft",
+     "name": "Achija Veg Restaurant",
+     "type": "food",
+     "area": "Multiple locations (Ghatkopar, Juhu, Vidhya Vihar, Lower Parel)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pav Bhaji (buttery pav, flavorful but not spicy bhaji)",
+     "tips": "People are 'deewane' (crazy) for it"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWguKP_AYHS/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJr6JTTVKxbTkRZUb0ZhyrEmo",
+     "name": "Prajeet Chaat Bhandar",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chandpole, Old City",
+     "known_for": "Chaat, batashi (pani puri)"
+    },
+    {
+     "status": "draft",
+     "name": "Parijat Chaat",
+     "type": "food",
+     "area": "Chandpole Bazar",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Batashi/Pani Patasi, Golgappe, Tikki, Chole Tikki",
+     "tips": "~25+ years old, among most famous for chaat in Jaipur; located near Chandpole Bazar, need to go ~50m inside after entering market",
+     "price": "Tikki ₹50 for... (unclear exact)…"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVtUIqgE8bv/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Best masala papad in Borivali, Mumbai; place not named"
+    },
+    {
+     "status": "draft",
+     "name": "BKM Masala Papad",
+     "type": "food",
+     "area": "Borivali West (opposite 'Joya Lukas')",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Regular masala papad, cheese masala papad",
+     "tips": "Sells ~500 masala papads/day; regular rated better than cheese version by creator",
+     "price": "₹60 (regular)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVtLzbgiVlO/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Indori Poha stall (Akhilesh Jain)",
+     "type": "food",
+     "area": "Opp HP Petroleum, Ring Road, left side from Vadodara-Dabhoi Road",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Indori poha, khasta kachori, ratlami sev, unlimited salad (carrot, beetroot, radish, coriander, lemon, onion), 3 types of chutney",
+     "tips": "Running 4 years; ingredients (sev, poha, chaat masala) sourced from Indore/Ratlam/Indore respectively"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DVFs-Gnkyf-/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Here’s all the local food we tried in Jaipur🤤❤️ Make sure to save this for your next Jaipu"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJda0wLLO2bTkRc3FVR8w45JE",
+     "name": "Samrat",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City",
+     "try_this": "Pyaaz Kachori, Dokla",
+     "tips": "Kachori hot, crispy, packed with locals and tourists"
+    },
+    {
+     "status": "draft",
+     "name": "Rahul Chaat Corner",
+     "type": "food",
+     "area": null,
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Dahi Vada, Aloo Tikki, Chole Tikki",
+     "tips": "Dahi vada cold/soft with sweet-tangy flavor and spice on top; tikki fried in ghee"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DU2o-qOiKqx/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJk64VIXDJ5zsR6bL1or41jzU",
+     "name": "Mizu Izakaya",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Ramen"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ2-XDY_LJ5zsRqZp-HET_oCE",
+     "name": "Izumi",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Ramen",
+     "try_this": "Shoyu Chintan Ramen",
+     "tips": "12th best restaurant in India (claimed); arguably top ramen spot in Mumbai"
+    },
+    {
+     "status": "draft",
+     "name": "Mizu",
+     "type": "food",
+     "area": "Bandra",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Ramen (Mizu Ramen / Mizo Dashi broth), sesame tofu",
+     "tips": "36th best restaurant in India (claimed); visited by celebrities"
+    },
+    {
+     "status": "draft",
+     "name": "Milliways Inc",
+     "type": "food",
+     "area": "Grant Road",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Shoyu Ramen, Baos",
+     "tips": "Personal favorite of creator; chef Ashwin's shoyu ramen praised; baos recommended"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DUI19fWiNlQ/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJF8wECy7J5zsRU6zzX3Fo-lg",
+     "name": "Bene Pizza and Pastry",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": null,
+     "known_for": "Bombay onion masala pizza"
+    },
+    {
+     "status": "draft",
+     "name": "Bene (Pizza and Pastry)",
+     "type": "food",
+     "area": null,
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Bombay Onion Masala Pizza (Chef Simon's secret masala, biga crust)",
+     "tips": "Sells out in half a day; fusion of Indian spices and Italian pizza"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSmqYzbkgs4/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "5 best vada pav spots in Mumbai; names cut off in the caption"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJwWOPJdnR5zsRcgxEPKsyPsI",
+     "name": "Aram Vada Pav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Fort, near CST",
+     "tips": "Legendary, since 1939, considered OG vada pav"
+    },
+    {
+     "status": "draft",
+     "name": "Raghuvir Dosa",
+     "type": "food",
+     "area": "CSMT",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Cheese Masala Vada Pav with coconut chutney"
+    },
+    {
+     "status": "draft",
+     "name": "OG Anand Vada Pav",
+     "type": "food",
+     "area": "Vile Parle",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Butter Vada Pav",
+     "tips": "Celebrity favorite in Vile Parle"
+    },
+    {
+     "status": "draft",
+     "name": "Parle Vada Samrat",
+     "type": "food",
+     "area": "Vile Parle",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Cheese-stuffed vada pav",
+     "tips": "Famous for cheese vada pav"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSP8UW5Ar7m/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJO0YcBdbJXzkRQv2k7NkEsqQ",
+     "name": "Gurukrupa",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Gorwa",
+     "known_for": "Breakfast",
+     "try_this": "Khaman, Dal Vada",
+     "tips": "Big crowd for hot dal vada in cold mornings"
+    },
+    {
+     "status": "unmatched",
+     "name": "Gayatri",
+     "known_for": "Breakfast"
+    },
+    {
+     "status": "unmatched",
+     "name": "Bapa Sitaram",
+     "known_for": "Breakfast"
+    },
+    {
+     "status": "draft",
+     "name": "Gayatri Dairy Farm",
+     "type": "food",
+     "area": "Gujarat Housing Board, Mangalam Complex, Gorwa",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Samosas (small, served hot with chutney and chili)"
+    },
+    {
+     "status": "draft",
+     "name": "Bapa Sitaram Fafda Wala",
+     "type": "food",
+     "area": "Opp. Gorwa ITI, Gorwa",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "tips": "Famous Bhavnagar-style breakfast item"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSP2E6niAuU/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Old Mumbai chaat shop, bhel for Rs 70; not named"
+    },
+    {
+     "status": "draft",
+     "name": "Sharma Chaat House",
+     "type": "food",
+     "area": "Near Vile Parle East Station",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pani Puri, Bhel Puri, Dahi (and other chaat)",
+     "tips": "60+ years old; claimed favorite of Sachin Tendulkar; pani sharp but controlled, bhel crunchy and balanced",
+     "price": "₹70 (bhel puri)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DSM7gRFkoW0/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Top 3 vada pav in Vadodara; names only in the video"
+    },
+    {
+     "status": "draft",
+     "name": "Raju Patti Samosa (Nasta House)",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Vada Pav",
+     "tips": "Claimed to be 'original type' vada pav by locals per creator; reviewed alongside other vada pav spots in a comparison/ranking video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRymeDnkg_6/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Atithi Pure Veg",
+     "type": "food",
+     "area": "Ellora Park area",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Misal Pav, Kanda Bhaji, Poha, Batata Bhaji, Pav Vada, Sabudana Vada, Vada Misal (Maharashtrian/Nashik-style)",
+     "tips": "Authentic Nashik/Maharashtrian style and taste claimed; pure veg",
+     "hours": "Open all day (per transcript, no breakfast-only hours)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DRoaqN2jK6G/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJTUpOZIjJXzkR0oWrkMyN9mE",
+     "name": "The House of Makeba",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Palak patta chaat",
+     "try_this": "Palak patta chaat",
+     "tips": "Good in winter"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJC-cTHW3HXzkRj5ZDidzzP9w",
+     "name": "Niro by Ninis",
+     "type": "cafe",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "known_for": "Mushroom cheese croissant sandwich",
+     "try_this": "Mushroom cheesy croissant sandwich",
+     "tips": "Newly opened"
+    },
+    {
+     "status": "draft",
+     "name": "Hotel Sudha",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Dahi vada",
+     "tips": "Dosas reportedly not as good as before; dahi vada still recommended"
+    },
+    {
+     "status": "draft",
+     "name": "Nylon Pav Bhaji",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Masala pav"
+    },
+    {
+     "status": "draft",
+     "name": "Tomatos Restaurant",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Apple pie with vanilla ice cream"
+    },
+    {
+     "status": "draft",
+     "name": "The Epicure Cafe Baroda",
+     "type": "cafe",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Spicy ramen",
+     "tips": "Good for winter nights"
+    },
+    {
+     "status": "draft",
+     "name": "Shree Kismat Kathiyawadi",
+     "type": "food",
+     "area": "Gotri",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Bungda bateta (Gujarati Kathiyawadi)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRkKf0LAr3a/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJTers7mvJXzkR3kzeZ56j0V4",
+     "name": "Shree Shakti",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Ellora Park",
+     "known_for": "Breakfast",
+     "try_this": "Street-style poha with rasa, salad, farsan topping",
+     "tips": "Caption + transcript agree",
+     "hours": "Morning breakfast"
+    },
+    {
+     "status": "draft",
+     "name": "Jalaram L&K (Lassi & Khaman House)",
+     "type": "food",
+     "area": "Ellorapark main road, Subhanpura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Khaman, dhokla, sev khamani, lassi",
+     "tips": "Long-running, iconic Gujarati breakfast per transcript",
+     "hours": "Morning breakfast"
+    },
+    {
+     "status": "draft",
+     "name": "Mahalaxmi",
+     "type": "food",
+     "area": "Golden Silver Apartment, opp. Pujer Complex, Subhanpura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Surti locho with masala, oil, sev, green chutney",
+     "hours": "Morning"
+    },
+    {
+     "status": "draft",
+     "name": "MBA South Corner",
+     "type": "food",
+     "area": "Near Subhanpura post office, High Tension Road, Subhanpura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Affordable South Indian breakfast",
+     "tips": "Transcript says it's an old, popular, crowded spot",
+     "hours": "Morning"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRce5X2jBWI/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "No place named"
+    },
+    {
+     "status": "draft",
+     "name": "Patel Ubadiya (Valsad Dungri stall)",
+     "type": "food",
+     "area": "Karelibaug",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Undhiyu (ubadiya) with shaak, chokha, rotla, jalebi, chaas; American corn shaak, papdi, bataka seasonal veg, special Valsad chutney",
+     "tips": "Cooked on desi chulha; also makes cheese-butter-maida locha"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DRUm244DPIq/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Mahavir Pav Bhaji",
+     "type": "food",
+     "area": "Near D-Mart, opp. Shri Nath Vidyalaya",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "tips": "Transcript (tagged 'mr' but garbled, and indic Hindi text) suggests ~15-year-old stall known for quality and crowds; no prices given"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ_9-2biEfe/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Mexicano street stall",
+     "known_for": "Nachos, burritos, tacos"
+    },
+    {
+     "status": "draft",
+     "name": "Mexicano",
+     "type": "food",
+     "area": "Infront of D-Mart, Makarpura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Loaded nachos, cheesy burritos, crispy tacos",
+     "tips": "Street-style Mexican food stall",
+     "price": "Affordable (exact price not given)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ9KorAEWWT/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Mannshanti Handvo Center",
+     "known_for": "Handvo, dhokla with 3 chutneys, papdi no lot"
+    },
+    {
+     "status": "draft",
+     "name": "Mannshanti (Handvo Center)",
+     "type": "food",
+     "area": "Lotus Aura-2, Sama Savli (new outlet)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "20+ types of handvo, 13+ types of dhokla, papdi no lot (dhokla batter), served with 3 chutneys",
+     "tips": "New outlet only ~4 days old at time of posting; original outlet in Karelibaug"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQ6zMDcCOhf/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Kutchi Bites",
+     "type": "food",
+     "area": "Shop 63, GF K-10 Atlantic, Genda Circle, Alkapuri",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Special dabeli, lasaniya dabeli, special kadak, Kutchi frankie, bhaji cone, peri peri fries, vada pav, maggi, momos, potato twister, panipuri",
+     "price": "₹25 (authentic Kutchi dabeli)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQmD9ADjM79/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJAQAAwDbPXzkRmJwooI8pGNs",
+     "name": "Charmy Farsan",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Fatehganj",
+     "known_for": "Veg cheese roll",
+     "try_this": "Veg cheese roll (signature), roll puff, Chinese puff",
+     "tips": "Favourite for cheese roll per creator"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJUd0tEmrPXzkRuGPhmUZQPPg",
+     "name": "Gunjan Sev Usal",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Fatehganj",
+     "known_for": "Sev usal",
+     "tips": "Spicy, creator's favourite sev usal in Baroda"
+    },
+    {
+     "status": "draft",
+     "name": "Gupta Farsan Mart",
+     "type": "food",
+     "area": "Behind Bhumiya Dairy, Sadar Bazar, Fatehganj (Veer Nagar)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Samosas with chutney",
+     "tips": "Running since the 1970s per creator (caption says since childhood)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQHRF73k10B/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "1331 Thirteen Thirty One",
+     "known_for": "Coffee and matcha"
+    },
+    {
+     "status": "draft",
+     "name": "1331 (Thirteen Thirty One)",
+     "type": "cafe",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Matcha, specialty siphon-brewed coffee",
+     "tips": "Creator calls it 'India's coolest coffee shop'; no street address given"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DQCWllkk_IE/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Cutting roll kulfi in Vadodara; stall not named"
+    },
+    {
+     "status": "draft",
+     "name": "Hajoori (Kulfi/Ice Cream)",
+     "type": "food",
+     "area": "Fatehganj (Sai Vihar Complex, opp. Empire building, Fatehganj Main Road)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Kulfi cutting roll, falooda, flavors incl. kaju katli, red velvet; sugar-free options available; popsicle",
+     "tips": "Branch of Surat's oldest ice cream brand per caption/transcript",
+     "price": "Popsicle ₹50; cutting roll ₹100"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DOFEy86E_2f/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJN0r5HnLO5zsRN3sF2SB1htw",
+     "name": "Sardar Pav Bhaji",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Tardeo",
+     "known_for": "Pav bhaji"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ9-3H0hy25zsRE9_syE07U2g",
+     "name": "Suraj Lama Momos",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Versova",
+     "known_for": "Momos"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ83Blo-fR5zsRAJjYdpbE_Rc",
+     "name": "Gaylord",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Churchgate"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ5ebcV8bO5zsRdGIdm6KiUSo",
+     "name": "Ashok Vada Pav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Prabhadevi",
+     "known_for": "Vada pav"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJsUJvtv7R5zsR1hLQPW4B5Hc",
+     "name": "Cafe Mondegar",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Colaba"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJa-FQg_rO5zsRwEFCXCiiq2s",
+     "name": "Bachelorr's",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Chowpatty"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJVzbyPMHR5zsRigj3gnKgMsI",
+     "name": "Bagdadi",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Colaba"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJKQZB3mzO5zsRPQXFAff0kh8",
+     "name": "Kyani & Co",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Marine Lines",
+     "try_this": "Irani cafe"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ0zOKYyLO5zsRexRrg-qbCiA",
+     "name": "Shree Thaker Bhojanalay",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Kalbadevi",
+     "try_this": "Thali"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJnTFg-ijP5zsRNe1t9nYeEPg",
+     "name": "Cafe Madras",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Matunga",
+     "try_this": "South Indian"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJn_PM5A7O5zsRzWGOBUUidgE",
+     "name": "Cream Centre",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Chowpatty"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJFTs6ecTR5zsRg-bd3hVAuBk",
+     "name": "Olympia Coffee House",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Colaba",
+     "try_this": "Irani cafe, kebabs"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJTU1VFRHO5zsRpAj6TlihFbc",
+     "name": "Soam",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Girgaum",
+     "try_this": "Gujarati/healthy snacks"
+    },
+    {
+     "status": "draft",
+     "name": "Bademiya",
+     "type": "food",
+     "area": "Colaba",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Kebabs"
+    },
+    {
+     "status": "draft",
+     "name": "K. Rustom's",
+     "type": "food",
+     "area": "Marine Drive",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Ice cream sandwich"
+    },
+    {
+     "status": "draft",
+     "name": "Delhi Darbar",
+     "type": "food",
+     "area": "Colaba",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Prithvi Café",
+     "type": "cafe",
+     "area": "Juhu",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Cheese pav bhaji"
+    },
+    {
+     "status": "draft",
+     "name": "Mamledar Misal",
+     "type": "food",
+     "area": "Dadar",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Pali Bhavan",
+     "type": "food",
+     "area": "Bandra",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Khyber",
+     "type": "food",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Britannia & Co.",
+     "type": "food",
+     "area": "Ballard Estate",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Berry pulao"
+    },
+    {
+     "status": "draft",
+     "name": "Gajalee",
+     "type": "food",
+     "area": "Vile Parle",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Coastal seafood"
+    },
+    {
+     "status": "draft",
+     "name": "Café Leopold",
+     "type": "cafe",
+     "area": "Colaba",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Ramashraya",
+     "type": "food",
+     "area": "Matunga East",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "South Indian"
+    },
+    {
+     "status": "draft",
+     "name": "Mani's Lunch Home",
+     "type": "food",
+     "area": "Matunga East",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "South Indian"
+    },
+    {
+     "status": "draft",
+     "name": "Yoko Sizzlers",
+     "type": "food",
+     "area": "Santacruz West",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Pancham Puriwala",
+     "type": "food",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Thali/puri"
+    },
+    {
+     "status": "draft",
+     "name": "Jaffer Bhai's Delhi Darbar",
+     "type": "food",
+     "area": "Grant Road",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Pop Tate's",
+     "type": "food",
+     "area": "Andheri West (7 Bungalows)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Kebab Corner, InterContinental",
+     "type": "food",
+     "area": "Churchgate",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Kebabs"
+    },
+    {
+     "status": "draft",
+     "name": "Ling's Pavilion",
+     "type": "food",
+     "area": "Colaba",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Chinese seafood"
+    },
+    {
+     "status": "draft",
+     "name": "Yazdani Bakery & Restaurant",
+     "type": "cafe",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Irani bakery, bun maska"
+    },
+    {
+     "status": "draft",
+     "name": "Ideal Corner",
+     "type": "food",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Noor Mohammadi Hotel & Restaurant",
+     "type": "food",
+     "area": "Mandvi",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high"
+    },
+    {
+     "status": "draft",
+     "name": "Haji Tikka Corner",
+     "type": "food",
+     "area": "Byculla",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Kebabs/tikka"
+    },
+    {
+     "status": "draft",
+     "name": "Shabbir's Tawakkal",
+     "type": "food",
+     "area": "Byculla",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Kebabs"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DN2yr2yWrMD/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "HanuRam",
+     "type": "food",
+     "area": "Chakli Circle & Makarpura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Delhi-style chole bhature (pure desi ghee), pav bhaji, dosa, satvik thali, dal kachori, modak/laddu for Ganesh Chaturthi"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DNLi731TS9a/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Legendary restaurants, names only in the video"
+    },
+    {
+     "status": "draft",
+     "name": "Prithvi Café",
+     "type": "cafe",
+     "area": "Juhu",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Cheese pav bhaji"
+    },
+    {
+     "status": "draft",
+     "name": "Yazdani Bakery & Restaurant",
+     "type": "cafe",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Bun maska (raisin bun)",
+     "tips": "Oldest Irani bakery, started 1950"
+    },
+    {
+     "status": "draft",
+     "name": "Pancham Puriwala",
+     "type": "food",
+     "area": "Fort",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pancham thali (puri)",
+     "tips": "Called oldest restaurant in Mumbai"
+    },
+    {
+     "status": "draft",
+     "name": "Britannia & Co.",
+     "type": "food",
+     "area": "Ballard Estate",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Berry pulao"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DLDE2Iyo5Yv/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ65XTMwDR5zsRWoH5EKZ7hSg",
+     "name": "K. Rustom & Co",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Churchgate"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ0Wg9FOjR5zsRGkTJnja8CyA",
+     "name": "Raju Sandwich",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Churchgate",
+     "known_for": "Sandwich",
+     "try_this": "Masala toast/Mumbai masala dosa sandwich",
+     "tips": "Named only in caption, not detailed in transcript"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJwWOPJdnR5zsRcgxEPKsyPsI",
+     "name": "Aram Vada Pav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Fort, near CST",
+     "known_for": "Vada pav"
+    },
+    {
+     "status": "draft",
+     "name": "K. Rustom's",
+     "type": "food",
+     "area": "Marine Drive",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Ice cream sandwich (~$1)",
+     "price": "~$1 (per caption/transcript)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DLB1b8HSVZs/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur's famous chilla; place not named"
+    },
+    {
+     "status": "draft",
+     "name": "Kalakand / Kalka Chaat Bhandar",
+     "type": "food",
+     "area": "Near SBI Bank",
+     "city": "Jaipur",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Chilla (moong/urad dal, no besan — claimed gas-free), 5 types of chutney (lehsun, peanut, meethi/dates, methi dana, coriander/coconut)",
+     "tips": "Owner claims chilla doesn't cause gas/bloating; unlimited chutney refills"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DKJiMTuM6ZY/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Vada pav; location only in comments"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ5ebcV8bO5zsRdGIdm6KiUSo",
+     "name": "Ashok Vada Pav",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Prabhadevi"
+    },
+    {
+     "status": "draft",
+     "name": "Paresh Vada Pav",
+     "type": "food",
+     "area": "Virar",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Latas Vada Pav",
+     "type": "food",
+     "area": "Andheri",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Ashtavinayak Vada Pav",
+     "type": "food",
+     "area": "Thane",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Vidarbha Vada Pav",
+     "type": "food",
+     "area": "Vile Parle",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Shree Samarth Vada Pav",
+     "type": "food",
+     "area": "Matunga",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Dashrath Vada Pav",
+     "type": "food",
+     "area": "Borivali",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    },
+    {
+     "status": "draft",
+     "name": "Aunty's Vada Pav",
+     "type": "food",
+     "area": "Mira Bhayandar",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DJ1TgJsSGIX/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Unique vada pav near Parivar Char Rasta, Vadodara; not named"
+    },
+    {
+     "status": "draft",
+     "name": "Raja Rani Vada Pav (gravy vada pav stall)",
+     "type": "food",
+     "area": "Parivar Char Rasta",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Gravy vada pav with mirchi, chutneys",
+     "tips": "Recommended by a friend from Ahmedabad; bun stuffed with masala gravy",
+     "price": "~₹25"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DJmMb3PoLdh/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "A comedian's favourite South Bombay spots; names only in the video"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJjV68GjzR5zsRu3LYDz5vMDU",
+     "name": "Trishna",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Fort",
+     "try_this": "Prawn koliwada/gassi, butter pepper garlic crab",
+     "tips": "well-known seafood restaurant"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJn_PM5A7O5zsRzWGOBUUidgE",
+     "name": "Cream Centre",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Chowpatty",
+     "try_this": "Nachos with cheese"
+    },
+    {
+     "status": "draft",
+     "name": "Santosh Sagar",
+     "type": "food",
+     "area": "South Bombay",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Jain masala pav (very buttery), also mentioned for a nostalgia-plate masala pav"
+    },
+    {
+     "status": "draft",
+     "name": "Gokul Bar",
+     "type": "food",
+     "area": "Kala Ghoda",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "tips": "well-known old Irani-style bar near Kala Ghoda"
+    },
+    {
+     "status": "draft",
+     "name": "Ghetto",
+     "type": "food",
+     "area": "Bandra",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "'Food court' bar area inside",
+     "tips": "well-known Bandra bar"
+    },
+    {
+     "status": "draft",
+     "name": "Mama Mia",
+     "type": "food",
+     "area": "South Bombay",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Pizza"
+    },
+    {
+     "status": "draft",
+     "name": "Francesco's",
+     "type": "food",
+     "area": "South Bombay",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Pizza"
+    },
+    {
+     "status": "draft",
+     "name": "Right Place",
+     "type": "food",
+     "area": "South Bombay",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Grilled sandwich"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DI1fQKiCI3q/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJg2ZnnrLJ5zsRD3p1L1u3wIk",
+     "name": "Misal pav, Swaroop Celesta, NP Thakkar Rd",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Vile Parle East",
+     "known_for": "Misal pav with chilli oil"
+    },
+    {
+     "status": "draft",
+     "name": "Parish Misal (Parish's stall)",
+     "type": "food",
+     "area": "Vile Parle East, Navpada (Shop No 8, Swaroop Celesta, NP Thakkar Rd)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Misal pav with chilli oil",
+     "tips": "25-year-old establishment, run by 'Parish'; unchanged recipe/spices",
+     "hours": "Opens ~9 AM to 3 PM (go before 3pm)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DHf9h3MM1c_/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJKaFgPdfJXzkR_Z1HoL0g6ZQ",
+     "name": "Bufala Pizzeria",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": null,
+     "try_this": "Juliana pizza (Napoli style)"
+    },
+    {
+     "status": "draft",
+     "name": "Patil Bandhu India",
+     "type": "food",
+     "area": "Alkapuri",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Authentic Mumbai-style vada pav"
+    },
+    {
+     "status": "draft",
+     "name": "Baked by Ninis",
+     "type": "food",
+     "area": "multiple outlets",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Mango cheesecake jar (seasonal)"
+    },
+    {
+     "status": "draft",
+     "name": "Ecoeat Vadodara",
+     "type": "cafe",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Turkish eggs"
+    },
+    {
+     "status": "draft",
+     "name": "Cafe Bengaluru",
+     "type": "food",
+     "area": "Alkapuri",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Dahi vada"
+    },
+    {
+     "status": "draft",
+     "name": "Crowd Gelateria",
+     "type": "cafe",
+     "area": "Nizampura",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Gelato"
+    },
+    {
+     "status": "draft",
+     "name": "Hot Bite",
+     "type": "food",
+     "area": "Sayajigunj",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Butter vegetable Maggi (customizable)"
+    },
+    {
+     "status": "draft",
+     "name": "The House of Failures",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Spinach and cheese dumplings"
+    },
+    {
+     "status": "draft",
+     "name": "Wok & Roll",
+     "type": "food",
+     "area": "Fatehgunj",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Manchow soup, Indo-Chinese dishes"
+    },
+    {
+     "status": "draft",
+     "name": "House of Coffee and Chocolates",
+     "type": "cafe",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Sizzling brownie"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DF-lrWjP9gk/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Ghatkopar pav bhaji spot since 1976 near Vikrant Circle; name cut off in the caption"
+    },
+    {
+     "status": "draft",
+     "name": "Lalta Pav Bhaji",
+     "type": "food",
+     "area": "Ghatkopar East, near Vikrant Circle, RB Mehta Marg",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pav bhaji, tava pulao, kesariya milkshake, falooda",
+     "tips": "Since 1976; biggest casual dining restaurant in Ghatkopar; has 2nd outlet ~500m away; order via Zomato"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDWq7eCtYL0/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Kandoi Kaka ni Khandvi",
+     "type": "food",
+     "area": null,
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "khandvi varieties including green peas (lilva) stuffing and a spicy/red 'tam-tam' khandvi variant",
+     "tips": "20-year-old shop known for unique khandvi varieties"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DDTXDyyoreP/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJs4625CnJXzkRo6-2zsrLJsg",
+     "name": "Devraj Bapa Gathiya",
+     "type": "food",
+     "city": "Vadodara",
+     "country": "IN",
+     "area": "Chhani Circle",
+     "known_for": "Saurashtra gathiya and bhajiya"
+    },
+    {
+     "status": "draft",
+     "name": "Devraj Bapa (Saurashtra Gathiya & Bhajiya)",
+     "type": "food",
+     "area": "Near Chhani Circle",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Saurashtra-style gathiya, bhajiya with garlic chutney stuffed inside beetroot chips",
+     "tips": "Popular in winter/monsoon season",
+     "hours": "6:00 AM to 7:00 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCeH7PdA8zQ/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Jay Jalaram Sevusal",
+     "type": "food",
+     "area": "Arya Kanya Vidyalay Marg, near Lion Circle, Karelibaug",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "'fin walu' (foamy) sev usal, foamy poha",
+     "tips": "Known for its distinctive foam-topped sev-usal and poha",
+     "hours": "8:00 AM to 3:30 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCRVktny7NN/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Bhailu Bhai dal pulav, Dabhoi Road, Vadodara",
+     "known_for": "Dal pulav, masoor pulav"
+    },
+    {
+     "status": "draft",
+     "name": "Nitin Bhai (Bhailu Bhai)'s Dal Pulav & Masoor Pulav stall",
+     "type": "food",
+     "area": "Dabhoi Road, Soma Talav to Kapurai Chowkdi (right side)…",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "dal pulao, masoor pulao, roti-sabji",
+     "price": "Dal pulao ₹30 (was ₹10 pre-COVID, briefly ₹20)…",
+     "hours": "8:30 am to 2:30 pm"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCOTn-wot1R/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Kadhai doodh on OP Road, Vadodara; stall not named"
+    },
+    {
+     "status": "draft",
+     "name": "Shrinath Doodh Rabdi Bhandar",
+     "type": "food",
+     "area": "Old Padra Road",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "kadhai doodh (reduced milk), rabdi",
+     "tips": "Popular winter night-food spot",
+     "hours": "Evening/night food"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCLmOz-RZ3S/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Four-cheese Neapolitan pizza by a certified pizzaiolo, Ellora Park, Vadodara; shop not named"
+    },
+    {
+     "status": "draft",
+     "name": "Dave Bijal Pizza (\"Char Cheese Wala Kaka\")",
+     "type": "food",
+     "area": "Ellora Park (behind Mr. Toasties, opp Indraprasth)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Wood-fired/4-cheese pizza (certified Napoletano pizzaiolo)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DCB9akRMiTK/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Chicago deep-dish pizza cart in Mahavir Nagar, Mumbai; not named"
+    },
+    {
+     "status": "draft",
+     "name": "Shreejis Pizza",
+     "type": "food",
+     "area": "Raj Arcade, Opp DMart, Mahavir Nagar, Kandivali (West)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Chicago Deep Dish Pizza -- Supreme Veggies, Paneer Do Pyaza Pizza, Jain Overloaded Pizza, garlic bread",
+     "tips": "Pure veg and Jain street cart",
+     "price": "Pocket friendly (exact price not stated)"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DB_SbYKuvPU/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Patra place on Sevasi Road, Vadodara; not named"
+    },
+    {
+     "status": "draft",
+     "name": "Patarvelia Patra shop",
+     "type": "food",
+     "area": "Sevasi Road (opp Iskcon Harmony, before Decathlon)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Fried patarvelia patra, boiled/steamed (vaghareli) patra, served with lemon, chaat masala, chutney",
+     "hours": "9 AM to 6 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DB-g1fwSMQr/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Rajesh Bhai samosa cart, Makarpura GIDC, Vadodara",
+     "known_for": "Samosa, bhel kachori"
+    },
+    {
+     "status": "draft",
+     "name": "Rajesh Bhai's Samosa & Kachori cart",
+     "type": "food",
+     "area": "Susen-Vadsar Road, outside Makarpura GIDC, opp Saibaba Temple (near Maruti Dham)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Samosa, bhel wali kachori",
+     "tips": "Running 7+ years per transcript",
+     "price": "Samosa 3 for Rs 20; bhel wali kachori Rs 20",
+     "hours": "~10:30/11 AM to 3 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DAKv9MPNhry/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Maa Sev Usal",
+     "type": "food",
+     "area": "Bhilapur, Dabhoi Road (beside Hero Motors showroom)",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Sev usal, Sev tari",
+     "tips": "Flat 10% discount on dine-in",
+     "price": "Sev usal Rs 40; Sev tari Rs 50; parcel combo Rs 80",
+     "hours": "8:30 AM-3:30 PM"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/C_CXXXPoOZI/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJZ9LU6QnJ5zsRAD2y3VRQAxw",
+     "name": "Veronica's",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Bandra",
+     "known_for": "Breakfast",
+     "try_this": "Breakfast spread"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJKQZB3mzO5zsRPQXFAff0kh8",
+     "name": "Kyani & Co",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Marine Lines",
+     "known_for": "Breakfast",
+     "try_this": "Irani cafe breakfast, bun maska, chai"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJlZ9TdinP5zsRYZhPCv5wMEo",
+     "name": "Cafe Mysore",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Matunga",
+     "known_for": "Dosa with filter coffee",
+     "try_this": "Dosa, filter coffee",
+     "tips": "South Indian breakfast spot"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJkximd8DR5zsRKi2Ix0ZSDNQ",
+     "name": "Cafe Churchill",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Colaba",
+     "known_for": "Breakfast",
+     "try_this": "Breakfast, waffles/pastries"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJnTFg-ijP5zsRNe1t9nYeEPg",
+     "name": "Cafe Madras",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Matunga",
+     "known_for": "Breakfast"
+    },
+    {
+     "status": "draft",
+     "name": "Merwan's",
+     "type": "cafe",
+     "area": null,
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Breakfast, bakery items, mawa cake",
+     "tips": "Iconic Irani cafe"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C0ywfGRPwTH/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Sukoon by Joshi House",
+     "type": "cafe",
+     "area": "Ground floor, Noorie House, 4 Rajan Road, off Carter Rd, Bandra West",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Khichu Chaat, Pav Bhaji Slider, Sukoon Thali (Undhiyu, Rajma Chawal, Pesto Pasta, Millet Maggi, Kudo Millet Khichdi), Gajar Ka Halwa",
+     "tips": "Vegetarian/vegan/satvik garden dining space; recommended interiors and food.",
+     "hours": "8:00 am to 10:30 pm"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C0wRN4htVhL/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Shri Krishna Snacks",
+     "type": "food",
+     "area": "Near Suvidha Hospital, Rd Number 3, Jawahar Nagar, Goregaon West",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Butter Vada Pav, Pattice, regular Vada Pav (₹14)",
+     "tips": "40-year-old small vada pav place; known for its butter vada pav and unique masala blend layered on the pav.",
+     "price": "Regular Vada Pav ₹14; butter vada pav price not stated",
+     "hours": "Shop opens around 4:30; crowds form quickly after opening"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C0t7_GDLPrO/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJb0vAzADJ5zsRUsuzx932FoQ",
+     "name": "Lucky Frankie",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Vile Parle West",
+     "known_for": "Jain frankies",
+     "try_this": "Jain frankie (multiple varieties)"
+    },
+    {
+     "status": "unmatched",
+     "name": "Gupta Panipuri",
+     "known_for": "Sev puri, bhel puri"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ69uFSNLI5zsRvfci68sbs7w",
+     "name": "Gurukripa",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Sion",
+     "try_this": "Pani puri"
+    },
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ5x84az7J5zsRBMPDGUUsLbg",
+     "name": "Elco",
+     "type": "food",
+     "city": "Mumbai",
+     "country": "IN",
+     "area": "Bandra",
+     "try_this": "Pani puri"
+    },
+    {
+     "status": "draft",
+     "name": "Gupta Ji",
+     "type": "food",
+     "area": "Malad (W)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Sev puri, bhel puri, toast sandwich",
+     "tips": "Described as best sev puri."
+    },
+    {
+     "status": "draft",
+     "name": "Surbhi",
+     "type": "food",
+     "area": "Andheri (W)",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Pani puri"
+    },
+    {
+     "status": "draft",
+     "name": "Amar Juice Centre",
+     "type": "food",
+     "area": "Chowpatty",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pav bhaji"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/C0Q4utDONI7/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Raju Bhai's chole kulcha; location not given"
+    },
+    {
+     "status": "draft",
+     "name": "Raju Bhai Punjabi Chole Kulcha",
+     "type": "food",
+     "area": "Chakli Circle, near Golden Icon Complex parking, Sama",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "tips": "Started business in 2008 (transcript mentions year); started as single outlet, now has 3 branches per transcript; near Kurukshetra and ICICI Bank, Sama."
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Cz_d9WfSJ2L/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "50-year-old Maharashtrian restaurant in Dadar, Mumbai; name not in the caption"
+    },
+    {
+     "status": "draft",
+     "name": "Prakash Shahakari Upahar Kendra",
+     "type": "food",
+     "area": "9/10, Horizon Building, Gokhale Rd N, Dadar West",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Misal Puri (no pav served, only puri), Sabudana Wada, Piyush",
+     "tips": "50-year-old legendary Maharashtrian restaurant; simple interiors; ask for Shantaram Kaka, a 40-year staff member mentioned in transcript (not in caption)."
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Cz-uJCFovqJ/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Mansingh Kaka Pani Puri",
+     "type": "food",
+     "area": "P&T Colony, Sama Savli Road, near Amit Nagar",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "tips": "50-year-old famous pani puri stall in Vadodara."
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Czyu6QzNDmg/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Gupta Panipuri",
+     "type": "food",
+     "area": "Shop no 3, Kamla Business/Anupam Prabha CHS Ltd, Amarshi Rd, Malad…",
+     "city": "Mumbai",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Pani Puri (₹50), Sev Puri (₹50), Cheese Chilly Toast (₹80), Kulfi",
+     "tips": "50-year-old shop; actor Vicky Kaushal reportedly visited; puri size noted as larger than normal.",
+     "price": "Pani Puri ₹50; Sev Puri ₹50; Cheese Chilly Toast ₹80"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Cx-CO9-uKPx/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Taste of Kathyawad (Vagharelo Rotlo stall)",
+     "type": "food",
+     "area": "Near Jalaram Khaman, Sangam Char Rasta",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Vagharelo Rotlo (tempered rotla, with chaas/buttermilk variant)",
+     "hours": "6 PM to late night"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Cx0J3QnPiRd/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Mansingh Kaka Pani Puri",
+     "type": "food",
+     "area": "P&T Colony, Sama Savli Road, near Amit Nagar",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "tips": "50-year-old famous pani puri stall; large crowds; vendor sits on a stool-based setup."
+    }
+   ]
+  }
+ ]
+}

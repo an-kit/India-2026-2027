@@ -79,3 +79,11 @@ def test_unchanged_area_is_counted_not_rewritten():
     city, rows, _ = la.validate(doc(entry()))
     assert la.apply_areas(conn, city, rows) == (0, 1, [])
     assert not any(q.startswith("UPDATE") for q in conn.log)
+
+
+def test_area_from_a_places_own_reel_is_applied():
+    conn = FakeConn({"G1": {"id": 7, "area": None, "name": "Lalaji Chole Bhature"}})
+    city, rows, problems = la.validate(doc(entry(area="Johari Bazaar", source="reel")))
+    assert problems == []
+    assert la.apply_areas(conn, city, rows) == (1, 0, [])
+    assert conn.places["G1"]["area"] == "Johari Bazaar"

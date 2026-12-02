@@ -3,7 +3,8 @@
 An area file is JSON:
   {"city": "Jaipur", "areas": [{"place": "Lalaji Chole Bhature", "google_place_id": "ChIJ...",
                                 "area": "Chandpole, Old City", "source": "caption", "note": "..."}]}
-Every entry needs a place ID, an area and a source of caption, landmark or overture.
+Every entry needs a place ID, an area and a source of caption, reel (what the place's own
+saved reel says or shows; OpenSpec change reel-details), landmark or overture.
 Google is never a source: only the Google place ID may be stored. A bad entry stops
 the whole file before anything is written.
 
@@ -20,7 +21,7 @@ import json
 import re
 import sys
 
-SOURCES = {"caption", "landmark", "overture"}
+SOURCES = {"caption", "reel", "landmark", "overture"}
 
 
 def _text(v):

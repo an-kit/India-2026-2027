@@ -33,13 +33,17 @@
   const TYPE_LABEL = { food: "Restaurant", cafe: "Cafe", sight: "Sight", experience: "Experience", shopping: "Shopping" };
   const GENERIC = new Set(["food", "restaurant", "cafe", "sight", "shopping"]);
   function letterOf(p) { return (p.n.replace(/^(shree|shri|the|cafe|hotel)\s+/i, "").match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase(); }
+  /* Reel details (OpenSpec change reel-details): things to try, tips, price, hours. */
+  const txt = (v) => (typeof v === "string" && v.trim()) ? v.trim() : null;
+  const tries = (p) => ((p.d && Array.isArray(p.d.try)) ? p.d.try : []).map(txt).filter(Boolean);
+  function tryLine(p, n) { const t = tries(p).slice(0, n); return t.length ? el("span", "try", "Try: " + t.join(" · ")) : null; }
   /* What a place is known for, never a bare "food". */
   function subtitle(p) {
     const k = (p.k || []).filter((x) => !GENERIC.has(String(x).trim().toLowerCase()));
     if (k.length) return k.join(" · ");
     if (p.sug && p.sug.r) return p.sug.r;
     const n = (p.p || []).length;
-    return n ? `${TYPE_LABEL[p.t] || "Place"} · see the reel for what to order` : (TYPE_LABEL[p.t] || "Place");
+    return (n && !tries(p).length) ? `${TYPE_LABEL[p.t] || "Place"} · see the reel for what to order` : (TYPE_LABEL[p.t] || "Place");
   }
   /* A photo box: the place's own photo, an example dish photo (labelled), or a coloured initial tile. */
   function visual(p, cls, withCap) {
@@ -66,7 +70,7 @@
   const inCity = () => all.filter((p) => p.city.toLowerCase() === city);
   const cityName = () => (CITIES.find((c) => c[0] === city) || CITIES[0])[1];
   const count = (p) => (votes.get(p.id) || new Set()).size;
-  const hay = (p) => [p.n, p.a, ...(p.k || []), p.sug && p.sug.r].filter(Boolean).join(" ").toLowerCase();
+  const hay = (p) => [p.n, p.a, ...(p.k || []), ...tries(p), p.sug && p.sug.r].filter(Boolean).join(" ").toLowerCase();
   const craveHit = (p, words) => words[0] === "__sight__" ? (p.t === "sight" || p.t === "experience") : words.some((w) => hay(p).includes(w));
 
   function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2400); }
@@ -150,13 +154,14 @@
     const body = el("div", "body");
     const sub = subtitle(p);
     body.append(el("span", "pn", p.n), el("span", "pk", sub));
+    const tl = tryLine(p, 2); if (tl) body.append(tl);
     const meta = el("span", "meta");
     if (p.a) meta.append(el("span", "tag area", p.a));
     if (p.sug && !(p.p && p.p.length)) meta.append(sugTag(p));
     else if (p.p && p.p.length > 1) meta.append(el("span", "tag", `${p.p.length} reels`));
     if (meta.childNodes.length) body.append(meta);
     o.append(body);
-    o.setAttribute("aria-label", `${p.n}. ${sub}${p.a ? ". " + p.a : ""}. Open details.`);
+    o.setAttribute("aria-label", `${p.n}. ${sub}${tl ? ". " + tl.textContent : ""}${p.a ? ". " + p.a : ""}. Open details.`);
     o.addEventListener("click", () => openSheet(p));
     li.append(o, heartBtn(p));
     return li;
@@ -217,6 +222,7 @@
     const k = (p.k || []).filter((x) => !GENERIC.has(String(x).trim().toLowerCase()));
     if (k.length) { const ul = el("ul", "kn"); for (const x of k.slice(0, 4)) ul.append(el("li", null, x)); qb.append(ul); }
     else qb.append(el("p", "pk", subtitle(p)));
+    const qt = tryLine(p, 3); if (qt) qb.append(qt);
     const who = whoLine(votes.get(p.id) || new Set()); if (who) qb.append(el("p", "going", "♥ " + who));
     c.append(qb, el("span", "stamp yes", "I'D GO"), el("span", "stamp no", "SKIP"));
     return c;
@@ -288,6 +294,15 @@
     const kk = (p.k || []).filter((x) => !GENERIC.has(String(x).trim().toLowerCase()));
     if (kk.length) { const ul = el("ul", "kn"); for (const k of kk) ul.append(el("li", null, k)); box.append(ul); }
     if (p.sug && p.sug.r) box.append(el("p", null, p.sug.r));
+    const d0 = p.d || {}, tips = (Array.isArray(d0.tips) ? d0.tips : []).map(txt).filter(Boolean);
+    const facts = [["Try", tries(p).join(" · ")], ...tips.map((t) => ["Tip", t]), ["Price", txt(d0.price)], ["Hours", txt(d0.hours)]].filter((f) => f[1]);
+    if (facts.length) {
+      const g = el("section", "gtk"); g.setAttribute("aria-labelledby", "gtkH");
+      const gh = el("p", "section-h", "Good to know"); gh.id = "gtkH"; g.append(gh);
+      const dl = el("dl"); for (const [k, v] of facts) dl.append(el("dt", null, k), el("dd", null, v)); g.append(dl);
+      g.append(el("p", "gtk-note", "From a reel. Prices and hours may have changed."));
+      box.append(g);
+    }
     const who = whoLine(votes.get(p.id) || new Set()); if (who) box.append(el("p", "going", "♥ " + who));
     const acts = el("div", "row");
     acts.append(heartBtn(p, "big love"));

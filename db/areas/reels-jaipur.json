@@ -1,0 +1,40 @@
+{
+ "city": "Jaipur",
+ "areas": [
+  {
+   "place": "Rajasthani Bhog",
+   "google_place_id": "ChIJOxy-nQyzbTkRTebNDRXj1co",
+   "area": "Bani Park",
+   "source": "reel",
+   "note": "reel Df7arzdo3JP"
+  },
+  {
+   "place": "Toran Dwar",
+   "google_place_id": "ChIJY-79l-e1bTkRDGjkX2wk5EQ",
+   "area": "Jawahar Circle, near Jaipur Airport",
+   "source": "reel",
+   "note": "reel Df4r96AucKs"
+  },
+  {
+   "place": "Zaika-e-Bikaner",
+   "google_place_id": "ChIJQ-DjBi21bTkR6B6-sUUWUow",
+   "area": "Chaska Chaupati, Nirman Nagar",
+   "source": "reel",
+   "note": "reel Dfx5CCEqjcx"
+  },
+  {
+   "place": "Mumbai Juhu Chaupati",
+   "google_place_id": "ChIJj_xSTWa1bTkR3xCgZL69Akc",
+   "area": "Chaska Choupati",
+   "source": "reel",
+   "note": "reel DfIGGDPyXzr"
+  },
+  {
+   "place": "Khandelwal Dhaba",
+   "google_place_id": "ChIJdUnXzp61bTkR7fN-DCzpuZY",
+   "area": "Multiple branches: near Railway Station, Sikar Road, Bandi Kui",
+   "source": "reel",
+   "note": "reel DfHBriETdFI"
+  }
+ ]
+}

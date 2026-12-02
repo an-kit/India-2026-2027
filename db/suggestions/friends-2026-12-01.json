@@ -1,0 +1,72 @@
+{
+ "suggestions": [
+  {
+   "status": "matched",
+   "name": "RajRasa",
+   "type": "food",
+   "city": "Jaipur",
+   "country": "IN",
+   "area": "Amer Road",
+   "reason": "On Amer Road, on the way to Amer Fort",
+   "sources": [
+    "https://www.google.com/search?q=raajrasa+jaipur"
+   ],
+   "suggested_by": "Ankit",
+   "google_place_id": "ChIJm5d8BQCxbTkRij5I1TJxX1o"
+  },
+  {
+   "status": "matched",
+   "name": "India Gate",
+   "type": "sight",
+   "city": "Delhi",
+   "country": "IN",
+   "area": null,
+   "reason": "The India Gate is a war memorial located near the Rajpath on the eastern edge of the \"ceremonial axis\" of New Delhi.",
+   "sources": [
+    "https://maps.apple/p/d3KFeAhuf2WaWL"
+   ],
+   "suggested_by": "suhradam",
+   "submission": {
+    "sub": "e10b95c0-1001-7012-3be0-d268dd526133",
+    "id": "1795991868770-bf56"
+   },
+   "google_place_id": "ChIJC03rqdriDDkRXT6SJRGXFwc"
+  },
+  {
+   "status": "matched",
+   "name": "Coconut Crush",
+   "type": "food",
+   "city": "Vadodara",
+   "country": "IN",
+   "area": "Vadi vadi",
+   "reason": "Garadu - Madhya Pradesh Delicacy",
+   "sources": [
+    "https://www.instagram.com/reel/DgRqkKPtzEJ/?fqnt=azEwNjNhMThocHpq"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796072223311-b74b"
+   },
+   "google_place_id": "ChIJ8WrEqHLJXzkRZDVTXYIHnuY"
+  },
+  {
+   "status": "matched",
+   "name": "Goju",
+   "type": "food",
+   "city": "Mumbai",
+   "country": "IN",
+   "area": "Bandra West",
+   "reason": "Falafel",
+   "sources": [
+    "https://www.facebook.com/share/r/1KGgYFnpJk/?mibextid=wwXIfr"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796079178531-09ad"
+   },
+   "google_place_id": "ChIJ3e1e3fvJ5zsRoz-zp6byJHE"
+  }
+ ]
+}

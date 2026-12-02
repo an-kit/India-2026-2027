@@ -32,10 +32,12 @@ SELECT p.id, p.name, p.type, p.area, ci.name, p.google_place_id,
           FROM posts po WHERE po.id IN (SELECT m.post_id FROM mentions m
                                          WHERE m.place_id = p.id AND m.status IN ('matched','verify'))),
        (SELECT json_build_object('r', s.reason, 's', s.sources, 'b', s.suggested_by) FROM suggestions s
-         WHERE s.place_id = p.id AND s.status = 'suggested')
+         WHERE s.place_id = p.id AND s.status = 'suggested'),
+       pd.try_this, pd.tips, pd.price, pd.hours
 FROM places p
 JOIN cities ci ON ci.id = p.city_id
 LEFT JOIN place_known_for k ON k.place_id = p.id
+LEFT JOIN place_details pd ON pd.place_id = p.id
 WHERE ci.name = ANY(CAST(:cities AS text[]))
   AND (k.place_id IS NOT NULL
        OR EXISTS (SELECT 1 FROM suggestions s WHERE s.place_id = p.id AND s.status = 'suggested'))
@@ -64,12 +66,16 @@ def export_places():
     finally:
         conn.close()
     places = []
-    for pid, name, typ, area, city, gid, kf, posts, sug in rows:
+    for pid, name, typ, area, city, gid, kf, posts, sug, d_try, d_tips, d_price, d_hours in rows:
         posts = json.loads(posts) if isinstance(posts, str) else posts
         sug = json.loads(sug) if isinstance(sug, str) else sug
         rec = {"id": pid, "n": name, "t": typ, "a": area, "city": city, "g": gid, "k": list(kf or []), "p": posts or []}
         if sug:
             rec["sug"] = sug
+        details = {"try": list(d_try or []), "tips": list(d_tips or []), "price": d_price, "hours": d_hours}
+        details = {k: v for k, v in details.items() if v}
+        if details:
+            rec["d"] = details   # reel details (OpenSpec change reel-details)
         places.append(rec)
     return places
 
