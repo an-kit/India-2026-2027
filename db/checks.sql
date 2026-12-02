@@ -1,7 +1,7 @@
 -- Constraint and view checks for the road-network, stop-catalog, saved-places and
--- place-suggestions specs.
--- Run AFTER dhaba_schema.sql, seed_columbus_chicago.sql, 002_saved_places.sql and
--- 003_place_suggestions.sql, always with rollback:
+-- place-suggestions and place-details specs.
+-- Run AFTER dhaba_schema.sql, seed_columbus_chicago.sql, 002_saved_places.sql,
+-- 003_place_suggestions.sql and 004_place_details.sql, always with rollback:
 --   python db/apply.py --rollback db/checks.sql
 -- Any failed check raises 'CHECK FAILED: ...' and aborts the run.
 
@@ -329,5 +329,27 @@ UPDATE suggestions SET status = 'dismissed'
 WHERE place_id = (SELECT id FROM places WHERE google_place_id = 'chk_place_b');
 SELECT pg_temp.expect(NOT EXISTS (SELECT 1 FROM suggested_places_in('CHK City') WHERE name = 'CHK Dhaba B'),
                       'dismissed suggestion is hidden');
+
+-- place-details: reel details per mention (004) -------------------------------
+UPDATE mentions SET try_this = 'Dal kachori', tips = 'Queue before 9 am', price = 'Rs 30'
+WHERE place_id = (SELECT id FROM places WHERE google_place_id = 'chk_place_saved')
+  AND post_id = (SELECT id FROM posts WHERE media_id = 'chk_m1');
+UPDATE mentions SET try_this = 'Mawa kachori', hours = '7 am to 10 pm'
+WHERE place_id = (SELECT id FROM places WHERE google_place_id = 'chk_place_saved')
+  AND post_id = (SELECT id FROM posts WHERE media_id = 'chk_m2');
+SELECT pg_temp.expect_reject($q$UPDATE mentions SET tips = repeat('x', 201)
+                               WHERE post_id = (SELECT id FROM posts WHERE media_id = 'chk_m1')$q$);
+SELECT pg_temp.expect_reject($q$UPDATE mentions SET price = repeat('x', 61)
+                               WHERE post_id = (SELECT id FROM posts WHERE media_id = 'chk_m1')$q$);
+SELECT pg_temp.expect_reject($q$UPDATE mentions SET hours = '  '
+                               WHERE post_id = (SELECT id FROM posts WHERE media_id = 'chk_m1')$q$);
+SELECT pg_temp.expect((SELECT cardinality(d.try_this) = 2 AND d.tips = '{Queue before 9 am}'
+                              AND d.price = 'Rs 30' AND d.hours = '7 am to 10 pm'
+                       FROM place_details d JOIN places p ON p.id = d.place_id
+                       WHERE p.google_place_id = 'chk_place_saved'),
+                      'place_details rolls up try, tips, price and hours');
+SELECT pg_temp.expect(NOT EXISTS (SELECT 1 FROM place_details d JOIN places p ON p.id = d.place_id
+                                  WHERE p.google_place_id = 'chk_place_a'),
+                      'a place without details is not in place_details');
 
 DO $$ BEGIN RAISE NOTICE 'all checks passed'; END $$;

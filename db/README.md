@@ -26,7 +26,7 @@ db/.venv/bin/python db/apply.py --check
 ## Apply order (fresh database only)
 
 ```bash
-db/.venv/bin/python db/apply.py db/dhaba_schema.sql db/seed_columbus_chicago.sql db/002_saved_places.sql db/003_place_suggestions.sql db/seed_cities.sql
+db/.venv/bin/python db/apply.py db/dhaba_schema.sql db/seed_columbus_chicago.sql db/002_saved_places.sql db/003_place_suggestions.sql db/004_place_details.sql db/seed_cities.sql
 ```
 
 Each file runs in its own transaction and rolls back on error. The schema uses
@@ -54,7 +54,7 @@ Prints `all checks passed`, or stops at the first `CHECK FAILED: ...`. To test a
 schema change without touching real tables, run everything in a throwaway schema:
 
 ```bash
-db/.venv/bin/python db/apply.py --schema tmp_check --create-schema --drop-schema db/dhaba_schema.sql db/seed_columbus_chicago.sql db/002_saved_places.sql db/003_place_suggestions.sql db/seed_cities.sql db/checks.sql
+db/.venv/bin/python db/apply.py --schema tmp_check --create-schema --drop-schema db/dhaba_schema.sql db/seed_columbus_chicago.sql db/002_saved_places.sql db/003_place_suggestions.sql db/004_place_details.sql db/seed_cities.sql db/checks.sql
 ```
 
 In that throwaway run `checks.sql` commits, but its rows are dropped with the schema.
@@ -177,7 +177,7 @@ Places found by research live in `suggestions`, kept apart from your saves (see
 `002_saved_places.sql`:
 
 ```bash
-db/.venv/bin/python db/apply.py db/003_place_suggestions.sql db/seed_cities.sql
+db/.venv/bin/python db/apply.py db/003_place_suggestions.sql db/004_place_details.sql db/seed_cities.sql
 ```
 
 A suggestions draft (`db/suggestions/<name>.draft.json`) has a top-level
@@ -199,6 +199,10 @@ the place) or to dismiss one:
 SELECT name, type, area, reason, saved FROM suggested_places_in('Delhi');
 UPDATE suggestions SET status = 'dismissed' WHERE place_id = 123;
 ```
+
+## Reel details (004)
+
+`004_place_details.sql` adds optional `try_this`, `tips` (200 characters each), `price` (60) and `hours` (80) to `mentions`, filled only from saved reels, never from Google. The `place_details` view rolls them up per place (top 3 Try, top 2 tips, newest price and hours) for `publish_site.py`. `reel_details.py` builds the files; see "Add details and places from a new reel export" in `infra/README.md`.
 
 ## Weekly purges (candidates and place coordinates)
 

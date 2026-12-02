@@ -1,0 +1,26 @@
+{
+ "city": "Mumbai",
+ "areas": [
+  {
+   "place": "A1 A-Grade Samosa",
+   "google_place_id": "ChIJe9ieI9LI5zsRF2Gz_egEs4s",
+   "area": "Sion",
+   "source": "reel",
+   "note": "reel DdBz6p4Mp1i"
+  },
+  {
+   "place": "Izumi",
+   "google_place_id": "ChIJ2-XDY_LJ5zsRqZp-HET_oCE",
+   "area": "Bandra",
+   "source": "reel",
+   "note": "reel DU2o-qOiKqx"
+  },
+  {
+   "place": "Nandu Vada Pav",
+   "google_place_id": "ChIJf17KQqfI5zsRiCON3RdK7YA",
+   "area": "435, DK Sandu Marg, Chembur Gaothan, Chembur",
+   "source": "reel",
+   "note": "reel C0MIJl4vEMl"
+  }
+ ]
+}

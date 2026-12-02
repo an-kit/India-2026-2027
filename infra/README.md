@@ -88,6 +88,24 @@ Signed-in friends can tap **+ Add a place** on the site. Their suggestions wait 
 
 Added places show "Recommended by <first name>" with the friend's reason. Each person can have at most 10 suggestions waiting; the queue stores first names, never emails.
 
+### Add details and places from a new reel export
+
+When another agent watches the reels again and hands over an enriched export (dishes, tips, price, hours, area, confidence):
+
+1. Copy it into the git-ignored `exports/` folder (it holds full captions, so never commit it).
+2. Build from the **current** database (rebuild if anything was loaded since the last build, or older areas get overwritten):
+   ```bash
+   db/.venv/bin/python db/reel_details.py exports/enhanced-reels.json --sheet /path/outside/repo/reel-review.md
+   ```
+   This writes `db/mentions/reels-details.json` (Try, tips, price and hours for places already on the site), `db/mentions/reels-new.draft.json` (new places) and `db/areas/reels-<city>.json`, and refuses to write if any post would lose a mention. Read the review sheet, then delete it.
+3. Load the details and areas, then publish:
+   ```bash
+   db/.venv/bin/python db/load_mentions.py db/mentions/reels-details.json
+   db/.venv/bin/python db/load_areas.py db/areas/reels-mumbai.json   # and each other city file
+   ```
+4. New places: `db/match_places.py db/mentions/reels-new.draft.json --dry-run` gives the number of Google calls; match in batches of at most 100 with `--review /path/outside/repo/...`, pick the right result for each place (or leave it unmatched), write `db/mentions/reels-new.json`, load it, reload the reel area files, and delete the review sheets. For a place already in the database, copy its stored name, type and area into the file, because loading overwrites them.
+5. Before publishing, run `publish_site.py --dry-run` and diff `site/places.json` against the live copy: only new places should appear, and no existing name or area should change.
+
 ## Deploying infrastructure changes
 
 Always preview with a change set, read what it will change, then execute.
