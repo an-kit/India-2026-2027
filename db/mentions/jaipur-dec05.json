@@ -1,0 +1,272 @@
+{
+ "source": "instagram",
+ "collection": "Jaipur",
+ "from": "instagram-saved-export-2026-12-05 (captions only); matched 2026-12-05",
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/DgkMmwvKc8w/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur reel, no caption"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgfZBgqOwxh/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Kanji vada in Jaipur, stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Dgc51T_OwFK/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Raj kachori and pyaaz kachori, shop not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgaGU3rzQvD/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJkShpqae1bTkRW0OZjIbEEdQ",
+     "name": "Benneluru",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Vaishali Nagar",
+     "try_this": "Benne dosa, idli, filter coffee, ice cream"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgZFR5KzMMZ/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur food and sightseeing tips, places only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgXjXozsttT/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jodhpur food guide (Chaturbhuj, Vijay Restaurant, Motu Jalebi Wala, Arora Namkeen), not Jaipur"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgUXjz1CrqT/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Dal pakwan in Jaipur, shop not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/p/DgSexwqjlRa/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Dal baati churma places in Jaipur, names only in the images"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgSbvAqSDrh/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Sharma Dhaba",
+     "try_this": "Dhaba thali"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgSXL48B4Z4/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Ad for a Jaipur local tour guide"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgRjAvwhQeo/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJ3QpN7sKzbTkRxTyhPwGoPPE",
+     "name": "Shree Naveen Peda Wala",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Vidhyadhar Nagar",
+     "try_this": "Saag rota (winter special)",
+     "hours": "5:30 PM to 10:30 PM",
+     "price": "Rs 250"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgRh6ynxeUK/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Jaipur shopping tips, shops only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgQ9uXrC8R9/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJj_xSTWa1bTkR3xCgZL69Akc",
+     "name": "Mumbai Juhu Chaupati",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chaska Choupati",
+     "try_this": "Pav bhaji",
+     "tips": "Viral; sells out"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgPthuosk4c/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Must-try food in Raja Park, places only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgIOF_BOw1A/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Iconic Jaipur food places, names only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfysfrpyyrA/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "The Johri",
+     "type": "food",
+     "area": "Johri Bazar",
+     "city": "Jaipur",
+     "country": "IN",
+     "try_this": "Hawa Mahal dessert (saffron, almond, rose); palak paan patta chaat",
+     "tips": "On a Top 50 restaurants in India list for 2026",
+     "google_place_id": "ChIJlyF9yTa3bTkROi8TUsAfzaE"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DfyjaBVzY0U/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJwbAghgu0bTkRYHt9ATEVgEQ",
+     "name": "City Palace",
+     "type": "sight",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Old City",
+     "tips": "See the four gates of Pritam Niwas Chowk"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/De5ergJoZJB/",
+   "mentions": [
+    {
+     "status": "matched",
+     "google_place_id": "ChIJQ-DjBi21bTkR6B6-sUUWUow",
+     "name": "Zaika-e-Bikaner",
+     "type": "food",
+     "city": "Jaipur",
+     "country": "IN",
+     "area": "Chaska Chaupati, Nirman Nagar",
+     "try_this": "Paneer-stuffed chole bhature (200 g paneer)",
+     "tips": "At Chaska Chaupati, Nirman Nagar"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/Dc0Y_Kvu2f0/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Unlimited Rajasthani thali cooked without gas, place not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DbdbsGgPc5A/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "3 Jaipur food spots, names only in the video"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DZz57WYTksj/",
+   "mentions": [
+    {
+     "status": "matched",
+     "name": "Sambhar Lake",
+     "type": "sight",
+     "area": "Sambhar (about 2 hours from Jaipur)",
+     "city": "Jaipur",
+     "country": "IN",
+     "tips": "Salt lake; flamingos in winter; go at sunrise or sunset",
+     "google_place_id": "ChIJb9aDMRh6bDkRraF_wxGJuqY"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWsru4ZiHR0/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Meal with a 2-hour wait, place not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DWOCiVMDooR/",
+   "mentions": [
+    {
+     "status": "noplace",
+     "hint": "Chole pav chaat in Jaipur, stall not named"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DV8A_00AHM2/",
+   "mentions": [
+    {
+     "status": "unmatched",
+     "name": "Panditji Double Decker Dahi Bhalla",
+     "try_this": "Double-decker dahi bhalla"
+    }
+   ]
+  }
+ ]
+}

@@ -111,7 +111,7 @@ header stops the import before anything is written. Add `--schema tmp_check` to
 import into a throwaway schema instead.
 
 Staging import on 2026-11-28: 1,174 rows, 908 posts, 63 collections, 1,115 links.
-Only `Jaipir` is marked for place extraction so far.
+The Jaipur collection was called `Jaipir` until the 2026-12-05 export; `005_rename_jaipur_collection.sql` renames it in place (run it before importing that export) so its links and `extract` flag carry over.
 
 ## Loading places from a mentions file
 
