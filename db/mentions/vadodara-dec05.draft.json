@@ -1,0 +1,40 @@
+{
+ "source": "instagram",
+ "collection": "BDq list",
+ "from": "instagram-saved-export-2026-12-05 (captions only)",
+ "posts": [
+  {
+   "url": "https://www.instagram.com/reel/DgcgTuIxpi7/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Raju Bhai Chhole Kulche",
+     "type": "food",
+     "area": "Near Jetalpur Bridge",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "high",
+     "try_this": "Chhole kulche, chhole pulao",
+     "tips": "New branch at Samanvay Sonorous, near Jetalpur Bridge"
+    }
+   ]
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgA-vfYRLyN/",
+   "mentions": [
+    {
+     "status": "draft",
+     "name": "Kashmiri Kahwa (Sara Bhai Campus)",
+     "type": "cafe",
+     "area": "Sara Bhai Campus",
+     "city": "Vadodara",
+     "country": "IN",
+     "confidence": "medium",
+     "try_this": "Kashmiri kahwa",
+     "hours": "9 PM to 2 AM",
+     "tips": "Outside Snitch; new in Vadodara"
+    }
+   ]
+  }
+ ]
+}
