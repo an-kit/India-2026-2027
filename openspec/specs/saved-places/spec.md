@@ -151,12 +151,17 @@ The matching tool SHALL report how many Google Places calls a draft file needs b
 
 ### Requirement: Area backfills are reviewed and sourced
 
-The system SHALL fill or replace a place's area only from a reviewed area file, in which every entry names the place, the area, and the source of the area: the place's own saved post captions, a well-known landmark location, or open map data. The system SHALL NOT take an area from Google place details. Applying an area file SHALL change only the area of places that already exist, in one transaction, and SHALL report counts only.
+The system SHALL fill or replace a place's area only from a reviewed area file, in which every entry names the place, the area, and the source of the area: the place's own saved post captions, what the place's own saved reel says or shows, a well-known landmark location, or open map data. The system SHALL NOT take an area from Google place details. Applying an area file SHALL change only the area of places that already exist, in one transaction, and SHALL report counts only.
 
 #### Scenario: A reviewed area is applied
 
 - **WHEN** a reviewed area file gives the place "Lalaji Chole Bhature" the area "Chandpole, Old City" with source caption
 - **THEN** that place's area becomes "Chandpole, Old City" and no other field of the place changes
+
+#### Scenario: An area from a place's own reel is applied
+
+- **WHEN** a reviewed area file gives a place with no area the area "Johari Bazaar" with source reel
+- **THEN** that place's area becomes "Johari Bazaar" and no other field of the place changes
 
 #### Scenario: An unknown place is not created
 
