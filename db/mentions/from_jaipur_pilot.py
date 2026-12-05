@@ -48,7 +48,7 @@ def main():
         by_post.setdefault(n["url"], {"url": n["url"], "creator": n["creator"], "mentions": []})
         by_post[n["url"]]["mentions"].append({"status": "noplace", "hint": n["hint"] or None})
 
-    doc = {"source": "instagram", "collection": "Jaipir", "from": "pilots/jaipur.html",
+    doc = {"source": "instagram", "collection": "Jaipur", "from": "pilots/jaipur.html",
            "posts": list(by_post.values())}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     counts = {}
