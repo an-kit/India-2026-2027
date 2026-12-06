@@ -1,0 +1,58 @@
+{
+ "suggestions": [
+  {
+   "status": "matched",
+   "name": "Kalkatta Chaat Bhandar",
+   "type": "food",
+   "city": "Jaipur",
+   "country": "IN",
+   "area": "Vaishali Nagar",
+   "reason": "Dahi Bhalle, famous eaten by Ambani",
+   "sources": [
+    "https://maps.app.goo.gl/cqqruUAN8cdBSEz88"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796519151696-a973"
+   },
+   "google_place_id": "ChIJ0yCO-Bu0bTkRJUDXPM13V3s"
+  },
+  {
+   "status": "matched",
+   "name": "Nand Lalji Chole Wale",
+   "type": "food",
+   "city": "Jaipur",
+   "country": "IN",
+   "area": "Johri Bazar",
+   "reason": "Bheege Chole Kulche",
+   "sources": [
+    "https://www.google.com/maps/place/Nand+Lal+Ji+Chhole+Wale/@26.92107,75.8262205,17z/data=!4m15!1m8!3m7!1s0x396db7c983561525:0xb9e2ef0824e0be12!2sNand+Lal+Ji+Chhole+Wale!8m2!3d26.9211142!4d75.8262262!10e5!16s%2Fg%2F11gwmg3y4v!3m5!1s0x396db7c983561525:0xb9e2ef0824e0be12!8m2!3d26.9211142!4d75.8262262!16s%2Fg%2F11gwmg3y4v?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796519338087-cb91"
+   },
+   "google_place_id": "ChIJJRVWg8m3bTkREr7gJAjv4rk"
+  },
+  {
+   "status": "matched",
+   "name": "Ramchandra Kulfi Bhandar",
+   "type": "food",
+   "city": "Jaipur",
+   "country": "IN",
+   "area": "Tripolia Bazar",
+   "reason": "Kulfi and Fresh gajar ka halwa",
+   "sources": [
+    "https://www.instagram.com/reel/DgeYzqxM3fs/?dmpr=MXc2NTc0YmxodGUybg=="
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796589873221-32fa"
+   },
+   "google_place_id": "ChIJFcj2QEuxbTkRuOZegwn1dAQ"
+  }
+ ]
+}
