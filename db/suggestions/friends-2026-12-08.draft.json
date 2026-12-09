@@ -1,0 +1,89 @@
+{
+ "suggestions": [
+  {
+   "status": "draft",
+   "name": "Pandit Vaishno Dhaba",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Gurgam",
+   "reason": "Home Made Food Dhaba",
+   "sources": [
+    "https://www.google.com/maps/place/Pandit+Vaishno+Dhaba/@28.4770264,77.056807,9794m/data=!3m3!1e3!4b1!5s0x390d1836796f33dd:0x6c34d1c9bf9f4bd2!4m6!3m5!1s0x390d18367963844b:0xa6946dc486946e2c!8m2!3d28.4617872!4d77.0310528!16s%2Fg%2F1hjh88z90?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796776070455-92a3"
+   }
+  },
+  {
+   "status": "draft",
+   "name": "Monu Jain Kachori Wala",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Gurgaon",
+   "reason": "Kachori Wala",
+   "sources": [
+    "https://www.google.com/maps/place/Monu+Jain+Kachori+Wala/@28.4622532,77.0286887,1226m/data=!3m1!1e3!4m15!1m8!3m7!1s0x390d19b4efa41209:0x50de5a5c9c448a2a!2sMonu+Jain+Kachori+Wala!8m2!3d28.4616982!4d77.0288279!10e5!16s%2Fg%2F11frrs3tjd!3m5!1s0x390d19b4efa41209:0x50de5a5c9c448a2a!8m2!3d28.4616982!4d77.0288279!16s%2Fg%2F11frrs3tjd?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796776331196-e07e"
+   }
+  },
+  {
+   "status": "draft",
+   "name": "Magnolia Bakery",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Gurgaon",
+   "reason": "most hyped place",
+   "sources": [
+    "https://www.google.com/maps/place/Magnolia+Bakery/@28.4601061,77.0969245,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBBWJ1Lsdi8tNd1UEwmha9X!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAABkmLf4yKd3KRsrPR-VFUcuabeYksLaK0DwzeK9fuGVHVVwCJNc9nveZrcrAFnwZA2Bjj0hL1-YBz5w896HlOzSaFFOYBcPRVBeYsjjV5fTeVOAdwStbhSCpeUzYL7A0XzHUC5EztRvyesCIJHs%3Dw152-h86-k-no!7i5980!8i3364!4m7!3m6!1s0x390d190025409445:0x7eb928c2b41f8a14!8m2!3d28.4601061!4d77.0969245!10e5!16s%2Fg%2F11ypny4tsy?entry=ttu&g_ep=EgoyMD"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796776548527-2e8e"
+   }
+  },
+  {
+   "status": "draft",
+   "name": "Sardar Ji Jalebi Wale",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Gurgaon",
+   "reason": "SPECIAL JALEBI",
+   "sources": [
+    "https://www.google.com/maps/place/Sardar+Ji+Jalebi+Wale/@28.4623845,77.0292281,1226m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390d1835d58e7d89:0x795cb9551e684169!8m2!3d28.4623798!4d77.031803!16s%2Fg%2F119wfp0vb?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796776602534-338f"
+   }
+  },
+  {
+   "status": "draft",
+   "name": "Gandhi Ji Pakode Wale",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Gurgaon",
+   "reason": "Pakode",
+   "sources": [
+    "https://www.google.com/maps/place/Gandhi+Ji+Pakode+Wale/@28.4620018,77.0290402,1226m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390d18367676d8e9:0x405eb3b56e218f29!8m2!3d28.4619971!4d77.0316151!16s%2Fg%2F1hjh7b4hw?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+   ],
+   "suggested_by": "Ankit",
+   "submission": {
+    "sub": "41ab2560-40e1-70a3-2135-efc1d5259b70",
+    "id": "1796776743830-232c"
+   }
+  }
+ ]
+}
