@@ -1,0 +1,60 @@
+{
+ "suggestions": [
+  {
+   "status": "matched",
+   "name": "Nubo",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Galleria Market, DLF Phase IV, Gurugram",
+   "reason": "Featured in a food episode on Galleria Market, Gurugram",
+   "sources": [
+    "https://www.google.com/maps/place/?q=place_id:ChIJJ9VhEtgZDTkRFXmUdsGdBKU"
+   ],
+   "suggested_by": "Ankit",
+   "google_place_id": "ChIJJ9VhEtgZDTkRFXmUdsGdBKU"
+  },
+  {
+   "status": "matched",
+   "name": "Grotto",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Galleria Market, DLF Phase IV, Gurugram",
+   "reason": "Pizzeria and coffee shop in Galleria Market, featured in a food episode",
+   "sources": [
+    "https://www.google.com/maps/place/?q=place_id:ChIJbaAdKYcZDTkR8gvfGTkL1hI"
+   ],
+   "suggested_by": "Ankit",
+   "google_place_id": "ChIJbaAdKYcZDTkR8gvfGTkL1hI"
+  },
+  {
+   "status": "matched",
+   "name": "Bruno's Pizzeria",
+   "type": "food",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Galleria Market, DLF Phase IV, Gurugram",
+   "reason": "Artisanal sourdough pizzas in Galleria Market, featured in a food episode",
+   "sources": [
+    "https://www.google.com/maps/place/?q=place_id:ChIJkU59NgoZDTkR5PqoICn9_IA"
+   ],
+   "suggested_by": "Ankit",
+   "google_place_id": "ChIJkU59NgoZDTkR5PqoICn9_IA"
+  },
+  {
+   "status": "matched",
+   "name": "FES Cafe & Desserts",
+   "type": "cafe",
+   "city": "Delhi",
+   "country": "IN",
+   "area": "Galleria Market, DLF Phase IV, Gurugram",
+   "reason": "Cafe and desserts in Galleria Market, featured in a food episode",
+   "sources": [
+    "https://www.google.com/maps/place/?q=place_id:ChIJ18NyfckZDTkRo9GZ9ruroQY"
+   ],
+   "suggested_by": "Ankit",
+   "google_place_id": "ChIJ18NyfckZDTkRo9GZ9ruroQY"
+  }
+ ]
+}
